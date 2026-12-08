@@ -76,8 +76,8 @@
       "chart": "line",
       "columns": ["Year since opening", "Owned gym EBITDA (% of mature)", "Franchise royalty income (% of mature)", "Member churn (% per year)"],
       "rows": [
-        ["Year 1", 40, 70, 30],
-        ["Year 2", 75, 90, 22],
+        ["Year 1", 40, 75, 30],
+        ["Year 2", 75, 100, 22],
         ["Year 3", 100, 100, 18],
         ["Year 4", 100, 100, 18]
       ],
@@ -136,7 +136,7 @@
     {
       "id": "m5",
       "q": "In a hybrid plan (6 owned core gyms plus franchising in secondary cities), how many franchised gyms are needed to close the rest of the gap?",
-      "steps": ["Gap after core gyms = $9.6M − $5.7M = $3.9M", "$3.9M / $0.13M = 30 franchised gyms", "= 6 a year, within the 6–8 the team can open and the ~30 sites available"],
+      "steps": ["Gap after core gyms = $9.6M − $5.7M = $3.9M", "$3.9M / $0.13M = 30 franchised gyms", "Open them over years 1–4 (7–8 a year, within the team's 6–8) so all reach full royalty by year 5; ~30 sites are available"],
       "calc": "(9.6-6*0.95)/m4",
       "answer": 30,
       "tolerance": 0.5,
@@ -175,13 +175,13 @@
     {"when": "Final recommendation", "line": "I'm the founder. I built this brand myself and I don't trust strangers to run my gyms. Why should I franchise at all?", "goodResponse": "Owned-only needs ~$50M and we have $30M. The hybrid keeps every core-city gym owned, uses franchising only in secondary cities where our own returns are weakest, and needs $28.5M. We control the brand through selection, safety audits and termination rights, and start with a small pilot.", "level": "partner"}
   ],
   "recommendation": {
-    "answer": "Choose a hybrid. Open the 6 remaining core-city gyms as company-owned within the first 3 years, and franchise about 30 gyms in secondary cities at roughly 6 a year. This doubles EBITDA to ~$19.2M for $28.5M of Cragworks capital, inside the $30M budget.",
+    "answer": "Choose a hybrid. Open the 6 remaining core-city gyms as company-owned within the first 3 years, and franchise about 30 gyms in secondary cities at 7–8 a year over years 1–4. This doubles EBITDA to ~$19.2M for $28.5M of Cragworks capital, inside the $30M budget.",
     "reasons": [
       "Owned-only needs about $50M (6 core gyms plus ~8 secondary gyms), $20M more than Cragworks can raise.",
       "Each franchised gym adds $0.13M of recurring EBITDA for just $0.05M of capital, in the secondary cities where owned gyms return only 17%.",
       "Hybrid: 6 core gyms add $5.7M and 30 franchises add $3.9M, closing the $9.6M gap for $28.5M."
     ],
-    "risk": "Franchisee quality and safety: one bad operator damages the whole brand, and the franchise team may not reach 6 openings a year. Mitigate with a 2–3 gym pilot and strict selection.",
+    "risk": "Franchisee quality and safety: one bad operator damages the whole brand, and the franchise team may not reach 7–8 openings a year. Mitigate with a 2–3 gym pilot and strict selection.",
     "nextStep": "Lock the 6 core-city sites now, and launch a franchise pilot with two experienced multi-unit operators in secondary cities within 6 months.",
     "mustHitNumbers": ["$9.6M EBITDA gap (~14.9% a year)", "Owned-only needs ~$50M vs $30M", "$0.13M EBITDA per franchised gym", "30 franchises + 6 owned = $28.5M capital"]
   },

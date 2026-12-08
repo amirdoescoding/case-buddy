@@ -187,5 +187,14 @@
   "format": "live",
   "difficulty": 2,
   "minutes": 35
+ },
+ {
+  "id": "truck-procurement-costout",
+  "title": "Brennhof Trucks: is 8% really in the bag?",
+  "industry": "Industrials & Automotive",
+  "type": "Cost reduction",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 30
  }
 ]

@@ -1,0 +1,217 @@
+{
+  "id": "truck-procurement-costout",
+  "title": "Brennhof Trucks: is 8% really in the bag?",
+  "industry": "Industrials & Automotive",
+  "type": "Cost reduction",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 30,
+  "prompt": "Our client is Brennhof, a European heavy-truck manufacturer with €6.0B of revenue and about 40,000 trucks built a year. Higher steel and component prices have squeezed its operating margin from 7% to 3% in two years. The CEO has asked procurement to cut external spend by 8% within two years, and the procurement team says it has already identified enough savings. The CEO wants us to test that plan and say which levers to pursue. How would you approach this?",
+  "clarifying": [
+    {"q": "What is the 8% measured against?", "a": "8% of €4.0B of annual external spend (materials, components and indirect purchases). That is €320M a year of P&L savings, at full run-rate by the end of year 2.", "onlyIfAsked": false},
+    {"q": "What has procurement identified so far?", "a": "Three levers that add up to €320M on paper: should-cost negotiations, supplier consolidation and design-to-value. They have also proposed extending supplier payment terms from 60 to 90 days.", "onlyIfAsked": false},
+    {"q": "Is indirect spend in scope?", "a": "No. Indirect spend (logistics, IT, facilities) is already covered by a separate group-wide programme.", "onlyIfAsked": true},
+    {"q": "Are volumes changing?", "a": "Truck volumes are expected to stay flat at about 40,000 a year.", "onlyIfAsked": true},
+    {"q": "What does the supply base look like in powertrain?", "a": "Powertrain parts come mostly from three long-term suppliers, two of them single-source. Prices have been renewed each year without detailed cost analysis.", "onlyIfAsked": true},
+    {"q": "Do we have the engineering capacity for design-to-value?", "a": "It is tight. Most engineers are on the electric-truck programme, so redesigning and re-testing parts competes with that work.", "onlyIfAsked": true},
+    {"q": "How does finance count savings?", "a": "Only lower prices or lower part costs in the P&L count. Cash or working-capital gains do not count toward the 8%.", "onlyIfAsked": true}
+  ],
+  "structure": {
+    "hypothesis": "The €320M on paper is a gross number. Once each lever is weighted by its chance of delivery, the plan falls well short of 8%, so Brennhof needs a second wave of levers.",
+    "buckets": [
+      "Baseline: spend cube by category and supplier concentration, what is in scope",
+      "Commercial levers: should-cost negotiation on concentrated spend, consolidation of fragmented tail spend",
+      "Technical levers: design-to-value, specification and variant harmonisation",
+      "Delivery: probability of success, timing, one-off cost, engineering capacity, supplier risk"
+    ],
+    "firstBranch": "Use the spend cube to match each lever to the right spend: consolidation where spend is fragmented, should-cost where it is concentrated, design-to-value where the specification drives cost.",
+    "alternatives": [
+      "A price × volume × specification tree for purchased cost is strong.",
+      "Category-by-category walk-through is fine if it ends with a sized, risk-weighted total."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Spend cube: annual external spend by category and supplier concentration",
+      "trigger": "Candidate asks how spend breaks down by category or supplier.",
+      "chart": "stacked",
+      "columns": ["Category", "Spend with top-3 suppliers (€M)", "Spend with all other suppliers (€M)"],
+      "rows": [
+        ["Powertrain", 1000, 200],
+        ["Electrics & electronics", 480, 120],
+        ["Chassis & frame", 240, 560],
+        ["Castings & forgings", 60, 340],
+        ["Cab & interior", 280, 420],
+        ["Indirect", 60, 240]
+      ],
+      "units": "€M per year; total €4,000M",
+      "footnote": "Chassis & frame uses about 140 suppliers and Castings & forgings about 95. Powertrain uses 18.",
+      "insight": "Spend is concentrated in Powertrain and Electrics (top 3 hold 80%+), so the lever there is should-cost negotiation. Chassis and Castings are fragmented (70% and 85% outside the top 3), so consolidation fits there.",
+      "trap": "% vs absolute: Powertrain is the biggest bar, but it is already concentrated, so consolidation would save little there. Applying consolidation to all 'other supplier' spend double-counts Cab (design-to-value) and Indirect (out of scope).",
+      "noise": "Indirect spend is out of scope because a separate programme covers it."
+    },
+    {
+      "id": "E2",
+      "title": "Procurement's savings plan, wave 1",
+      "trigger": "Candidate asks about the levers procurement has identified or how they were sized.",
+      "chart": "table",
+      "columns": ["Lever", "Applies to", "Savings on that spend", "Chance of delivery", "Suppliers affected"],
+      "rows": [
+        ["Should-cost negotiation", "All Powertrain and Electrics & electronics spend", "5%", "80%", 25],
+        ["Supplier consolidation", "Non-top-3 spend in Chassis & frame and Castings & forgings", "10%", "90%", 220],
+        ["Design-to-value", "All Cab & interior spend", "20%", "50%", 60],
+        ["Payment terms 60 → 90 days", "All direct spend", "No price change; frees ~€330M of cash once", "90%", 400]
+      ],
+      "units": "Savings % applies to the annual spend in the 'Applies to' column",
+      "footnote": "Chance of delivery is procurement's own estimate, based on past programmes. Design-to-value needs redesign and re-testing by engineering.",
+      "insight": "On paper wave 1 is €90M + €90M + €140M = €320M, exactly 8%. Weighted by chance of delivery it is only €223M (5.6%). The biggest lever, design-to-value, is also the least certain.",
+      "trap": "Payment terms look like a quick win, but they improve cash, not cost. They don't count toward the 8%.",
+      "noise": "The number of suppliers affected is not needed to size the savings."
+    },
+    {
+      "id": "E3",
+      "title": "Cost curve of savings levers: risk-weighted annual savings vs one-off cost",
+      "trigger": "Release after the candidate finds the risk-weighted gap and asks how to close it.",
+      "chart": "costcurve",
+      "columns": ["Lever", "Capacity (€M risk-weighted annual savings)", "Cost (€ one-off per € of annual savings)"],
+      "rows": [
+        ["Payment terms (cash only)", 40, 0.05],
+        ["Should-cost negotiation", 72, 0.1],
+        ["Supplier consolidation", 81, 0.3],
+        ["Design-to-value: cab & interior", 70, 0.8],
+        ["Spec harmonisation: electrics variants", 40, 1.0],
+        ["Design-to-value: powertrain", 60, 1.5]
+      ],
+      "demand": 320,
+      "units": "Width = risk-weighted annual savings (€M); height = one-off cost per € of annual savings; demand line = €320M target",
+      "footnote": "Wave-2 levers (spec harmonisation, powertrain design-to-value) are estimated net of wave-1 savings on the same spend. Payment terms are shown at procurement's estimate of the annual value of the freed cash.",
+      "insight": "Without payment terms, wave 1 gives €223M. Adding electrics spec harmonisation (€40M) and powertrain design-to-value (€60M) brings risk-weighted savings to €323M, just over target, for €130M of extra one-off cost.",
+      "trap": "Payment terms sit at the cheap end of the curve and make the target look closer, but they are cash, not cost. Counting them hides a €40M hole.",
+      "noise": "The one-off costs of the wave-1 levers (€0.1–0.8 per €) don't affect the wave-2 decision: wave 1 goes ahead either way."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "How many € of annual savings does the 8% target mean, in €M?",
+      "steps": ["€4,000M × 8% = €320M a year"],
+      "calc": "4000*0.08",
+      "answer": 320,
+      "tolerance": 0.5,
+      "unit": "€M per year",
+      "commonError": "Applying 8% to revenue (€480M) instead of external spend.",
+      "hints": ["Check what the 8% is measured against.", "External spend is €4.0B.", "4,000 × 8%."]
+    },
+    {
+      "id": "m2",
+      "q": "What are the gross savings from should-cost negotiation, in €M?",
+      "steps": ["Powertrain €1,200M + Electrics €600M = €1,800M", "× 5% = €90M"],
+      "calc": "(1000+200+480+120)*0.05",
+      "answer": 90,
+      "tolerance": 0.5,
+      "unit": "€M per year",
+      "commonError": "Using only top-3 spend, while the lever applies to all spend in these two categories.",
+      "hints": ["Read the 'Applies to' column.", "Add both stacks for Powertrain and Electrics.", "1,800 × 5%."]
+    },
+    {
+      "id": "m3",
+      "q": "What are the gross savings from supplier consolidation, in €M?",
+      "steps": ["Non-top-3 spend: Chassis €560M + Castings €340M = €900M", "× 10% = €90M"],
+      "calc": "(560+340)*0.10",
+      "answer": 90,
+      "tolerance": 0.5,
+      "unit": "€M per year",
+      "commonError": "Applying 10% to all non-top-3 spend (€1,880M), including Cab, Powertrain and Indirect.",
+      "hints": ["Only two categories are in scope.", "Use the 'other suppliers' part of each bar.", "900 × 10%."]
+    },
+    {
+      "id": "m4",
+      "q": "What are the gross savings from design-to-value on Cab & interior, in €M?",
+      "steps": ["Cab & interior total = €280M + €420M = €700M", "× 20% = €140M", "Gross wave 1 = 90 + 90 + 140 = €320M, exactly 8% on paper"],
+      "calc": "(280+420)*0.20",
+      "answer": 140,
+      "tolerance": 0.5,
+      "unit": "€M per year",
+      "commonError": "Using only one stack of the Cab bar.",
+      "hints": ["The lever applies to all Cab spend.", "280 + 420.", "700 × 20%."]
+    },
+    {
+      "id": "m5",
+      "q": "Weighting each lever by its chance of delivery, what are wave-1 savings, in €M?",
+      "steps": ["Should-cost 90 × 80% = 72", "Consolidation 90 × 90% = 81", "Design-to-value 140 × 50% = 70", "Total €223M = 5.6% of spend"],
+      "calc": "m2*0.8+m3*0.9+m4*0.5",
+      "answer": 223,
+      "tolerance": 0.5,
+      "unit": "€M per year",
+      "commonError": "Applying one average probability to the total, or adding payment terms.",
+      "hints": ["Weight each lever separately.", "Design-to-value is only 50% likely.", "72 + 81 + 70."]
+    },
+    {
+      "id": "m6",
+      "q": "How big is the risk-weighted gap to the target, in €M?",
+      "steps": ["€320M − €223M = €97M", "≈ 2.4 points of the 8% still missing"],
+      "calc": "m1-m5",
+      "answer": 97,
+      "tolerance": 0.5,
+      "unit": "€M per year",
+      "commonError": "Closing the gap with the €40M payment-terms lever, which is cash, not cost.",
+      "hints": ["Compare with the €320M target.", "Use risk-weighted savings.", "320 − 223."]
+    },
+    {
+      "id": "m7",
+      "q": "Using the cost curve, what one-off cost do the two wave-2 levers needed to close the gap require, in €M?",
+      "steps": ["Spec harmonisation: €40M × €1.0 = €40M", "Powertrain design-to-value: €60M × €1.5 = €90M", "Total €130M for €100M of risk-weighted savings, enough to cover the €97M gap"],
+      "calc": "40*1.0+60*1.5",
+      "answer": 130,
+      "tolerance": 0.5,
+      "unit": "€M one-off",
+      "commonError": "Counting payment terms toward the gap and stopping before powertrain design-to-value.",
+      "hints": ["Skip payment terms: they don't count.", "Height × width for each lever.", "40 + 90."]
+    }
+  ],
+  "brainstorm": {
+    "q": "Design-to-value is the biggest but least certain lever, and engineers are busy with the electric truck. How would you raise its chance of delivery?",
+    "buckets": [
+      {"name": "Engineering capacity", "ideas": ["Dedicated design-to-value team that doesn't report to the electric-truck programme", "Use suppliers' engineers in joint workshops", "External engineering service providers for re-testing"]},
+      {"name": "Prioritisation", "ideas": ["Start with the top 50 parts by spend in Cab & interior", "Pick parts where specs exceed what customers value (e.g. trim finishes)", "Teardown and benchmark against competitors' cabs"]},
+      {"name": "Customer and quality", "ideas": ["Test changes with key fleet customers before rollout", "Keep safety and durability specs off-limits", "Validate warranty impact with the quality team"]},
+      {"name": "Governance", "ideas": ["Savings tracked only when they show in the P&L", "Joint targets for procurement and engineering", "Monthly CEO review of the lever pipeline"]},
+      {"name": "Supplier relations", "ideas": ["Share savings with suppliers who propose redesigns", "Longer contracts in return for cost-down commitments", "Avoid squeezing single-source powertrain suppliers into distress"]}
+    ],
+    "goodBar": "At least 3 buckets with 2+ ideas each. Strong candidates tackle engineering capacity first, since it is the main reason design-to-value is only 50% likely."
+  },
+  "pushback": [
+    {"when": "After Exhibit 1", "line": "Powertrain is our biggest spend. Shouldn't we consolidate suppliers there first?", "goodResponse": "Powertrain is already 83% with the top 3, and two are single-source. Consolidation has little room there. The lever is should-cost negotiation. Consolidation belongs in Chassis and Castings, where 70–85% of spend is spread over long tails.", "level": "standard"},
+    {"when": "After Exhibit 2", "line": "Procurement found €320M. That's exactly 8%. Why are we still talking?", "goodResponse": "That is on paper. Weighted by procurement's own delivery odds it is €223M, or 5.6%. The biggest lever, design-to-value, is a coin flip. We are €97M short.", "level": "partner"},
+    {"when": "During the gap discussion", "line": "Just add the payment terms. That's another €40M and it's almost free.", "goodResponse": "Payment terms free cash but don't lower part prices. Finance doesn't count them toward the 8%. They're worth doing for cash, but they don't close the cost gap.", "level": "standard"},
+    {"when": "After Exhibit 3", "line": "So what? €130M of one-off cost for wave 2 sounds expensive.", "goodResponse": "It buys €100M a year of risk-weighted savings, so it pays back in about 1.3 years. Without it we miss the target by €97M a year.", "level": "standard"},
+    {"when": "Final recommendation", "line": "I'm the CEO. Give me the plan in one minute. Can we hit 8% or not?", "goodResponse": "Not with today's plan: it's €223M risk-weighted, 5.6%. Launch all three wave-1 levers now, fund a dedicated design-to-value team, and add electrics spec harmonisation and powertrain design-to-value. That gets to ~€323M. Do payment terms for cash, not for the target.", "level": "partner"}
+  ],
+  "recommendation": {
+    "answer": "The current plan will not reach 8%. Launch the three wave-1 levers now, and add a second wave (electrics spec harmonisation and powertrain design-to-value) backed by a dedicated engineering team. That lifts risk-weighted savings from €223M to about €323M, above the €320M target.",
+    "reasons": [
+      "The €320M on paper becomes €223M (5.6%) once each lever is weighted by its chance of delivery. The gap is €97M.",
+      "The spend cube shows where each lever fits: should-cost on concentrated Powertrain and Electrics (€90M gross) and consolidation on the fragmented Chassis and Castings tail (€90M gross).",
+      "Wave 2 adds €100M of risk-weighted savings for €130M of one-off cost, paying back in about 1.3 years. Payment terms (€40M) are cash, not cost, and don't count."
+    ],
+    "risk": "Engineering capacity: design-to-value competes with the electric-truck programme. Without dedicated engineers, both design-to-value levers could slip.",
+    "nextStep": "Set up a joint procurement–engineering team, start should-cost models for the top 20 powertrain parts, and launch consolidation tenders in Chassis within 8 weeks.",
+    "mustHitNumbers": ["€320M target (8% of €4.0B)", "€223M risk-weighted (5.6%)", "€97M gap", "Wave 2: +€100M for €130M one-off"]
+  },
+  "rubricAnchors": {
+    "structure": {"strong": "Matches levers to spend profile (concentrated vs fragmented vs spec-driven) and risk-weights the pipeline.", "weak": "Lists generic procurement levers without linking them to the spend cube."},
+    "quant": {"strong": "Applies each rate only to its addressable spend and weights each lever by its own probability.", "weak": "Applies consolidation to all tail spend or uses an average probability."},
+    "judgment": {"strong": "Rejects payment terms as a cost lever and challenges procurement's 'job done' claim.", "weak": "Accepts €320M on paper as delivered."},
+    "exhibits": {"strong": "Reads the stacks as concentration, ignores Indirect and supplier counts.", "weak": "Focuses on the biggest bar (Powertrain) for consolidation."},
+    "synthesis": {"strong": "Clear 'not yet' with the gap, the fix, its cost and the main risk.", "weak": "'There is good potential in procurement.'"},
+    "communication": {"strong": "Tells the CEO the bad news early and calmly with one number.", "weak": "Buries the shortfall at the end."},
+    "understanding": {"strong": "Asks what the 8% is measured against and how finance counts savings.", "weak": "Applies 8% to revenue."}
+  },
+  "mustHit": [
+    "Target is €320M: 8% of €4.0B external spend",
+    "Risk-weighted wave 1 is only €223M (5.6%), a €97M gap",
+    "Payment terms are cash, not cost, and don't count",
+    "Wave 2 (spec harmonisation + powertrain design-to-value) closes the gap for €130M one-off"
+  ]
+}
