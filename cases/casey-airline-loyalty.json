@@ -57,7 +57,7 @@
       ],
       "units": "Multiple of EBITDA",
       "footnote": "Aerovela's whole equity market value is about €2.5B.",
-      "insight": "At the midpoint of loyalty multiples (11x), VelaMiles is worth about €3.3B, more than the market value of the whole airline. Investors pay loyalty multiples, so value created inside VelaMiles counts 11x.",
+      "insight": "At the midpoint of loyalty multiples (11x), VelaMiles is worth about €3.3B, more than the equity market value of the whole airline. Investors pay loyalty multiples, so value created inside VelaMiles counts 11x.",
       "trap": "Using the airline's 5x on VelaMiles' EBITDA badly undervalues it.",
       "noise": "The average airline multiple is not relevant to valuing a loyalty programme."
     },
@@ -114,7 +114,7 @@
       "unit": "€M",
       "tolerance": 1,
       "calc": "60*(1-0.2)*1.0*10",
-      "explanation": "60B outstanding × 80% expected to be redeemed × 1.0 cent = €480M. Investors will see this as a debt-like item."
+      "explanation": "60B outstanding × 80% expected to be redeemed × 1.0 cent = €480M. Investors will look at it closely: if redemptions rise or breakage falls, it grows."
     },
     {
       "id": "q4",
@@ -125,7 +125,7 @@
       "unit": "€M",
       "tolerance": 10,
       "calc": "(10+12)/2*q2",
-      "explanation": "11x × €300M = €3.3B, above the €2.5B market value of the whole airline. Using the airline's 5x would give only €1.5B."
+      "explanation": "11x × €300M = €3.3B, above the €2.5B equity market value of the whole airline. Using the airline's 5x would give only €1.5B."
     },
     {
       "id": "q5",
@@ -195,5 +195,5 @@
     }
   ],
   "pitchPrompt": "The CEO has 60 seconds before the board: do we sell 30% of VelaMiles or not?",
-  "pitchModel": "Don't sell now. Raise the €800M through a loan secured on VelaMiles, and grow the programme first. VelaMiles makes about €300M EBITDA and is worth about €3.3B at loyalty multiples, more than the whole airline. Selling 30% gives away €90M a year, while the loan costs €48M. Re-tendering the card at 1.8 cents and growing card miles 50% could lift EBITDA to €530M and value to €5.8B, so a stake sold later is worth €1.75B instead of €0.99B. The main risk is disruption if we switch banks, so we run a competitive tender with a transition period. Next step: launch the tender and term sheet for the loan this quarter."
+  "pitchModel": "Don't sell now. Raise the €800M through a loan secured on VelaMiles, and grow the programme first. VelaMiles makes about €300M EBITDA and is worth about €3.3B at loyalty multiples, more than the airline's whole equity market value. Selling 30% gives away €90M a year, while the loan costs €48M. Re-tendering the card at 1.8 cents and growing card miles 50% could lift EBITDA to €530M and value to €5.8B, so a stake sold later is worth €1.75B instead of €0.99B. The main risk is disruption if we switch banks, so we run a competitive tender with a transition period. Next step: launch the tender and term sheet for the loan this quarter."
 }

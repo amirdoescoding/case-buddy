@@ -1,12 +1,12 @@
 {
   "id": "green-steel-investment",
-  "title": "Kestrel Steel: should we commit $2B to a green-steel plant?",
+  "title": "Brennar Steel: should we commit $2B to a green-steel plant?",
   "industry": "Energy & Materials",
   "type": "Energy transition",
   "format": "live",
   "difficulty": 3,
   "minutes": 35,
-  "prompt": "Our client is Kestrel Steel, a European steelmaker producing 4 million tonnes of steel a year from blast furnaces. The board is considering a $2.0B plant that makes iron with hydrogen instead of coal and melts it in an electric arc furnace. The plant would replace half of Kestrel's blast-furnace capacity from 2030. The board requires investments to pay back within 10 years, and the CEO wants to know whether to commit now, given that nobody knows where carbon prices will go. How would you approach this?",
+  "prompt": "Our client is Brennar Steel, a European steelmaker producing 4 million tonnes of steel a year from blast furnaces. The board is considering a $2.0B plant that makes iron with hydrogen instead of coal and melts it in an electric arc furnace. The plant would replace half of Brennar's blast-furnace capacity from 2030. The board requires investments to pay back within 10 years, and the CEO wants to know whether to commit now, given that nobody knows where carbon prices will go. How would you approach this?",
   "clarifying": [
     {"q": "What exactly does the board need to decide?", "a": "Whether to make the final investment decision this year. The alternative is to keep running both blast furnaces and decide later.", "onlyIfAsked": false},
     {"q": "What is the carbon price today, and what are the scenarios?", "a": "About $100 per tonne of CO2. Our team uses two scenarios from 2030: it stays at $100, or it rises to $150.", "onlyIfAsked": true},
@@ -18,9 +18,9 @@
     {"q": "Can we ignore tax and discounting?", "a": "Yes. Use simple payback on annual cash flow.", "onlyIfAsked": true}
   ],
   "structure": {
-    "hypothesis": "The plant only meets the 10-year hurdle if carbon prices rise. Kestrel should lock in that upside (price floor, offtake contracts) before committing rather than bet $2B on one scenario.",
+    "hypothesis": "The plant only meets the 10-year hurdle if carbon prices rise. Brennar should lock in that upside (price floor, offtake contracts) before committing rather than bet $2B on one scenario.",
     "buckets": [
-      "Market: where Kestrel sits on the industry cost curve and how the carbon price changes the order and the steel price",
+      "Market: where Brennar sits on the industry cost curve and how the carbon price changes the order and the steel price",
       "Plant economics: cash cost of green vs blast-furnace steel per tonne, at each carbon price",
       "Revenue upside: green premium, how much volume customers will actually pay it on",
       "Returns and risk: payback in each scenario, break-even carbon price, de-risking (grant, price floor, offtake)"
@@ -35,29 +35,29 @@
     {
       "id": "E1",
       "title": "Regional steel cost curve at $100 per tonne of CO2",
-      "trigger": "Candidate asks about the market, competitors, the steel price or Kestrel's cost position.",
+      "trigger": "Candidate asks about the market, competitors, the steel price or Brennar's cost position.",
       "chart": "costcurve",
       "columns": ["Producer", "Capacity (Mt)", "Cost ($ per t steel)"],
       "rows": [
         ["Scrap-based arc furnaces", 6, 540],
         ["Rival A (modern blast furnaces)", 8, 610],
-        ["Kestrel (blast furnaces)", 4, 640],
+        ["Brennar (blast furnaces)", 4, 640],
         ["Imports (incl. border carbon charge)", 4, 650],
         ["Rival B (old blast furnaces)", 5, 680]
       ],
       "demand": 24,
       "units": "Cash cost per tonne including carbon at $100/tCO2; capacity in million tonnes per year",
-      "footnote": "Base cost before carbon and CO2 per tonne: Scrap $500, 0.4 t; Rival A $420, 1.9 t; Kestrel $440, 2.0 t; Imports $500, 1.5 t; Rival B $470, 2.1 t.",
-      "insight": "Demand of 24 Mt is met by Rival B, so the price is about $680 and Kestrel earns about $40 per tonne. Kestrel is a mid-to-high-cost producer, with only $40 of headroom before it becomes the marginal plant. Because Kestrel emits 2.0 t per tonne, every $50 rise in carbon price adds $100 to its cost.",
-      "trap": "Re-ordering trap: the curve is drawn at $100. At $150 the costs shift by different amounts (Scrap +$20, Kestrel +$100), so candidates cannot just add a flat amount to every bar.",
-      "noise": "Imports look like a threat, but they sit behind Kestrel and include the border carbon charge."
+      "footnote": "Base cost before carbon and CO2 per tonne: Scrap $500, 0.4 t; Rival A $420, 1.9 t; Brennar $440, 2.0 t; Imports $500, 1.5 t; Rival B $470, 2.1 t.",
+      "insight": "Demand of 24 Mt is met by Rival B, so the price is about $680 and Brennar earns about $40 per tonne. Brennar is a mid-to-high-cost producer, with only $40 of headroom before it becomes the marginal plant. Because Brennar emits 2.0 t per tonne, every $50 rise in carbon price adds $100 to its cost.",
+      "trap": "Re-ordering trap: the curve is drawn at $100. At $150 the costs shift by different amounts (Scrap +$20, Brennar +$100), so candidates cannot just add a flat amount to every bar.",
+      "noise": "Imports look like a threat, but they sit behind Brennar and include the border carbon charge."
     },
     {
       "id": "E2",
       "title": "Blast furnace vs proposed hydrogen plant",
       "trigger": "Candidate asks about the plant's costs, emissions or capex.",
       "chart": "table",
-      "columns": ["Item", "Kestrel blast furnace", "Hydrogen DRI + arc furnace"],
+      "columns": ["Item", "Brennar blast furnace", "Hydrogen DRI + arc furnace"],
       "rows": [
         ["Capacity (Mt per year)", 4, 2],
         ["Cash cost before carbon ($ per t)", 440, 650],
@@ -92,8 +92,8 @@
   "math": [
     {
       "id": "m1",
-      "q": "At $100 per tonne of CO2, what margin per tonne does Kestrel's blast furnace earn?",
-      "steps": ["Price is set by Rival B at $680 (demand 24 Mt)", "Kestrel cost = 440 + 2.0 × 100 = $640", "Margin = $40 per tonne"],
+      "q": "At $100 per tonne of CO2, what margin per tonne does Brennar's blast furnace earn?",
+      "steps": ["Price is set by Rival B at $680 (demand 24 Mt)", "Brennar cost = 440 + 2.0 × 100 = $640", "Margin = $40 per tonne"],
       "calc": "680-(440+2.0*100)",
       "answer": 40,
       "tolerance": 0.5,
@@ -158,7 +158,7 @@
     }
   ],
   "brainstorm": {
-    "q": "The project only works if carbon goes above about $137. How could Kestrel reduce that risk before committing?",
+    "q": "The project only works if carbon goes above about $137. How could Brennar reduce that risk before committing?",
     "buckets": [
       {"name": "Lock in the carbon price", "ideas": ["Carbon contract for difference guaranteeing a price floor", "Buy forward carbon allowances to hedge", "Lobby for faster free-allowance phase-out and a strong border carbon charge"]},
       {"name": "Lock in the premium", "ideas": ["Convert car-maker letters into 5-year binding offtake contracts", "Find premium buyers for the 1 Mt now sold to construction", "Certify and brand low-CO2 steel", "Share capex with a car maker in return for guaranteed supply"]},
@@ -175,11 +175,11 @@
     {"when": "Final recommendation", "line": "I'm the CEO. Do I sign the $2B or not? Yes or no.", "goodResponse": "Not unconditionally. Sign once we have a carbon price floor near $140 and binding car-maker offtake. Under those, payback is about 8 years. Without them it could be 33. Spend on engineering now so we don't lose time.", "level": "partner"}
   ],
   "recommendation": {
-    "answer": "Don't commit the full $2.0B unconditionally today. Make it a conditional yes: start engineering and permits now and take the final decision within 12 months, once Kestrel has a carbon price floor of about $140 (via a carbon contract for difference) and binding offtake from car makers. With those in place the plant pays back in about 8 years.",
+    "answer": "Don't commit the full $2.0B unconditionally today. Make it a conditional yes: start engineering and permits now and take the final decision within 12 months, once Brennar has a carbon price floor of about $140 (via a carbon contract for difference) and binding offtake from car makers. With those in place the plant pays back in about 8 years.",
     "reasons": [
-      "Green steel costs $20 a tonne more at $100 carbon but $75 less at $150, because Kestrel's blast furnaces emit 2.0 t of CO2 per tonne vs 0.1 t.",
+      "Green steel costs $20 a tonne more at $100 carbon but $75 less at $150, because Brennar's blast furnaces emit 2.0 t of CO2 per tonne vs 0.1 t.",
       "The average green premium is only $50 a tonne across 2 Mt, so payback is about 33 years at $100 carbon but 8 years at $150.",
-      "The 10-year hurdle needs about $137 carbon. Kestrel earns only $40 a tonne today, so doing nothing is also a bet on low carbon prices."
+      "The 10-year hurdle needs about $137 carbon. Brennar earns only $40 a tonne today, so doing nothing is also a bet on low carbon prices."
     ],
     "risk": "If carbon stays near $100 and no floor is agreed, the plant destroys value. Waiting too long also risks missing grants and customer contracts to rivals.",
     "nextStep": "Open negotiations with the government on a carbon contract for difference, turn car-maker letters into 5-year contracts, and fund front-end engineering for the plant.",

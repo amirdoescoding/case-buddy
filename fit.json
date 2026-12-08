@@ -1,0 +1,178 @@
+{
+  "star": {
+    "Situation": "One or two sentences of context: where you were, what was at stake, and a number if you have one. Keep it under 20% of the answer.",
+    "Task": "What you personally had to achieve or solve. Say 'I', not 'we', and make the goal concrete.",
+    "Action": "The heart of the answer (about 60%). Give 2–3 specific steps you took, why you chose them, and how you handled people who disagreed or obstacles.",
+    "Result": "What changed, with a number if possible, plus one line on what you learned or would do differently. End there."
+  },
+  "values": [
+    "Integrity: doing the right thing when it costs you something, and being honest about mistakes and uncertainty",
+    "Intellectual curiosity: asking why, digging into data, learning fast in unfamiliar areas",
+    "Creative thinking: finding a new angle on a problem instead of applying a template",
+    "Collaboration: making the team better, sharing credit, working well with people unlike you",
+    "Drive: owning outcomes, raising your own bar, finishing what you start",
+    "Diversity and inclusion: seeking out different views and making sure quieter voices are heard",
+    "Partnership with clients: building trust, listening first, making change stick in the client's organisation",
+    "Social impact: caring about the effect of your work on society and the environment",
+    "Leadership: setting direction and bringing people with you, with or without a formal title",
+    "Resilience: staying calm and constructive under pressure, ambiguity and setbacks"
+  ],
+  "questions": [
+    {
+      "q": "Why consulting?",
+      "probes": ["drive", "intellectual curiosity"],
+      "tips": "Give two or three reasons linked to your own experience, not a brochure: for example, solving varied problems, learning fast from strong people, having impact. Show you understand the downsides (travel, long hours) and still want it.",
+      "followUps": ["What would you do if you didn't get an offer?", "Where do you see yourself in five years?"]
+    },
+    {
+      "q": "Why BCG rather than another firm?",
+      "probes": ["intellectual curiosity", "partnership"],
+      "tips": "Be specific: name people you spoke to, a practice area or a piece of BCG work that interested you, and connect it to something you've done. Avoid generic phrases that apply to every firm.",
+      "followUps": ["Who have you met from BCG, and what stuck with you?", "Which other firms are you interviewing with?"]
+    },
+    {
+      "q": "Walk me through your CV in two minutes.",
+      "probes": ["communication", "drive"],
+      "tips": "Tell it as a story with one thread (for example, a growing interest in solving business problems) and pick the 2–3 experiences that matter most. Finish with why that thread leads to consulting now.",
+      "followUps": ["Which of these experiences taught you the most?", "What would you change if you could do it again?"]
+    },
+    {
+      "q": "Tell me about a time you led a team to a result.",
+      "probes": ["leadership", "drive"],
+      "tips": "Show how you set direction, divided work and kept people motivated, not just that you had a title. Give a concrete result and one moment where you had to adjust your style.",
+      "followUps": ["What was the hardest moment for you as the leader?", "How did you deal with a team member who wasn't delivering?"]
+    },
+    {
+      "q": "Tell me about a time you led without formal authority.",
+      "probes": ["leadership", "collaboration"],
+      "tips": "Strong answers show influence through preparation, data and understanding what others care about. Make clear why people followed you even though they didn't have to.",
+      "followUps": ["Who resisted, and how did you win them over?", "Would you have done it differently with formal authority?"]
+    },
+    {
+      "q": "Describe a conflict within a team you were part of. How did you handle it?",
+      "probes": ["collaboration", "integrity"],
+      "tips": "Pick a real disagreement, not a misunderstanding. Show you listened to understand the other side, separated the people from the problem and reached a result. Avoid making the other person the villain.",
+      "followUps": ["What did the other person think of how it ended?", "What would you do if it happened again?"]
+    },
+    {
+      "q": "Tell me about a time you disagreed with your manager or a senior person.",
+      "probes": ["integrity", "partnership"],
+      "tips": "Show that you raised the point respectfully, with evidence, at the right moment, and that you committed to the final decision even if it went against you.",
+      "followUps": ["How did your relationship change afterwards?", "When would you not push back?"]
+    },
+    {
+      "q": "Tell me about a failure.",
+      "probes": ["integrity", "resilience"],
+      "tips": "Choose a real failure that you owned, not a disguised success. Spend most of the time on what you learned and how you applied it later, with evidence.",
+      "followUps": ["What would you have done differently at the start?", "How did you feel at the time?"]
+    },
+    {
+      "q": "Tell me about a time you persuaded someone to change their mind.",
+      "probes": ["communication", "partnership"],
+      "tips": "Show that you understood what the other person cared about and adapted your argument to it, using facts and not just enthusiasm. Mention what they gained, not only what you gained.",
+      "followUps": ["What did you do when your first argument didn't work?", "Have you ever failed to persuade someone? What happened?"]
+    },
+    {
+      "q": "Describe a situation where you had to act with very little information or a lot of ambiguity.",
+      "probes": ["resilience", "creative thinking"],
+      "tips": "Show how you structured the problem, made sensible assumptions, moved forward and checked as you learned more. Show that you were comfortable deciding before you had perfect information.",
+      "followUps": ["Which assumption turned out to be wrong?", "How did you know when you had enough information?"]
+    },
+    {
+      "q": "What is the achievement you are most proud of?",
+      "probes": ["drive", "social impact"],
+      "tips": "Pick something where your own contribution was clear and the stakes were real. Explain why it mattered to you personally, because that reveals your values.",
+      "followUps": ["What would have happened without you?", "What did it cost you to achieve it?"]
+    },
+    {
+      "q": "Tell me about a time you had a measurable impact on an organisation.",
+      "probes": ["drive", "partnership"],
+      "tips": "Quantify the before and after (time saved, money raised, members gained) and make your own role in the change clear. Show how you made the change last after you left.",
+      "followUps": ["How did you measure it?", "Is it still in place today?"]
+    },
+    {
+      "q": "Tell me about a time you faced an ethical dilemma.",
+      "probes": ["integrity"],
+      "tips": "Show a real tension (for example, loyalty to a friend vs honesty, or a target vs the rules) and how you reasoned through it. Show that you acted even though it was uncomfortable.",
+      "followUps": ["What would you do if a client asked you to present data in a misleading way?", "Did anyone disagree with your choice?"]
+    },
+    {
+      "q": "Tell me about the most difficult feedback you have received.",
+      "probes": ["resilience", "intellectual curiosity"],
+      "tips": "Choose feedback that actually stung. Show that you listened without getting defensive, asked questions to understand it and changed your behaviour, and give an example of the change.",
+      "followUps": ["Who gave it to you, and how?", "How do you ask for feedback now?"]
+    },
+    {
+      "q": "Tell me about a time you gave someone difficult feedback.",
+      "probes": ["integrity", "collaboration"],
+      "tips": "Show preparation, specific examples, a private setting and a focus on behaviour rather than personality. Describe how the person reacted and what changed.",
+      "followUps": ["What if they had reacted badly?", "Would you do it the same way again?"]
+    },
+    {
+      "q": "Tell me about a creative solution you came up with.",
+      "probes": ["creative thinking", "intellectual curiosity"],
+      "tips": "Explain the usual approach and why it wasn't working, then the new angle you found and where the idea came from. Show that you tested it and that it worked.",
+      "followUps": ["Did anyone think the idea was bad?", "How did you test it before committing?"]
+    },
+    {
+      "q": "Tell me about a time you went beyond what was expected of you.",
+      "probes": ["drive", "partnership"],
+      "tips": "Make the 'expected' level clear and then what you did on top, and why you chose to. Strong answers show the extra effort was aimed at the real goal, not just at working longer.",
+      "followUps": ["What did you have to give up to do it?", "How do you decide when extra effort is worth it?"]
+    },
+    {
+      "q": "Tell me about a time you worked with people very different from you.",
+      "probes": ["diversity", "collaboration"],
+      "tips": "Show what you learned from the difference (background, culture, discipline), how you adapted, and how the result was better because of it.",
+      "followUps": ["What was uncomfortable for you?", "How did you make sure everyone was heard?"]
+    },
+    {
+      "q": "Tell me about a time you had to learn something complex very quickly.",
+      "probes": ["intellectual curiosity", "drive"],
+      "tips": "Describe how you learned: who you asked, what you read, how you tested your understanding. Give the result and how long it took.",
+      "followUps": ["How do you know when you understand something well enough?", "What would you learn next if you had a month off?"]
+    },
+    {
+      "q": "Tell me about a time you had too much to do. How did you prioritise?",
+      "probes": ["resilience", "drive"],
+      "tips": "Show a clear way of ranking tasks (impact, deadline, who depends on it), and that you communicated early about what would slip. Show you delivered the most important things well.",
+      "followUps": ["What did you drop, and who did you tell?", "How do you stay healthy under that pressure?"]
+    },
+    {
+      "q": "Tell me about a time you used data to change a decision.",
+      "probes": ["intellectual curiosity", "communication"],
+      "tips": "Explain the decision people were leaning towards, the analysis you did, and how you presented it so others accepted it. A number in the result makes it concrete.",
+      "followUps": ["What if the data had been incomplete?", "Did anyone challenge your analysis?"]
+    },
+    {
+      "q": "Tell me about a time you helped someone else succeed.",
+      "probes": ["collaboration", "leadership"],
+      "tips": "Show coaching or support where the other person got the credit. Describe what they achieved and what you did to make it possible.",
+      "followUps": ["How did you know what they needed?", "What did you get out of it?"]
+    },
+    {
+      "q": "Tell me about something you did that had a positive social or environmental impact.",
+      "probes": ["social impact", "drive"],
+      "tips": "Pick something you initiated or shaped, not just attended. Describe the result concretely (people helped, money raised, waste cut) and why it matters to you.",
+      "followUps": ["How would you bring this interest into your work at BCG?", "What would you do differently with more resources?"]
+    },
+    {
+      "q": "Tell me about a time you had to win the trust of someone sceptical, such as a client, customer or senior stakeholder.",
+      "probes": ["partnership", "communication"],
+      "tips": "Show that you listened first, delivered something small and reliable early, and were transparent about limits. Show how the relationship changed over time.",
+      "followUps": ["What made them sceptical in the first place?", "What would have broken the trust again?"]
+    },
+    {
+      "q": "What would your team-mates say is your biggest weakness?",
+      "probes": ["integrity", "resilience"],
+      "tips": "Name a real weakness relevant to consulting (not 'I work too hard'), give an example of it, and show the concrete steps you are taking to manage it.",
+      "followUps": ["When did it last cause a problem?", "How would we notice it in your first project?"]
+    },
+    {
+      "q": "Do you have any questions for me?",
+      "probes": ["intellectual curiosity", "partnership"],
+      "tips": "Ask one or two genuine questions about the interviewer's own experience or the work, which shows you've done your homework. Avoid questions you could answer from the website.",
+      "followUps": ["Why is that important to you?"]
+    }
+  ]
+}

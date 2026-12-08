@@ -1,12 +1,12 @@
 {
   "id": "casey-pharma-distributor",
-  "title": "Corvane Distribution: why is our wholesale margin shrinking?",
+  "title": "Medivane Distribution: why is our wholesale margin shrinking?",
   "industry": "Pharma & Healthcare",
   "type": "Profitability",
   "format": "casey",
   "difficulty": 2,
   "minutes": 35,
-  "prompt": "Our client is Corvane Distribution, a national pharmaceutical wholesaler that delivers medicines from manufacturers to pharmacies, hospitals and vet clinics. Revenue has been flat at €4.0B, but operating profit (EBIT) fell from €60M in 2023 to €20M in 2025. The CEO wants to understand what is driving the decline, looking at customer mix, product mix and the cost of serving each customer, and what Corvane can do to recover.",
+  "prompt": "Our client is Medivane Distribution, a national pharmaceutical wholesaler that delivers medicines from manufacturers to pharmacies, hospitals and vet clinics. Revenue has been flat at €4.0B, but operating profit (EBIT) fell from €60M in 2023 to €20M in 2025. The CEO wants to understand what is driving the decline, looking at customer mix, product mix and the cost of serving each customer, and what Medivane can do to recover.",
   "exhibits": [
     {
       "id": "E1",
@@ -18,7 +18,7 @@
         ["2025", 1.0, 2.0, 0.9, 0.1]
       ],
       "units": "€B per year",
-      "footnote": "Chains have bought about 1,000 independent pharmacies since 2023.",
+      "footnote": "Chains have bought about 1,000 independent pharmacies since 2023; many were merged into nearby chain stores.",
       "insight": "Total revenue is flat, but €0.5B moved from independents to chains as chains bought pharmacies.",
       "trap": "Flat total revenue hides a big mix shift.",
       "noise": "Vet clinics are tiny and unchanged."
@@ -54,8 +54,8 @@
         ["Operating costs 2025", 190, "total"]
       ],
       "units": "€M per year; operating costs exclude the cost of goods",
-      "footnote": "Specialty drugs (biologics needing 2–8°C storage) grew from €0.4B to €0.8B of revenue. Corvane charges manufacturers no handling fee for them; peers charge 1.5% of value.",
-      "insight": "Opex rose €20M, mostly cold chain for specialty drugs that Corvane handles for free. Together with the €20M gross-profit loss from mix, that explains the full €40M EBIT drop.",
+      "footnote": "Specialty drugs (biologics needing 2–8°C storage) grew from €0.4B to €0.8B of revenue. Medivane charges manufacturers no handling fee for them; peers charge 1.5% of value.",
+      "insight": "Opex rose €20M, mostly cold chain for specialty drugs that Medivane handles for free. Together with the €20M gross-profit loss from mix, that explains the full €40M EBIT drop.",
       "trap": "Wages and fuel feel like the obvious culprit, but cold chain is twice as large.",
       "noise": "'Other' is small."
     }
@@ -64,12 +64,12 @@
     {
       "id": "q1",
       "type": "multi",
-      "q": "Which analyses would best explain Corvane's profit decline? Select all that apply.",
+      "q": "Which analyses would best explain Medivane's profit decline? Select all that apply.",
       "options": [
         "Gross margin by customer segment and how the mix changed",
         "Product mix (e.g. specialty vs generics) and handling cost by product",
         "Cost to serve each customer segment (deliveries, drop size)",
-        "Corvane's brand awareness among patients",
+        "Medivane's brand awareness among patients",
         "Operating cost bridge between 2023 and 2025"
       ],
       "answer": [0, 1, 2, 4],
@@ -78,7 +78,7 @@
     {
       "id": "q2",
       "type": "numeric",
-      "q": "What was Corvane's overall gross margin in 2023, in %?",
+      "q": "What was Medivane's overall gross margin in 2023, in %?",
       "exhibitRef": ["E1", "E2"],
       "answer": 5.75,
       "unit": "%",
@@ -100,7 +100,7 @@
     {
       "id": "q4",
       "type": "numeric",
-      "q": "How much gross profit, in €M, did Corvane lose from the customer mix shift?",
+      "q": "How much gross profit, in €M, did Medivane lose from the customer mix shift?",
       "exhibitRef": "E1",
       "answer": 20,
       "unit": "€M",
@@ -147,7 +147,7 @@
     {
       "id": "q8",
       "type": "numeric",
-      "q": "If Corvane charged manufacturers the peer cold-chain handling fee on its specialty revenue, how much would it earn per year, in €M?",
+      "q": "If Medivane charged manufacturers the peer cold-chain handling fee on its specialty revenue, how much would it earn per year, in €M?",
       "exhibitRef": "E3",
       "answer": 12,
       "unit": "€M per year",
@@ -158,7 +158,7 @@
     {
       "id": "q9",
       "type": "numeric",
-      "q": "With both levers, what would Corvane's EBIT margin be, in %? (Start from 2025 gross profit and operating costs.)",
+      "q": "With both levers, what would Medivane's EBIT margin be, in %? (Start from 2025 gross profit and operating costs.)",
       "exhibitRef": "E3",
       "answer": 0.995,
       "unit": "%",
@@ -169,10 +169,10 @@
     {
       "id": "q10",
       "type": "text",
-      "q": "In 4–6 lines, what should Corvane do to close the remaining gap to €60M EBIT, and what is the main risk?",
+      "q": "In 4–6 lines, what should Medivane do to close the remaining gap to €60M EBIT, and what is the main risk?",
       "answer": "1) Introduce cold-chain fees (+€12M) and one standard daily delivery for independents with a paid second slot (+€7.8M). 2) Close the remaining ~€20M by renegotiating chain contracts as they grow (e.g. pricing by drop size), and by re-densifying routes or sharing them with a partner. Risk: independents may switch to a rival wholesaler that keeps two free deliveries a day. Protect the best independents with a loyalty tier.",
       "model": "1) Introduce cold-chain fees (+€12M) and one standard daily delivery for independents with a paid second slot (+€7.8M). 2) Close the remaining ~€20M by renegotiating chain contracts as they grow (e.g. pricing by drop size), and by re-densifying routes or sharing them with a partner. Risk: independents may switch to a rival wholesaler that keeps two free deliveries a day. Protect the best independents with a loyalty tier.",
-      "explanation": "Strong answers quantify the two levers, name a third source for the rest of the gap and flag the risk of losing independents, Corvane's most profitable segment."
+      "explanation": "Strong answers quantify the two levers, name a third source for the rest of the gap and flag the risk of losing independents, Medivane's most profitable segment."
     }
   ],
   "pitchPrompt": "The CEO asks: why did profit fall by two-thirds, and what do we do? You have 60 seconds.",

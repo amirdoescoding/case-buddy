@@ -190,20 +190,20 @@
   },
   "pushback": [
     {"when": "After Exhibit 1", "line": "So what? Churn is up across the board. Customers just don't love us any more.", "goodResponse": "Not across the board. After month 3 every cohort retains about 81%. The extra loss is all in the first three months, which points at who we acquire, not at the product.", "level": "standard"},
-    {"when": "After Exhibit 2", "line": "Paid social brings half our new subscribers. If we cut it, we stop growing.", "goodResponse": "Those subscribers cost €50 and are worth about €47, and they leave in under 7 months. Cutting them lowers gross adds but saves about €90M a year. Move part of that budget to referrals and bundles.", "level": "standard"},
+    {"when": "After Exhibit 2", "line": "Paid social brings half our new subscribers. If we cut it, we stop growing.", "goodResponse": "Those subscribers cost €50 and are worth about €47, and they leave in under 7 months. The €90M a year roughly buys back its own cost, so it creates no value and inflates our churn. Redirect it to referrals, bundles and a card-required trial to keep gross adds near 0.3M with better subscribers.", "level": "standard"},
     {"when": "After Exhibit 3", "line": "An ad tier at €6 will just cannibalise our €10 plan.", "goodResponse": "Some will downgrade: 0.9M subscribers × €1 = €0.9M a month. But saving 40% of cancellations adds about €8.6M a month after a year. Net is about +€7.7M a month.", "level": "partner"},
     {"when": "After Exhibit 4", "line": "The CFO's €100M content cut gets us to break-even immediately. Why not just do that?", "goodResponse": "An equal cut takes €25M from originals, our cheapest viewing (€2.9M per point) and most loyal viewers (2% churn). It would raise churn again. The ad tier alone adds about €93M a year. If we cut content, cut films first.", "level": "partner"},
     {"when": "During the math", "line": "Your 40% comes from a survey. People say one thing and do another.", "goodResponse": "Agreed, survey intent usually overstates. Even at half (20%), the ad tier still adds about €3.4M a month net. I'd launch it in one region first to measure real take-up.", "level": "standard"}
   ],
   "recommendation": {
-    "answer": "Kitestream's churn problem is an acquisition problem. Stop the €1 paid-social promotion, launch a €6 ad tier to save cancelling subscribers, and fund any savings from licensed films, not originals. That returns the base to growth (about 7.4M in a year) and adds about €93M of annual contribution, enough to reach break-even well within 18 months.",
+    "answer": "Kitestream's churn problem is an acquisition problem. Replace the €1 paid-social promotion with referrals, bundles and a card-required free trial, launch a €6 ad tier to save cancelling subscribers, and take any content savings from licensed films, not originals. If gross adds hold at about 0.3M a month, the base returns to growth (about 7.4M in a year) and adds about €93M of annual contribution, enough to reach break-even well within 18 months.",
     "reasons": [
       "All the extra churn happens in the first three months. Paid-social subscribers have an LTV/CAC of 0.93 vs 28x for organic.",
       "40% of cancellers would switch to a €6 ad tier, cutting churn from 5% to 3% and adding about €7.7M a month in contribution after downgrades.",
       "Licensed films cost €6.7M per point of viewing vs €2.9M for originals, so the CFO's equal cut would damage the most loyal viewing."
     ],
     "risk": "Survey intent may overstate ad-tier take-up, and the ad market may pay less than €3 a month. Test in one region before a national launch.",
-    "nextStep": "Pause the €1 promotion this month, launch a 3-month regional ad-tier pilot, and review film licences up for renewal in the next 12 months.",
+    "nextStep": "Shift the €1 promotion budget to referrals and bundles this month, launch a 3-month regional ad-tier pilot, and review film licences up for renewal in the next 12 months.",
     "mustHitNumbers": ["LTV/CAC 0.93 vs 28x", "40% switch to ad tier", "~7.4M subscribers in 12 months", "+€7.7M a month (~€93M a year)", "€6.7M vs €2.9M per viewing point"]
   },
   "rubricAnchors": {
