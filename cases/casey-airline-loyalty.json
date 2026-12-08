@@ -1,0 +1,199 @@
+{
+  "id": "casey-airline-loyalty",
+  "title": "Aerovela: sell a stake in the loyalty programme or grow it first?",
+  "industry": "Transport & Travel",
+  "type": "Growth strategy",
+  "format": "casey",
+  "difficulty": 3,
+  "minutes": 35,
+  "prompt": "Our client is Aerovela, a European airline whose loyalty programme, VelaMiles, has 12 million members and earns most of its money by selling miles to a partner bank for a co-branded credit card. Aerovela must refinance €800M of debt within 18 months. An investment bank has proposed selling a 30% stake in VelaMiles to investors to raise the money. The CEO wants to know whether to sell a stake now or invest in growing the programme first.",
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Miles issued by source",
+      "chart": "stacked",
+      "columns": ["Year", "Co-brand credit card", "Hotel and car-hire partners", "Flights", "Transfers between members"],
+      "rows": [
+        ["2023", 18, 5, 10, 0.5],
+        ["2024", 21, 6, 10, 0.5],
+        ["2025", 24, 6, 10, 0.6]
+      ],
+      "units": "Billion miles issued per year",
+      "footnote": "Transfers between members move existing miles and do not create new ones; they are excluded from the 40B issued in 2025.",
+      "insight": "The co-brand card drives all the growth (18B → 24B) and makes up 60% of the 40B miles issued in 2025.",
+      "trap": "Transfers are not new miles. Adding them gives 40.6B instead of 40B.",
+      "noise": "Transfers between members."
+    },
+    {
+      "id": "E2",
+      "title": "VelaMiles economics, 2025",
+      "chart": "table",
+      "columns": ["Item", "Value"],
+      "rows": [
+        ["Price per mile sold to partners (cents)", 1.5],
+        ["Price Aerovela pays per mile awarded on flights (cents)", 1.0],
+        ["Breakage (share of miles never redeemed)", "20%"],
+        ["Cost of a redeemed mile: seat given away (cents)", 0.6],
+        ["Programme operating costs (€M)", 58],
+        ["Outstanding miles not yet redeemed (B)", 60],
+        ["Members (M)", 12]
+      ],
+      "units": "1B miles × 1 cent = €10M",
+      "footnote": "Miles liability is valued at 1.0 cent per mile expected to be redeemed.",
+      "insight": "VelaMiles earns about €300M EBITDA a year: it sells miles at 1.0–1.5 cents and only 80% are redeemed, at 0.6 cents each. It carries a €480M miles liability that investors will take into account.",
+      "trap": "Breakage: only 80% of miles cost anything. Forgetting it understates profit.",
+      "noise": "The member count doesn't enter the economics."
+    },
+    {
+      "id": "E3",
+      "title": "Valuation multiples (enterprise value / EBITDA)",
+      "chart": "bar",
+      "columns": ["Company", "EV / EBITDA (x)"],
+      "rows": [
+        ["Aerovela (whole airline today)", 5],
+        ["Average listed European airline", 6],
+        ["Listed loyalty programme A", 10],
+        ["Listed loyalty programme B", 12]
+      ],
+      "units": "Multiple of EBITDA",
+      "footnote": "Aerovela's whole equity market value is about €2.5B.",
+      "insight": "At the midpoint of loyalty multiples (11x), VelaMiles is worth about €3.3B, more than the market value of the whole airline. Investors pay loyalty multiples, so value created inside VelaMiles counts 11x.",
+      "trap": "Using the airline's 5x on VelaMiles' EBITDA badly undervalues it.",
+      "noise": "The average airline multiple is not relevant to valuing a loyalty programme."
+    },
+    {
+      "id": "E4",
+      "title": "Options on the table",
+      "chart": "table",
+      "columns": ["Option", "Key terms"],
+      "rows": [
+        ["Sell 30% of VelaMiles now", "Priced at listed loyalty multiples"],
+        ["€800M loan secured on VelaMiles' cash flows", "6% interest per year, 5-year term"],
+        ["Rival bank's co-brand offer", "1.8 cents per mile for the same 24B card miles"],
+        ["Rival bank's marketing plan", "+50% card miles within 3 years"]
+      ],
+      "units": "",
+      "footnote": "The current bank contract expires in 9 months.",
+      "insight": "The secured loan costs €48M a year vs €90M of EBITDA given away by selling 30%. Re-tendering the card and growing it could raise EBITDA to about €530M before any stake is sold.",
+      "trap": "Selling a stake feels 'free' because there is no interest, but investors take 30% of the profit forever.",
+      "noise": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multi",
+      "q": "To value VelaMiles and decide whether to sell a stake, which do you need? Select all that apply.",
+      "options": [
+        "Miles issued and the price paid for them by source",
+        "Share of miles never redeemed (breakage) and the cost of redeemed miles",
+        "Valuation multiples of comparable loyalty programmes",
+        "The number of aircraft in Aerovela's fleet",
+        "Alternative ways to raise the €800M"
+      ],
+      "answer": [0, 1, 2, 4],
+      "explanation": "Programme EBITDA comes from miles sold and redemption cost. Value comes from comparable multiples. The decision depends on alternatives to selling equity. Fleet size doesn't value the programme."
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "q": "What is VelaMiles' annual EBITDA in 2025, in €M?",
+      "exhibitRef": ["E1", "E2"],
+      "answer": 300,
+      "unit": "€M",
+      "tolerance": 1,
+      "calc": "((24+6)*1.5+10*1.0-40*(1-0.2)*0.6)*10-58",
+      "explanation": "Revenue: partners 30B × 1.5c = €450M + flights 10B × 1.0c = €100M = €550M. Redemption cost: 40B × 80% × 0.6c = €192M. Opex €58M. EBITDA = 550 − 192 − 58 = €300M."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "q": "What is the value of the miles liability, in €M?",
+      "exhibitRef": "E2",
+      "answer": 480,
+      "unit": "€M",
+      "tolerance": 1,
+      "calc": "60*(1-0.2)*1.0*10",
+      "explanation": "60B outstanding × 80% expected to be redeemed × 1.0 cent = €480M. Investors will see this as a debt-like item."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "q": "Using the midpoint of the two listed loyalty programmes' multiples, what is VelaMiles worth (enterprise value), in €M?",
+      "exhibitRef": "E3",
+      "answer": 3300,
+      "unit": "€M",
+      "tolerance": 10,
+      "calc": "(10+12)/2*q2",
+      "explanation": "11x × €300M = €3.3B, above the €2.5B market value of the whole airline. Using the airline's 5x would give only €1.5B."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "q": "Selling 30% gives away 30% of VelaMiles' EBITDA each year. How much more per year is that than the interest on the €800M secured loan, in €M?",
+      "exhibitRef": "E4",
+      "answer": 42,
+      "unit": "€M per year",
+      "tolerance": 0.5,
+      "calc": "0.3*q2-800*0.06",
+      "explanation": "30% × €300M = €90M a year forgone vs €800M × 6% = €48M interest. The loan is €42M a year cheaper."
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "q": "If Aerovela accepted the rival bank's price for the same card miles (instead of today's 1.5 cents), how much extra revenue would it earn per year, in €M?",
+      "exhibitRef": ["E1", "E4"],
+      "answer": 72,
+      "unit": "€M per year",
+      "tolerance": 0.5,
+      "calc": "24*(1.8-1.5)*10",
+      "explanation": "24B card miles × 0.3 cents more = €72M, all profit, since redemption cost doesn't change."
+    },
+    {
+      "id": "q7",
+      "type": "numeric",
+      "q": "If card miles then also grew 50% at the new price, what would VelaMiles' EBITDA be, in €M? (New miles have the same 20% breakage and 0.6 cent redemption cost.)",
+      "exhibitRef": ["E1", "E2", "E4"],
+      "answer": 530.4,
+      "unit": "€M",
+      "tolerance": 1,
+      "calc": "q2+q6+0.5*24*(1.8-(1-0.2)*0.6)*10",
+      "explanation": "Extra miles: 12B × (1.8c − 80% × 0.6c = 1.32c) = €158.4M. EBITDA = 300 + 72 + 158.4 = €530.4M."
+    },
+    {
+      "id": "q8",
+      "type": "numeric",
+      "q": "At the same midpoint multiple, what would VelaMiles be worth with that EBITDA, in €M?",
+      "exhibitRef": "E3",
+      "answer": 5834.4,
+      "unit": "€M",
+      "tolerance": 15,
+      "calc": "(10+12)/2*q7",
+      "explanation": "11x × €530.4M ≈ €5.8B. A 30% stake would then be worth about €1.75B vs €0.99B today."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "q": "What should Aerovela do?",
+      "options": [
+        "Sell 30% of VelaMiles now to raise €990M",
+        "Take the €800M secured loan, re-tender the card contract and grow the programme. Consider a stake sale later at a higher value",
+        "Spin off 100% of VelaMiles via an IPO",
+        "Cut the price of miles to partners to grow faster",
+        "Do nothing and refinance at the airline level"
+      ],
+      "answer": 1,
+      "explanation": "The loan costs €48M a year vs €90M of EBITDA given away. Re-tendering and growth could lift value from €3.3B to €5.8B, so selling 30% now would hand most of that upside to investors. Keep a stake sale as an option once the value is proven."
+    },
+    {
+      "id": "q10",
+      "type": "text",
+      "q": "In 4–6 lines, what are the main risks of the 'grow first' plan, and how would you manage them?",
+      "answer": "1) The incumbent bank may walk, and switching card partners can disrupt cardholders. Run a tender with both banks and agree a transition period. 2) Growth of +50% may not happen. The loan works even at today's €300M EBITDA, so the plan doesn't depend on it. 3) More miles grow the €480M liability and demand for reward seats. Manage seat availability and keep breakage assumptions conservative. 4) Lenders may limit how VelaMiles can be restructured later, so keep the loan terms open to a future stake sale.",
+      "model": "1) The incumbent bank may walk, and switching card partners can disrupt cardholders. Run a tender with both banks and agree a transition period. 2) Growth of +50% may not happen. The loan works even at today's €300M EBITDA, so the plan doesn't depend on it. 3) More miles grow the €480M liability and demand for reward seats. Manage seat availability and keep breakage assumptions conservative. 4) Lenders may limit how VelaMiles can be restructured later, so keep the loan terms open to a future stake sale.",
+      "explanation": "Strong answers cover partner risk, growth risk and the miles liability, each with a mitigation, and note that the loan doesn't depend on growth."
+    }
+  ],
+  "pitchPrompt": "The CEO has 60 seconds before the board: do we sell 30% of VelaMiles or not?",
+  "pitchModel": "Don't sell now. Raise the €800M through a loan secured on VelaMiles, and grow the programme first. VelaMiles makes about €300M EBITDA and is worth about €3.3B at loyalty multiples, more than the whole airline. Selling 30% gives away €90M a year, while the loan costs €48M. Re-tendering the card at 1.8 cents and growing card miles 50% could lift EBITDA to €530M and value to €5.8B, so a stake sold later is worth €1.75B instead of €0.99B. The main risk is disruption if we switch banks, so we run a competitive tender with a transition period. Next step: launch the tender and term sheet for the loan this quarter."
+}

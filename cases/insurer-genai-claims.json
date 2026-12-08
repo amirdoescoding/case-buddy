@@ -1,0 +1,193 @@
+{
+  "id": "insurer-genai-claims",
+  "title": "Brightwater Insurance: which GenAI use cases to build first in claims",
+  "industry": "Financial services",
+  "type": "Digital & AI",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 30,
+  "prompt": "Our client is Brightwater Insurance, a mid-sized property and casualty insurer that handles 1.2 million claims a year with 900 claims handlers. The COO has a long list of six generative-AI use cases for the claims function, and the board has approved a $3.0M budget to build two of them this year. The COO wants to know which two to pick and what annual savings they can realistically deliver. How would you approach this?",
+  "clarifying": [
+    {"q": "What exactly is the objective?", "a": "Pick the two use cases with the best mix of value and ease of delivery, and show what they save in year 1. The $3.0M covers build and integration only.", "onlyIfAsked": false},
+    {"q": "What does a claims handler cost?", "a": "About $60 per hour fully loaded. Each handler works about 1,500 productive hours a year.", "onlyIfAsked": true},
+    {"q": "How is the claims team changing over time?", "a": "Handler attrition is about 12% a year, so roughly 108 handlers leave each year and are normally replaced.", "onlyIfAsked": true},
+    {"q": "Are there regulatory constraints?", "a": "Yes. Any decision that denies or reduces a claim must be signed off by a person, and the regulator has asked insurers to explain any automated decision to the customer.", "onlyIfAsked": true},
+    {"q": "What data do we have?", "a": "All first-notice-of-loss calls have been recorded and transcribed since 2024. Claim notes sit in one core system. Repair estimates arrive as scanned PDFs from about 3,000 different garages.", "onlyIfAsked": true},
+    {"q": "Do we want to reduce headcount?", "a": "The COO wants no layoffs. Savings should come from handling growth and not replacing leavers.", "onlyIfAsked": true},
+    {"q": "Which lines of business are in scope?", "a": "Motor and home claims. Commercial claims are out of scope for now.", "onlyIfAsked": true}
+  ],
+  "structure": {
+    "hypothesis": "The best first picks are high-volume, low-risk 'assist the handler' use cases, not the highest-value use case that automates coverage decisions.",
+    "buckets": [
+      "Value: volume × minutes saved × handler cost, plus quality effects such as fewer errors and faster cycle time",
+      "Feasibility: data readiness, maturity of the technology, integration effort",
+      "Risk and regulation: impact on customers, need for human sign-off, explainability, data privacy",
+      "Business case: adoption ramp, review overhead, run cost, payback, and how time saved becomes cash"
+    ],
+    "firstBranch": "Size the value of each use case on one common unit ($ per year) first. Then screen by feasibility and risk. Don't rank by enthusiasm or vendor demos.",
+    "alternatives": [
+      "A 2×2 of value vs feasibility is fine if value is actually computed, not guessed.",
+      "Splitting by claim journey step (intake, assessment, settlement, communication) is fine if it ends in a ranking."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Long list of GenAI use cases in claims",
+      "trigger": "Candidate asks what the use cases are or how much time each one saves.",
+      "chart": "table",
+      "columns": ["Use case", "Annual volume (M units)", "Minutes saved per unit", "Handler survey rank"],
+      "rows": [
+        ["A. Summarise first-notice-of-loss calls", 1.2, 5, 4],
+        ["B. Extract data from repair estimates", 0.4, 12, 2],
+        ["C. Draft customer status updates", 1.2, 2, 5],
+        ["D. Summarise medical records (injury claims)", 0.02, 90, 3],
+        ["E. Write fraud-referral narratives", 0.06, 20, 6],
+        ["F. Recommend coverage decision (approve/deny)", 1.2, 8, 1]
+      ],
+      "units": "Volume in millions of claims per year; minutes of handler time saved per unit",
+      "footnote": "For C, volume is claims, but time saved is per message. Each claim gets 2.5 status messages on average. Handler cost is $60 per hour fully loaded.",
+      "insight": "At $60 per hour, one minute saved is $1, so value = volume (M) × minutes. F is worth the most ($9.6M), then A ($6.0M) and C ($6.0M, after the 2.5 messages per claim), then B ($4.8M). D and E are small ($1.8M and $1.2M).",
+      "trap": "Footnote trap: C looks like only $2.4M unless the candidate multiplies by 2.5 messages per claim. That would wrongly drop it from the top group.",
+      "noise": "The handler survey rank reflects what handlers find annoying, not value. It tempts candidates to pick B or F."
+    },
+    {
+      "id": "E2",
+      "title": "Feasibility scores by use case",
+      "trigger": "Candidate asks about feasibility, data quality, technology readiness or risk.",
+      "chart": "bar",
+      "columns": ["Use case", "Data readiness", "Tech maturity", "Regulatory safety", "Sponsor enthusiasm"],
+      "rows": [
+        ["A", 5, 5, 4, 3],
+        ["B", 2, 4, 5, 5],
+        ["C", 4, 5, 4, 2],
+        ["D", 3, 3, 2, 3],
+        ["E", 3, 3, 2, 4],
+        ["F", 4, 3, 1, 5]
+      ],
+      "units": "Scores 1–5 from the IT and compliance teams",
+      "footnote": "Regulatory safety: 5 = lowest risk. F would deny or reduce claims, which needs human sign-off and an explanation to the customer.",
+      "insight": "A (14 of 15 on the first three scores) and C (13) are both high value and easy. F scores just 1 on regulatory safety. Every denial needs human sign-off anyway, so most of its 8 minutes would not be saved. B is valuable but its data (scanned PDFs from 3,000 garages) is not ready.",
+      "trap": "Scale direction: on regulatory safety a low score means high risk. Candidates who read 1 as 'low risk' pick F.",
+      "noise": "Sponsor enthusiasm measures internal politics, not feasibility. F and B score highest on it."
+    },
+    {
+      "id": "E3",
+      "title": "Business case for A + C at full adoption ($M per year)",
+      "trigger": "Candidate has picked A and C (or asks for the business case, run costs or payback).",
+      "chart": "waterfall",
+      "columns": ["Item", "$M", "kind"],
+      "rows": [
+        ["Gross handler time saved (A + C)", 12.0, "total"],
+        ["Human review of AI drafts (25% of saved time)", -3.0, "delta"],
+        ["Model and hosting run cost", -0.9, "delta"],
+        ["Net annual savings, full adoption", 8.1, "total"]
+      ],
+      "units": "$M per year",
+      "footnote": "Assumes full adoption. Year-1 adoption is expected to be 60% of handlers. The run cost is a fixed platform fee. One-off build and integration cost is $3.0M.",
+      "insight": "Year 1 delivers $4.5M net (12.0 × 60% × 75% − 0.9), so the $3.0M build pays back in about 8 months. The time saved equals about 60 handlers, well below the 108 who leave each year. Savings become cash by not replacing leavers, with no layoffs.",
+      "trap": "Adoption trap: the waterfall is at full adoption. Candidates who quote $8.1M overstate year 1, and those who scale the fixed run cost by 60% get $4.86M.",
+      "noise": ""
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "What is the annual value of use case A (call summaries), in $M?",
+      "steps": ["1.2M calls × 5 minutes = 6.0M minutes", "= 100,000 hours", "× $60 per hour = $6.0M"],
+      "calc": "1.2*5/60*60",
+      "answer": 6.0,
+      "tolerance": 0.05,
+      "unit": "$M per year",
+      "commonError": "Losing the millions, or dividing minutes by 60 and forgetting to multiply back by $60.",
+      "hints": ["Value = volume × time saved × cost of time.", "$60 per hour is $1 per minute.", "1.2M × 5 minutes × $1."]
+    },
+    {
+      "id": "m2",
+      "q": "What is the annual value of use case C (status updates), in $M?",
+      "steps": ["1.2M claims × 2.5 messages = 3.0M messages", "× 2 minutes = 6.0M minutes", "× $1 per minute = $6.0M"],
+      "calc": "1.2*2.5*2/60*60",
+      "answer": 6.0,
+      "tolerance": 0.05,
+      "unit": "$M per year",
+      "commonError": "Missing the footnote and computing per claim: 1.2 × 2 = $2.4M.",
+      "hints": ["Read the footnote under the table.", "Time is saved per message, not per claim.", "3.0M messages × 2 minutes × $1."]
+    },
+    {
+      "id": "m3",
+      "q": "Using Exhibit 3, what are the net savings of A + C in year 1, in $M?",
+      "steps": ["Gross at 60% adoption = 12.0 × 60% = 7.2", "After 25% human review = 7.2 × 75% = 5.4", "Minus fixed run cost 0.9 = $4.5M"],
+      "calc": "(m1+m2)*0.6*(1-0.25)-0.9",
+      "answer": 4.5,
+      "tolerance": 0.05,
+      "unit": "$M",
+      "commonError": "Quoting the full-adoption $8.1M, or applying 60% to the fixed run cost too ($4.86M).",
+      "hints": ["The waterfall assumes full adoption.", "Scale the time savings by adoption, but the run cost is fixed.", "12 × 0.6 × 0.75 − 0.9."]
+    },
+    {
+      "id": "m4",
+      "q": "How many months does it take for year-1 savings to pay back the $3.0M build cost?",
+      "steps": ["$4.5M per year = $0.375M per month", "3.0 / 0.375 = 8 months"],
+      "calc": "3.0/m3*12",
+      "answer": 8.0,
+      "tolerance": 0.1,
+      "unit": "months",
+      "commonError": "Using full-adoption savings ($8.1M), giving about 4.4 months.",
+      "hints": ["Payback = investment / annual savings.", "Convert years to months.", "3.0 / 4.5 × 12."]
+    },
+    {
+      "id": "m5",
+      "q": "How many handler FTEs does the year-1 time saving represent, and can it be absorbed by attrition?",
+      "steps": ["Time value saved in year 1 (before run cost) = $5.4M", "5.4M / $60 = 90,000 hours", "/ 1,500 hours per FTE = 60 FTEs", "60 < ~108 leavers per year, so no layoffs are needed"],
+      "calc": "(m3+0.9)*1e6/60/1500",
+      "answer": 60,
+      "tolerance": 0.5,
+      "unit": "FTEs",
+      "commonError": "Including the run cost (it is not handler time), or dividing by 2,080 calendar hours.",
+      "hints": ["Start from handler time saved, not net savings.", "Convert $ to hours, then hours to FTEs.", "90,000 / 1,500."]
+    }
+  ],
+  "brainstorm": {
+    "q": "What could stop A and C from delivering $4.5M in year 1, and how would you manage it?",
+    "buckets": [
+      {"name": "Adoption", "ideas": ["Handlers don't trust drafts and rewrite them", "Train team leads as champions", "Track minutes per claim by team, not just log-ins", "Build the tool into the existing claims screen, not a separate app"]},
+      {"name": "Quality and risk", "ideas": ["Hallucinated facts in summaries", "Sample-based quality checks by senior handlers", "Clear labelling to customers that a message was AI-assisted", "Keep a person accountable for every outbound message"]},
+      {"name": "Data and tech", "ideas": ["Transcription errors in noisy calls", "Personal data sent to the model provider", "Latency during peak storm events", "Lock-in to one model vendor"]},
+      {"name": "Turning time into cash", "ideas": ["Hiring freeze tied to measured time saved", "Redeploy freed time to complex claims", "Use capacity to absorb weather surges instead of overtime"]}
+    ],
+    "goodBar": "Covers at least 3 buckets and names adoption and turning time into cash as the biggest risks to the $4.5M, not the technology."
+  },
+  "pushback": [
+    {"when": "After Exhibit 1", "line": "F is worth $9.6M, more than anything else. Why aren't we doing the biggest one?", "goodResponse": "F scores 1 on regulatory safety. Every denial needs human sign-off and an explanation, so most of the 8 minutes stays. A and C give $12M together with almost no customer-facing risk.", "level": "standard"},
+    {"when": "After Exhibit 1", "line": "So what? You've listed six numbers.", "goodResponse": "Three use cases (F, A, C) make up about 70% of the total value. A and C alone are $12M, and both are 'assist the handler' tools, so they are the natural first two.", "level": "standard"},
+    {"when": "During the math", "line": "The 2 minutes per message comes from a vendor demo. Why should I believe it?", "goodResponse": "Fair point. Even at 1 minute, C is still $3.0M and easy to build. I'd confirm it with a two-week pilot in one team before scaling.", "level": "standard"},
+    {"when": "After Exhibit 2", "line": "Our general counsel says GenAI hallucinates, and regulators are watching AI in insurance. Why take any risk at all?", "goodResponse": "A and C only draft for a handler, who stays accountable for every message and decision. No claim is decided by the model. That is why we chose them over F. Add quality sampling and keep customer data with an approved provider.", "level": "partner"},
+    {"when": "Final recommendation", "line": "These are 'soft' savings. You're not firing anyone. Where is the cash?", "goodResponse": "Year 1 frees 60 FTEs of time, and 108 handlers leave every year. Not replacing about 60 of them turns $5.4M of time into real cash with no layoffs.", "level": "partner"}
+  ],
+  "recommendation": {
+    "answer": "Build A (call summaries) and C (customer status updates) first. Together they are worth $12M a year at full adoption and about $4.5M net in year 1, paying back the $3.0M build in about 8 months. Park F (coverage recommendations) until there is a regulatory and human-review design for it.",
+    "reasons": [
+      "A and C are each worth $6.0M a year ($1 per minute saved × volume). C only reaches this after the 2.5 messages per claim.",
+      "Both score high on feasibility (14 and 13 of 15). F is worth $9.6M but scores 1 on regulatory safety, and denials need human sign-off.",
+      "Year 1 nets $4.5M after 60% adoption, 25% review time and $0.9M run cost. The 60 FTEs of time freed are below the 108 yearly leavers, so savings become cash without layoffs."
+    ],
+    "risk": "Low adoption: if handlers don't trust the drafts, year-1 savings could halve. Mitigate by building into the existing claims screen and tracking minutes per claim.",
+    "nextStep": "Run a 6-week pilot of A and C with two claims teams to confirm minutes saved and review time, and agree a hiring plan with HR that does not replace leavers in pilot teams.",
+    "mustHitNumbers": ["A and C $6.0M each", "F $9.6M but regulatory safety 1", "$4.5M year-1 net", "~8-month payback", "60 FTEs vs 108 leavers"]
+  },
+  "rubricAnchors": {
+    "structure": {"strong": "Value, feasibility, risk and business case, with value computed on one common unit.", "weak": "A generic 'benefits vs costs' list with no way to rank."},
+    "quant": {"strong": "Uses $1 per minute, catches the 2.5 messages, scales only variable savings by adoption.", "weak": "Gets C at $2.4M or quotes full-adoption savings as year 1."},
+    "judgment": {"strong": "Rejects F on regulatory grounds despite its value. Links savings to attrition.", "weak": "Picks the biggest number or follows the survey or sponsor enthusiasm."},
+    "exhibits": {"strong": "Reads the footnote and the scale direction. Ignores sponsor enthusiasm and the survey rank.", "weak": "Reads regulatory safety 1 as low risk."},
+    "synthesis": {"strong": "Two picks, $12M / $4.5M / 8 months, one risk, a pilot.", "weak": "'All six have potential, we should explore further.'"},
+    "communication": {"strong": "Stays calm under the legal challenge and explains human-in-the-loop simply.", "weak": "Gets defensive or overly technical about models."},
+    "understanding": {"strong": "Asks about handler cost, attrition and regulation before ranking.", "weak": "Doesn't ask how savings become cash."}
+  },
+  "mustHit": [
+    "A and C are each worth $6.0M a year; C needs the 2.5 messages per claim",
+    "F is the highest value ($9.6M) but fails on regulatory safety",
+    "Year-1 net about $4.5M, about 8-month payback on $3.0M",
+    "60 FTEs of time saved can be absorbed by about 108 yearly leavers"
+  ]
+}

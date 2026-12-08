@@ -1,0 +1,204 @@
+{
+  "id": "chem-discount-creep",
+  "title": "Kestrel Additives: list prices up, profit down",
+  "industry": "Industrials & Chemicals",
+  "type": "Pricing",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 30,
+  "prompt": "Our client is Kestrel Additives, a German maker of specialty additives for paints and coatings, with net sales of about €372M. Over the last three years Kestrel has raised list prices by 20% and volumes have held steady at about 200 kilotonnes a year. Even so, EBIT fell from €50M in 2022 to €30M in 2025, and EBIT margin dropped from 13.9% to 8.1%. The CEO wants to understand what happened and how to get EBIT back to at least €50M within two years. How would you approach this?",
+  "clarifying": [
+    {"q": "What exactly is the objective?", "a": "Get EBIT back to at least €50M, the 2022 level, within two years, without losing major accounts.", "onlyIfAsked": false},
+    {"q": "What does Kestrel sell, and to whom?", "a": "Dispersants, defoamers and rheology modifiers sold to paint and coatings makers across Europe. About 900 active customers, from large multinationals to small regional paint makers.", "onlyIfAsked": false},
+    {"q": "How is net sales defined?", "a": "Net sales are pocket price times volume: what Kestrel actually keeps after all discounts, rebates and absorbed costs.", "onlyIfAsked": true},
+    {"q": "What happened to costs?", "a": "Variable cost (mostly raw materials and energy) rose from €1,200 to €1,350 per tonne. Fixed costs rose from €70M to €72M.", "onlyIfAsked": true},
+    {"q": "Who decides discounts?", "a": "Regional sales reps can grant on-invoice discounts up to 20% without approval. There is a written discount policy by customer size, but it is not enforced in the order system.", "onlyIfAsked": true},
+    {"q": "Has the competitive situation changed?", "a": "Not materially. Two large competitors, both of which also raised list prices. Market share is stable.", "onlyIfAsked": true},
+    {"q": "How are sales reps paid?", "a": "Their bonus is based on volume in tonnes, not on price or margin.", "onlyIfAsked": true}
+  ],
+  "structure": {
+    "hypothesis": "The list price increases never reached the bottom line: discounts and other leakage between list and pocket price grew, so cost inflation was not passed through.",
+    "buckets": [
+      "Price realization: list price vs invoice price vs pocket price, and how each leakage item changed",
+      "Costs: variable cost per tonne (raw materials, energy) and fixed costs",
+      "Volume and mix: tonnes, customer and product mix",
+      "Commercial process: discount authority, policy compliance, sales incentives"
+    ],
+    "firstBranch": "Split the −€20M EBIT change into price, volume and cost. Volume is flat, so it comes down to whether pocket price kept up with cost per tonne.",
+    "alternatives": [
+      "A classic profit tree (revenue = price × volume, costs = variable + fixed) is fine if price is split into list vs pocket.",
+      "A 4C-style view (company, customers, competitors, costs) is acceptable only if it quickly gets to the price waterfall."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Price, cost and energy indices, 2022–2025",
+      "trigger": "Candidate asks how prices and costs developed over time.",
+      "chart": "line",
+      "columns": ["Year", "List price index", "Pocket price index", "Variable cost per tonne index", "Energy price index"],
+      "rows": [
+        ["2022", 100, 100, 100, 100],
+        ["2023", 106, 101.1, 105, 140],
+        ["2024", 113, 102.2, 109, 125],
+        ["2025", 120, 103.3, 112.5, 110]
+      ],
+      "units": "Index, 2022 = 100. 2022 absolute values: list price €2,000/t, pocket price €1,800/t, variable cost €1,200/t.",
+      "footnote": "Pocket price = what Kestrel keeps per tonne after all on-invoice and off-invoice deductions.",
+      "insight": "List price rose 20% but pocket price only 3.3%. In euros, pocket price rose €60/t while variable cost rose €150/t, so margin per tonne fell €90/t. The price increases were given away between list and pocket.",
+      "trap": "Index vs absolute: the cost index (112.5) sits below the list index (120), which suggests prices outran costs. But the indices have different bases. +12.5% on €1,200 (€150) is much more than +3.3% on €1,800 (€60).",
+      "noise": "The energy spike in 2023 is eye-catching but has already faded and is part of variable cost anyway."
+    },
+    {
+      "id": "E2",
+      "title": "Price waterfall per tonne, average across all customers, 2025",
+      "trigger": "Candidate asks where the list price increase went, or for the gap between list and pocket price.",
+      "chart": "waterfall",
+      "columns": ["Item", "€ per tonne", "kind"],
+      "rows": [
+        ["List price", 2400, "total"],
+        ["On-invoice discount", -360, "delta"],
+        ["Invoice price", 2040, "total"],
+        ["Volume rebate", -72, "delta"],
+        ["Payment terms (90 days)", -24, "delta"],
+        ["Freight absorbed", -48, "delta"],
+        ["Year-end special support", -36, "delta"],
+        ["Pocket price", 1860, "total"]
+      ],
+      "units": "€ per tonne",
+      "footnote": "2022 waterfall as % of list (list €2,000): on-invoice discount 6%, volume rebate 2%, payment terms 1%, freight absorbed 1%, special support 0%. Total leakage 10%, pocket price €1,800.",
+      "insight": "Leakage grew from 10% to 22.5% of list. Had it stayed at 10%, pocket price would be €2,160, not €1,860: €300/t or €60M a year. That is three times the €20M EBIT drop. The biggest item is the on-invoice discount (6% → 15%).",
+      "trap": "The off-invoice items (rebate, terms, freight, special support) never show on the invoice, so a candidate who stops at invoice price (€2,040) misses €180/t.",
+      "noise": "Payment terms are unchanged at 1% of list. They look like leakage but did not grow."
+    },
+    {
+      "id": "E3",
+      "title": "On-invoice discount by customer size, actual vs policy, 2025",
+      "trigger": "Candidate asks who gets the discounts, or about discount policy and compliance.",
+      "chart": "bar",
+      "columns": ["Customer size (annual volume)", "Volume (kt)", "Actual on-invoice discount (%)", "Policy discount (%)", "Orders placed via e-portal (%)"],
+      "rows": [
+        ["Large (>5 kt)", 100, 16, 15, 70],
+        ["Mid (1–5 kt)", 60, 15, 10, 40],
+        ["Small (<1 kt)", 40, 12.5, 5, 20]
+      ],
+      "units": "Volume in kilotonnes; other series in %",
+      "footnote": "Off-invoice items average €180/t and are similar across customer sizes. The discount policy dates from 2019 and has not been changed.",
+      "insight": "Large customers are roughly on policy. Mid and small customers get discounts far above policy (+5 and +7.5 points), with no volume to justify them. Bringing every segment back to policy is worth €16.8M a year.",
+      "trap": "Small customers get the lowest discount (12.5%), so they look fine. Relative to policy (5%) they have the biggest gap. Also, the chart mixes kilotonnes and %, so bar heights are not comparable.",
+      "noise": "E-portal order share differs a lot by segment but has nothing to do with discounting."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "In 2025, what share of the list price leaks away before pocket price, in %?",
+      "steps": ["Leakage = 360 + 72 + 24 + 48 + 36 = €540/t", "540 / 2,400 = 22.5% (vs 10% in 2022)"],
+      "calc": "(360+72+24+48+36)/2400*100",
+      "answer": 22.5,
+      "tolerance": 0.05,
+      "unit": "%",
+      "commonError": "Stopping at the invoice price: 360 / 2,400 = 15%.",
+      "hints": ["Add every step between list and pocket.", "Off-invoice items count too.", "540 / 2,400."]
+    },
+    {
+      "id": "m2",
+      "q": "How much did the change in pocket price and variable cost per tonne move EBIT from 2022 to 2025, in €M?",
+      "steps": ["Pocket price: +€60/t (1,800 → 1,860)", "Variable cost: +€150/t (1,200 → 1,350)", "Net −€90/t × 200 kt = −€18M", "Plus +€2M fixed costs = the full −€20M"],
+      "calc": "(1860-1800-(1350-1200))*200/1000",
+      "answer": -18,
+      "tolerance": 0.05,
+      "unit": "€M",
+      "commonError": "Using the list price increase (+€400/t) instead of pocket price, which suggests EBIT should have risen.",
+      "hints": ["Volume is flat, so work per tonne.", "Compare the change in pocket price with the change in variable cost.", "(60 − 150) × 200 kt."]
+    },
+    {
+      "id": "m3",
+      "q": "If leakage had stayed at the 2022 level of 10% of list, how much more net sales would Kestrel have had in 2025, in €M?",
+      "steps": ["Pocket at 10% leakage = 2,400 × 90% = €2,160/t", "Gap vs actual = 2,160 − 1,860 = €300/t", "× 200 kt = €60M"],
+      "calc": "(2400*(1-0.10)-1860)*200/1000",
+      "answer": 60,
+      "tolerance": 0.1,
+      "unit": "€M",
+      "commonError": "Applying 10% to the 2022 list price (€2,000) instead of the 2025 list price.",
+      "hints": ["Apply the old leakage rate to the new list price.", "2,400 × 0.9 = 2,160.", "€300/t × 200 kt."]
+    },
+    {
+      "id": "m4",
+      "q": "What is the annual gain if every customer segment is moved to its policy discount, in €M?",
+      "steps": ["Large: 1 pt × 100 kt", "Mid: 5 pts × 60 kt", "Small: 7.5 pts × 40 kt", "Total = 100 + 300 + 300 = 700 point-kt, the same as 7 kt at full list price", "7 kt × €2,400/t = €16.8M"],
+      "calc": "((16-15)*100+(15-10)*60+(12.5-5)*40)/100*2400/1000",
+      "answer": 16.8,
+      "tolerance": 0.05,
+      "unit": "€M",
+      "commonError": "Taking the simple average gap (4.5 points) × 200 kt, which gives €21.6M.",
+      "hints": ["Weight each segment's discount gap by its volume.", "Discount points × list price × tonnes.", "(1×100 + 5×60 + 7.5×40)% × €2,400."]
+    },
+    {
+      "id": "m5",
+      "q": "Moving small customers from 12.5% to 5% raises their price. What share of small-customer volume could Kestrel lose and still earn the same contribution, in %?",
+      "steps": ["Today: 2,400 × 87.5% − 180 − 1,350 = €570/t", "On policy: 2,400 × 95% − 180 − 1,350 = €750/t", "Break-even volume = 570 / 750 = 76%", "So Kestrel can lose up to 24% of small-customer volume"],
+      "calc": "(1-(2400*(1-0.125)-(72+24+48+36)-1350)/(2400*(1-0.05)-(72+24+48+36)-1350))*100",
+      "answer": 24,
+      "tolerance": 0.1,
+      "unit": "%",
+      "commonError": "Forgetting the €180/t of off-invoice items, or comparing price instead of contribution.",
+      "hints": ["Compute contribution per tonne before and after.", "Contribution = pocket price − variable cost.", "1 − 570 / 750."]
+    },
+    {
+      "id": "m6",
+      "q": "Add the policy fix to bringing absorbed freight back to the 2022 level of 1% of list. What is the total annual gain, in €M?",
+      "steps": ["Freight: €48/t today vs 1% × 2,400 = €24/t", "Saving €24/t × 200 kt = €4.8M", "Total = 16.8 + 4.8 = €21.6M, more than the €20M gap"],
+      "calc": "m4+(48-2400*0.01)*200/1000",
+      "answer": 21.6,
+      "tolerance": 0.05,
+      "unit": "€M",
+      "commonError": "Using 1% of the 2022 list price (€20/t).",
+      "hints": ["Freight is 2% of list today.", "The saving per tonne is half of €48.", "16.8 + 4.8."]
+    }
+  ],
+  "brainstorm": {
+    "q": "Beyond enforcing the discount policy, how else could Kestrel stop price leakage and make it stick?",
+    "buckets": [
+      {"name": "Discount governance", "ideas": ["Hard caps in the order system by customer size", "Approval ladder: rep, sales manager, commercial director", "Monthly deal-desk review of out-of-policy discounts", "Sunset clauses so special discounts expire automatically"]},
+      {"name": "Off-invoice leakage", "ideas": ["Minimum order size for free freight", "Charge for express or small deliveries", "Tie volume rebates to real volume growth, not past volume", "Shorten payment terms or offer early-payment discount instead"]},
+      {"name": "Sales incentives", "ideas": ["Pay reps on pocket margin, not tonnes", "Publish pocket price league tables by rep", "Give reps a price-realization target per account"]},
+      {"name": "Value-based pricing", "ideas": ["Price by application value (e.g., premium for high-performance dispersants)", "Separate service tiers (technical support, lab testing) and charge for them", "Index contracts to raw-material costs so increases pass through automatically"]},
+      {"name": "Customer portfolio", "ideas": ["Move very small customers to distributors", "Renegotiate the worst 20 accounts first", "Accept losing a few unprofitable accounts"]}
+    ],
+    "goodBar": "Covers at least 3 buckets with 2+ ideas each, and makes the link that volume-based rep bonuses caused the creep, so incentives must change or the leakage will come back."
+  },
+  "pushback": [
+    {"when": "After Exhibit 1", "line": "Our cost index is 112 and our list price index is 120. We clearly raised prices faster than costs. So it can't be pricing, can it?", "goodResponse": "The indices start from different bases. In euros, pocket price rose only €60/t while variable cost rose €150/t. The list increase never reached the customer's invoice.", "level": "standard"},
+    {"when": "After Exhibit 2", "line": "So what? Discounts are normal in chemicals. Everyone gives them.", "goodResponse": "Leakage went from 10% to 22.5% of list. At the old rate we would keep €300/t more, which is €60M a year, three times the EBIT gap.", "level": "standard"},
+    {"when": "After Exhibit 3", "line": "Small customers already get the smallest discount. Why would you squeeze them?", "goodResponse": "They get 12.5% against a 5% policy, the biggest gap of any segment, with no volume to justify it. Even if we lost 24% of their volume we would break even on contribution.", "level": "standard"},
+    {"when": "During the recommendation", "line": "I'm the sales director. If we enforce this, my reps will lose customers and miss their volume targets. You're going to wreck the top line.", "goodResponse": "Volume targets caused the problem. Each small-customer tonne makes €570 today and €750 on policy, so we can lose up to 24% and still gain. Change the bonus to pocket margin and roll out in phases, starting with the worst accounts.", "level": "partner"},
+    {"when": "Final recommendation", "line": "I'm the CEO. Give me the answer in one minute.", "goodResponse": "It's price leakage, not cost. Enforce the discount policy (+€16.8M) and cut freight back to 1% (+€4.8M) for +€21.6M, which closes the €20M gap. Fix rep incentives so it sticks.", "level": "partner"}
+  ],
+  "recommendation": {
+    "answer": "The profit drop is discount creep, not a cost or volume problem. Enforce the discount policy in the order system and cut absorbed freight back to 2022 levels to recover about €21.6M a year, which brings EBIT back above €50M. Switch sales bonuses from tonnes to pocket margin so the leakage does not return.",
+    "reasons": [
+      "List price rose 20% but pocket price only 3.3% (+€60/t) while variable cost rose €150/t, which explains €18M of the €20M EBIT drop.",
+      "Leakage grew from 10% to 22.5% of list. At the old rate Kestrel would keep €60M more a year.",
+      "Moving each segment to policy is worth €16.8M, and freight back to 1% of list adds €4.8M, for €21.6M in total. Small customers could drop 24% of volume before the policy move loses money."
+    ],
+    "risk": "Some mid and small customers may switch to competitors. Roll out in phases, starting with the accounts furthest off policy, and track lost volume against the 24% break-even.",
+    "nextStep": "Pull account-level pocket prices for the 900 customers, pick the 50 furthest off policy, and start renegotiations next quarter while the order system gets hard discount caps.",
+    "mustHitNumbers": ["Leakage 10% → 22.5% of list", "−€90/t margin (−€18M)", "+€16.8M from policy compliance", "+€21.6M total vs €20M gap", "24% break-even volume loss"]
+  },
+  "rubricAnchors": {
+    "structure": {"strong": "Splits price into list vs pocket upfront and separates price, volume and cost effects.", "weak": "Generic revenue/cost tree that treats 'price' as one number."},
+    "quant": {"strong": "Works in € per tonne, volume-weights the segment gaps, and gets the 24% break-even.", "weak": "Compares indices directly, uses a simple average gap, or forgets off-invoice items."},
+    "judgment": {"strong": "Sees volume-based bonuses as the root cause and accepts some volume loss.", "weak": "Recommends cutting costs or another list price increase."},
+    "exhibits": {"strong": "Catches the index-base trap and the policy gap for small customers. Ignores the e-portal series.", "weak": "Reads the energy spike as the story or says small customers are fine."},
+    "synthesis": {"strong": "Answer-first: leakage, +€21.6M vs €20M gap, incentive fix, phased rollout.", "weak": "Recaps the three exhibits without a number-backed answer."},
+    "communication": {"strong": "Holds firm with numbers when the sales director pushes back.", "weak": "Backs down to 'maybe just large customers'."},
+    "understanding": {"strong": "Asks how net sales are defined and who controls discounts.", "weak": "Assumes reported price equals list price."}
+  },
+  "mustHit": [
+    "Pocket price barely moved (+€60/t) while variable cost rose €150/t",
+    "Leakage grew from 10% to 22.5% of list price",
+    "Mid and small customers are far above discount policy; fixing it is worth €16.8M",
+    "Policy plus freight fix recovers €21.6M, closing the €20M gap; change rep incentives"
+  ]
+}

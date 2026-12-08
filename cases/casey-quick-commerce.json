@@ -1,0 +1,199 @@
+{
+  "id": "casey-quick-commerce",
+  "title": "Zipcart: can 15-minute grocery delivery make money?",
+  "industry": "Retail & Consumer",
+  "type": "Profitability",
+  "format": "casey",
+  "difficulty": 1,
+  "minutes": 30,
+  "prompt": "Our client is Zipcart, a quick-commerce start-up that delivers groceries in 15 minutes from 40 small 'dark stores' (warehouses closed to the public) in one large city. Each store handles about 600 orders a day, and the average basket is €25. Zipcart loses money on every store, and investors have said the next funding round depends on a credible path to profitability within a year. The founders want to understand the economics per order and per store, and which levers can make Zipcart profitable.",
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Economics of an average order today",
+      "chart": "waterfall",
+      "columns": ["Item", "€ per order", "kind"],
+      "rows": [
+        ["Gross margin on €25 basket (24%)", 6.0, "total"],
+        ["Delivery fee", 2.0, "delta"],
+        ["Rider", -4.0, "delta"],
+        ["Picking and packing labour", -1.5, "delta"],
+        ["Packaging", -0.5, "delta"],
+        ["Payment fees", -0.5, "delta"],
+        ["Contribution per order", 1.5, "total"]
+      ],
+      "units": "€ per order, before store fixed costs and head office",
+      "footnote": "Rider cost is €4.00 per trip. Today each trip carries one order.",
+      "insight": "Each order contributes only €1.50 toward store fixed costs. The rider is the biggest cost and is paid per trip, so batching orders cuts it directly.",
+      "trap": "Gross margin is on the basket only. The delivery fee is extra income, not part of the 24%.",
+      "noise": "Packaging is small and not where the money is."
+    },
+    {
+      "id": "E2",
+      "title": "Fixed costs of one dark store",
+      "chart": "table",
+      "columns": ["Cost", "€ per month"],
+      "rows": [
+        ["Rent", 15000],
+        ["Shift managers and fixed staff", 12000],
+        ["Utilities and cooling", 3000],
+        ["Total", 30000]
+      ],
+      "units": "€ per store per month; assume 30 trading days per month",
+      "footnote": "Head office costs (tech, marketing, management) are €1.2M per month for the whole company and are not included above.",
+      "insight": "A store needs €1,000 of contribution a day. At €1.50 per order that is about 667 orders a day, more than the 600 average.",
+      "trap": "Head office costs are on top. Store break-even is not company break-even.",
+      "noise": ""
+    },
+    {
+      "id": "E3",
+      "title": "Orders per store per day by location",
+      "chart": "bar",
+      "columns": ["Location cluster", "Orders per store per day", "Average delivery time (minutes)"],
+      "rows": [
+        ["City centre (15 stores)", 900, 12],
+        ["Inner suburbs (15 stores)", 500, 14],
+        ["Outer suburbs (10 stores)", 300, 17]
+      ],
+      "units": "Average orders per store per day; minutes from order to door",
+      "footnote": "The overall average of 600 orders a day is weighted by the number of stores.",
+      "insight": "Only the 15 centre stores beat break-even today. The 10 outer stores each lose about €550 a day.",
+      "trap": "Simple average of the three clusters (567) is not the store average (600).",
+      "noise": "Delivery times are all within the 15-minute promise except outer suburbs, but they don't drive profit."
+    },
+    {
+      "id": "E4",
+      "title": "Profit levers tested in a 4-week pilot",
+      "chart": "table",
+      "columns": ["Lever", "Change", "Effect on orders"],
+      "rows": [
+        ["Delivery fee", "€2.00 → €3.00", "−10% orders"],
+        ["Minimum basket of €20", "Average basket €25 → €30", "included above"],
+        ["Rider batching", "1.25 orders per trip", "no effect"],
+        ["New rider uniforms", "Brand refresh", "no effect"]
+      ],
+      "units": "Pilot run in 5 stores; effects are combined",
+      "footnote": "Gross margin stays at 24% of the basket. Other per-order costs are unchanged.",
+      "insight": "Together the levers raise contribution from €1.50 to €4.50 per order, three times as much, even after losing 10% of orders.",
+      "trap": "Batching divides the rider cost per order by 1.25; it does not cut it by 25%.",
+      "noise": "New uniforms have no effect on profit."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multi",
+      "q": "To understand whether a single dark store can be profitable, which data do you need? Select all that apply.",
+      "options": [
+        "Contribution per order (margin, fees and variable costs)",
+        "Orders per store per day",
+        "Store fixed costs (rent, fixed staff, utilities)",
+        "Zipcart's number of app downloads",
+        "Founders' previous start-ups"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Store profit = orders × contribution per order − fixed costs. App downloads and founder history don't enter the equation."
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "q": "What is the contribution per order today, in €?",
+      "exhibitRef": "E1",
+      "answer": 1.5,
+      "unit": "€ per order",
+      "tolerance": 0.02,
+      "calc": "25*0.24+2-4-1.5-0.5-0.5",
+      "explanation": "€25 × 24% = €6.00 margin + €2.00 fee = €8.00 income. Minus €4.00 rider, €1.50 picking, €0.50 packaging and €0.50 payment = €1.50."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "q": "How many orders per day does a store need to break even on its own fixed costs?",
+      "exhibitRef": ["E1", "E2"],
+      "answer": 666.67,
+      "unit": "orders per day",
+      "tolerance": 2,
+      "calc": "(15000+12000+3000)/30/q2",
+      "explanation": "€30,000 per month / 30 days = €1,000 per day. €1,000 / €1.50 ≈ 667 orders a day, above today's average of 600."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "q": "Across all 40 stores averaging 600 orders a day, what is Zipcart's total store-level profit per day today, in €?",
+      "exhibitRef": ["E1", "E2"],
+      "answer": -4000,
+      "unit": "€ per day",
+      "tolerance": 10,
+      "calc": "40*(600*q2-(15000+12000+3000)/30)",
+      "explanation": "Per store: 600 × €1.50 − €1,000 = −€100 a day. × 40 = −€4,000 a day, before head office."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "q": "How much do the 10 outer-suburb stores lose together each day, in €? (Enter a negative number.)",
+      "exhibitRef": ["E1", "E2", "E3"],
+      "answer": -5500,
+      "unit": "€ per day",
+      "tolerance": 10,
+      "calc": "10*(300*q2-(15000+12000+3000)/30)",
+      "explanation": "Each outer store: 300 × €1.50 − €1,000 = −€550. × 10 = −€5,500 a day, more than the whole company's store-level loss. The centre stores make money (900 × 1.50 − 1,000 = +€350 each)."
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "q": "With all three pilot levers (fee €3.00, basket €30, 1.25 orders per rider trip), what is the new contribution per order, in €?",
+      "exhibitRef": ["E1", "E4"],
+      "answer": 4.5,
+      "unit": "€ per order",
+      "tolerance": 0.02,
+      "calc": "30*0.24+3-4/1.25-1.5-0.5-0.5",
+      "explanation": "Margin €30 × 24% = €7.20 + fee €3.00 = €10.20. Rider €4.00 / 1.25 = €3.20. Other costs €2.50. Contribution = €4.50."
+    },
+    {
+      "id": "q7",
+      "type": "numeric",
+      "q": "For an average store (600 orders a day before the 10% drop), what is daily store profit after the levers, in €?",
+      "exhibitRef": ["E2", "E4"],
+      "answer": 1430,
+      "unit": "€ per day",
+      "tolerance": 5,
+      "calc": "600*(1-0.1)*q6-(15000+12000+3000)/30",
+      "explanation": "Orders fall to 540. 540 × €4.50 = €2,430 − €1,000 fixed = +€1,430 a day."
+    },
+    {
+      "id": "q8",
+      "type": "numeric",
+      "q": "After the levers, what is Zipcart's monthly company profit including head office costs, in €M?",
+      "exhibitRef": "E2",
+      "answer": 0.516,
+      "unit": "€M per month",
+      "tolerance": 0.005,
+      "calc": "40*q7*30/1e6-1.2",
+      "explanation": "40 stores × €1,430 × 30 days = €1.716M, minus €1.2M head office = +€0.52M a month."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "q": "Which statement best describes Zipcart's path to profitability?",
+      "options": [
+        "Close all suburban stores and keep only the city centre",
+        "Roll out the fee, minimum basket and batching across all stores. Then review the outer-suburb stores if they still lose money",
+        "Cut packaging costs to zero",
+        "Grow to 80 stores to spread head office costs",
+        "Lower the delivery fee to win more orders"
+      ],
+      "answer": 1,
+      "explanation": "The pilot levers triple contribution per order and turn the company profitable (+€0.52M a month). Closing stores first gives up volume that the levers can make profitable. Adding stores before fixing unit economics multiplies losses."
+    },
+    {
+      "id": "q10",
+      "type": "text",
+      "q": "In 4–6 lines, what are the biggest risks to this plan, and how would you check them before rollout?",
+      "answer": "1) The 10% order loss could be larger outside the pilot stores, especially where competitors still charge €2. Roll out in waves and track orders per store weekly. 2) Batching may break the 15-minute promise in the outer suburbs (already 17 minutes). Test a 20-minute promise there. 3) Outer stores at 270 orders × €4.50 make only about €215 a day, a thin cushion. Review them after 3 months.",
+      "model": "1) The 10% order loss could be larger outside the pilot stores, especially where competitors still charge €2. Roll out in waves and track orders per store weekly. 2) Batching may break the 15-minute promise in the outer suburbs (already 17 minutes). Test a 20-minute promise there. 3) Outer stores at 270 orders × €4.50 make only about €215 a day, a thin cushion. Review them after 3 months.",
+      "explanation": "A strong answer names the volume risk, the service-promise risk and the weak outer stores, each with a test."
+    }
+  ],
+  "pitchPrompt": "The investors ask: is Zipcart's model fixable, and how? You have 60 seconds.",
+  "pitchModel": "Yes, the model is fixable. Today each order contributes only €1.50, so an average store with 600 orders loses €100 a day and the company loses money before head office. Three levers tested in our pilot, a €3 fee, a €20 minimum basket and batching 1.25 orders per rider, lift contribution to €4.50 per order even after losing 10% of orders. That makes each store about €1,430 a day and the company about €0.5M a month profitable after head office. The main risk is bigger order losses at full rollout. Next step: roll out in waves and review the outer-suburb stores after three months."
+}

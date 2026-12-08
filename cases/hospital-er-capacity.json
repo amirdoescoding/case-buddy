@@ -1,0 +1,225 @@
+{
+  "id": "hospital-er-capacity",
+  "title": "Kestrel Valley Hospital: the four-hour wait",
+  "industry": "Public sector & Health",
+  "type": "Operations",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 30,
+  "prompt": "Our client is the health authority that runs Kestrel Valley Hospital, a 600-bed public hospital serving a city of 450,000 people. Its emergency department (ED) sees about 200 patients a day, but only 76% leave the ED within 4 hours, against a national target of 95%. ED management wants to hire more emergency doctors, while ward managers say the hospital simply needs more beds. The health authority wants to know what is really causing the delays and what mix of clinicians and beds will meet the target. How would you approach this?",
+  "clarifying": [
+    {"q": "How exactly is the target measured?", "a": "95% of ED patients must leave the ED, either home, to a ward or to another hospital, within 4 hours of arrival.", "onlyIfAsked": false},
+    {"q": "Is there a budget?", "a": "Up to £4M a year of extra running costs. No new buildings are possible in the next two years.", "onlyIfAsked": false},
+    {"q": "How are ED doctors rostered?", "a": "Each shift is 8 hours: night 00:00–08:00, day 08:00–16:00, evening 16:00–24:00. The roster has not changed in six years.", "onlyIfAsked": true},
+    {"q": "How many ED patients are admitted to a ward?", "a": "About a quarter, 50 a day, are admitted to a medical ward. The rest go home after treatment.", "onlyIfAsked": true},
+    {"q": "Why do patients stay on the ward longer than needed?", "a": "Medically fit patients often wait for a home-care package or a care-home place, or for discharge paperwork that is only done after the afternoon ward round.", "onlyIfAsked": true},
+    {"q": "Can we hire more doctors quickly?", "a": "Yes, but recruiting takes about 6 months. An extra ED doctor costs about £0.15M a year.", "onlyIfAsked": true},
+    {"q": "Is demand seasonal?", "a": "Winter arrivals are about 10% higher. The data you will see is for an average month.", "onlyIfAsked": true}
+  ],
+  "structure": {
+    "hypothesis": "Two separate bottlenecks cause the breaches: too few doctors at the midday-to-evening peak (front door) and ward beds that free up too late in the day (back door). Fixing only one will not reach 95%.",
+    "buckets": [
+      "Demand: arrivals by hour and day, acuity, ambulance vs walk-in, seasonality",
+      "Front-door capacity: doctors and nurses by hour vs arrivals, time to be seen",
+      "Back-door flow: admitted patients waiting for a bed, ward occupancy, length of stay, discharge timing",
+      "Options and cost: re-roster, extra clinicians, extra beds, discharge programme, within £4M and no new buildings"
+    ],
+    "firstBranch": "Split the 48 daily breaches by cause: patients waiting to be seen vs admitted patients waiting for a ward bed. They need different fixes.",
+    "alternatives": [
+      "A patient-journey structure (arrival → triage → treatment → decision → leave) is strong if it ends with where time is lost.",
+      "Demand vs capacity is fine if capacity covers both ED clinicians and ward beds."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "ED arrivals vs doctor capacity by time of day (average weekday)",
+      "trigger": "Candidate asks about demand by hour, staffing or capacity in the ED.",
+      "chart": "line",
+      "columns": ["Time block", "Arrivals (patients per hour)", "Doctor capacity (patients per hour)", "Ambulance arrivals (patients per hour)"],
+      "rows": [
+        ["00–02", 4, 6, 1],
+        ["02–04", 3, 6, 1],
+        ["04–06", 2, 6, 1],
+        ["06–08", 5, 6, 1],
+        ["08–10", 10, 12, 2],
+        ["10–12", 14, 12, 3],
+        ["12–14", 14, 12, 3],
+        ["14–16", 13, 12, 3],
+        ["16–18", 12, 9, 3],
+        ["18–20", 12, 9, 3],
+        ["20–22", 8, 9, 2],
+        ["22–24", 3, 9, 1]
+      ],
+      "units": "Patients per hour, averaged over each 2-hour block",
+      "footnote": "Each doctor can assess and treat about 1.5 patients per hour. Rostered doctors: night 4, day 8, evening 6.",
+      "insight": "Over the day there is enough doctor capacity (216 patients vs 200 arrivals), but it sits in the wrong hours. Arrivals exceed capacity from 10:00 to 20:00, peaking at a shortfall of 3 patients an hour in the evening, while about 40% of night capacity sits idle (28 arrivals vs 48 capacity).",
+      "trap": "Rate trap: values are per hour, but each point is a 2-hour block. The queue builds to about 22 patients by 20:00, not 11.",
+      "noise": "Ambulance arrivals follow the same shape and are already included in total arrivals. They don't change the capacity picture."
+    },
+    {
+      "id": "E2",
+      "title": "4-hour breaches per day, by main cause",
+      "trigger": "Candidate asks why patients breach 4 hours or which patients wait longest.",
+      "chart": "bar",
+      "columns": ["Cause of breach", "Breaches per day (this year)", "Breaches per day (two years ago)"],
+      "rows": [
+        ["Admitted, waiting for a ward bed", 28, 12],
+        ["Waiting to be seen by a doctor", 14, 10],
+        ["Waiting for specialist review or tests", 4, 4],
+        ["Waiting for transport home", 2, 2]
+      ],
+      "units": "Average patients per day who spent more than 4 hours in the ED (48 in total this year)",
+      "footnote": "A patient is counted under the single cause that added the most time.",
+      "insight": "Of 48 daily breaches, 28 are admitted patients who have already been treated and are waiting for a ward bed. This is the cause that has grown most (12 → 28). More ED doctors cannot fix it.",
+      "trap": "Candidates add ED doctors for all 48 breaches. Only the 14 'waiting to be seen' are a doctor-capacity problem.",
+      "noise": "Waiting for transport home (2 a day) is small and unchanged."
+    },
+    {
+      "id": "E3",
+      "title": "Medical wards: beds and patient flow",
+      "trigger": "Candidate asks about ward beds, occupancy, length of stay or discharges.",
+      "chart": "table",
+      "columns": ["Metric", "Value"],
+      "rows": [
+        ["Medical ward beds", 310],
+        ["Admissions per day from the ED", 50],
+        ["Planned (elective) admissions per day", 10],
+        ["Average length of stay (days)", 5.0],
+        ["Of which: medically fit, waiting to leave (days)", 0.8],
+        ["Share of discharges before noon", "15%"],
+        ["Average patient age", 74],
+        ["Annual cost of one extra staffed bed (£M)", 0.25],
+        ["Annual cost of a discharge programme (£M)", 2.0]
+      ],
+      "units": "Averages for the last 12 months",
+      "footnote": "Wards need occupancy at or below 90% to take ED patients without delay. A discharge programme (discharge team, step-down care places, morning discharges) at a peer hospital cut waiting-to-leave time by 0.5 days per patient.",
+      "insight": "Wards run at ~97% occupancy (60 × 5.0 / 310). Getting to 90% by adding beds needs ~23 more beds (~£5.8M a year, and no space). Cutting delayed stays by 0.5 days does the same job: occupancy falls to ~87% for £2.0M.",
+      "trap": "Weighting trap: candidates use only the 50 ED admissions and forget the 10 planned admissions that also fill ward beds.",
+      "noise": "Average patient age is relevant context but not needed for the calculation."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "How many fewer breaches per day does Kestrel Valley need to hit the target?",
+      "steps": ["Today: 200 × (100% − 76%) = 48 breaches", "Allowed: 200 × 5% = 10", "Need to remove 38 a day"],
+      "calc": "200*(0.95-0.76)",
+      "answer": 38,
+      "tolerance": 0.5,
+      "unit": "breaches per day",
+      "commonError": "Stopping at 48 breaches and forgetting that 10 a day are allowed.",
+      "hints": ["Turn both percentages into patients.", "The gap is 95% − 76% = 19 points.", "19% of 200."]
+    },
+    {
+      "id": "m2",
+      "q": "How much doctor capacity does the ED have over a full day, in patients?",
+      "steps": ["Night 8 h × 6 = 48", "Day 8 h × 12 = 96", "Evening 8 h × 9 = 72", "Total 216 vs 200 arrivals: enough in total, wrong timing"],
+      "calc": "8*6+8*12+8*9",
+      "answer": 216,
+      "tolerance": 0.5,
+      "unit": "patients per day",
+      "commonError": "Concluding the ED needs many more doctors without checking total daily capacity.",
+      "hints": ["Multiply each shift's hourly capacity by its length.", "Each shift is 8 hours.", "48 + 96 + 72."]
+    },
+    {
+      "id": "m3",
+      "q": "How many extra doctors are needed to close the evening shortfall (16:00–20:00)?",
+      "steps": ["Arrivals 12 per hour vs capacity 9", "Shortfall 3 per hour / 1.5 per doctor", "= 2 doctors (e.g. a new 12:00–20:00 peak shift, one moved from nights)"],
+      "calc": "(12-9)/1.5",
+      "answer": 2,
+      "tolerance": 0.01,
+      "unit": "doctors",
+      "commonError": "Dividing by patients per 2-hour block, or sizing to the busiest arrivals number without subtracting existing capacity.",
+      "hints": ["Find the biggest hourly gap.", "Convert patients per hour to doctors.", "3 / 1.5."]
+    },
+    {
+      "id": "m4",
+      "q": "What is current medical-ward occupancy, in %?",
+      "steps": ["Beds in use = admissions per day × length of stay", "(50 + 10) × 5.0 = 300 beds", "300 / 310 = 96.8%"],
+      "calc": "(50+10)*5.0/310*100",
+      "answer": 96.77,
+      "tolerance": 0.2,
+      "unit": "%",
+      "commonError": "Using only the 50 ED admissions (81%) and concluding beds are fine.",
+      "hints": ["Little's law: occupied beds = arrivals × time in bed.", "Include planned admissions.", "300 / 310."]
+    },
+    {
+      "id": "m5",
+      "q": "With no other change, how many extra beds are needed to bring occupancy down to 90%?",
+      "steps": ["Beds needed = 300 / 0.9 = 333", "− 310 existing = ~23 extra beds", "Cost ≈ 23 × £0.25M = ~£5.8M a year, over budget, and no space"],
+      "calc": "(50+10)*5.0/0.9-310",
+      "answer": 23.33,
+      "tolerance": 0.2,
+      "unit": "beds",
+      "commonError": "Taking 10% of 310 (31 beds), i.e. reducing occupancy by 10 points on the wrong base.",
+      "hints": ["Occupied beds stay at 300.", "Beds needed = 300 / 90%.", "333 − 310."]
+    },
+    {
+      "id": "m6",
+      "q": "If the discharge programme cuts length of stay by 0.5 days, what would ward occupancy be, in %?",
+      "steps": ["New length of stay = 5.0 − 0.5 = 4.5 days", "60 × 4.5 = 270 beds in use", "270 / 310 = 87%, below 90%, for £2.0M a year"],
+      "calc": "(50+10)*(5.0-0.5)/310*100",
+      "answer": 87.1,
+      "tolerance": 0.2,
+      "unit": "%",
+      "commonError": "Cutting all 0.8 waiting days, which the peer evidence does not support.",
+      "hints": ["Only length of stay changes.", "60 × 4.5.", "270 / 310."]
+    },
+    {
+      "id": "m7",
+      "q": "If the doctor fix removes the 14 'waiting to be seen' breaches and the discharge programme removes the 28 'waiting for a bed' breaches, what share of patients would leave within 4 hours, in %?",
+      "steps": ["Remaining breaches = 48 − 14 − 28 = 6", "6 / 200 = 3%", "Performance = 97%, above 95%. Either fix alone: 83% or 90%"],
+      "calc": "100-(48-14-28)/200*100",
+      "answer": 97,
+      "tolerance": 0.1,
+      "unit": "%",
+      "commonError": "Stopping after one fix and assuming the target is met.",
+      "hints": ["Subtract both groups of breaches.", "6 breaches a day remain.", "6 / 200 = 3%."]
+    }
+  ],
+  "brainstorm": {
+    "q": "Beyond the roster change and the discharge programme, what else could cut ED waits?",
+    "buckets": [
+      {"name": "Reduce demand at the front door", "ideas": ["Urgent-care clinic or GP service next to the ED for minor cases", "Phone triage before arrival", "Ambulance crews treating more patients at home", "Frequent-attender case management"]},
+      {"name": "Faster flow inside the ED", "ideas": ["Senior doctor at triage during the peak", "Point-of-care blood tests", "Rapid-assessment area for walk-ins", "Clear targets for specialist review times"]},
+      {"name": "Ward discharge", "ideas": ["Plan discharge date on admission", "Prescriptions written the day before discharge", "Discharge lounge so beds free up in the morning", "Weekend discharges by senior doctors"]},
+      {"name": "Out-of-hospital capacity", "ideas": ["Step-down beds in community care", "Faster home-care packages with the local council", "Virtual wards with remote monitoring"]},
+      {"name": "Workforce", "ideas": ["Advanced nurse practitioners for minor injuries", "Flexible rosters by season", "Retention for experienced ED nurses"]}
+    ],
+    "goodBar": "At least 3 buckets with 2+ ideas each, and at least one idea outside the hospital walls (community care, home-care packages), since that is where the waiting-to-leave days come from."
+  },
+  "pushback": [
+    {"when": "After Exhibit 1", "line": "The chart clearly shows we are short of doctors. Let's hire five more.", "goodResponse": "Across the day we have 216 patients of capacity for 200 arrivals. The problem is timing: we are short 10:00–20:00 and idle at night. A peak shift of 2 doctors, partly funded by moving one from nights, closes the gap.", "level": "standard"},
+    {"when": "After Exhibit 2", "line": "So what? A breach is a breach. Why does the cause matter?", "goodResponse": "28 of the 48 breaches are patients already treated and waiting for a ward bed. Extra ED doctors don't help them. We need a ward-side fix as well as a front-door fix.", "level": "standard"},
+    {"when": "During the bed math", "line": "Your occupancy number looks wrong. With 50 admissions a day we're only at 81%.", "goodResponse": "Planned admissions use the same beds: 60 a day × 5.0 days = 300 beds, or 97% of 310. That is why ED patients can't get a bed.", "level": "standard"},
+    {"when": "After Exhibit 3", "line": "Ward managers say the only real answer is 25 more beds. Why not just build them?", "goodResponse": "We'd need ~23 beds at ~£5.8M a year, over the £4M budget, and there is no space for two years. Cutting delayed stays by 0.5 days frees the same capacity for £2.0M.", "level": "standard"},
+    {"when": "Final recommendation", "line": "I'm the chief executive. I go to the minister next week. Give me one sentence and one number I can defend.", "goodResponse": "We don't need more beds; we need doctors at the right hours and patients leaving earlier. Two peak-shift doctors plus a £2M discharge programme takes us from 76% to about 97% for about £2.3M a year.", "level": "partner"}
+  ],
+  "recommendation": {
+    "answer": "Fix both bottlenecks without building beds: add a 12:00–20:00 peak shift of 2 doctors (one moved from nights) and fund a £2.0M discharge programme. Together they take 4-hour performance from 76% to about 97% for roughly £2.3M a year, within the £4M budget.",
+    "reasons": [
+      "Doctor capacity is enough over the day (216 vs 200 patients) but short by up to 3 patients an hour from 10:00 to 20:00. Two peak-shift doctors close it.",
+      "28 of 48 daily breaches are admitted patients waiting for a bed, because wards run at ~97% occupancy.",
+      "Cutting delayed stays by 0.5 days brings occupancy to ~87% for £2.0M, versus ~23 extra beds at ~£5.8M a year that cannot be built in time."
+    ],
+    "risk": "The discharge programme depends on the local council providing home-care packages and step-down places. Without them, waiting-to-leave days won't fall.",
+    "nextStep": "Agree a joint discharge plan with the council and pilot morning discharges on two medical wards for 8 weeks, while recruiting for the peak shift.",
+    "mustHitNumbers": ["38 breaches a day to remove", "216 vs 200 daily capacity", "2 extra peak doctors", "~97% occupancy; 23 beds vs 0.5 days", "76% → ~97%"]
+  },
+  "rubricAnchors": {
+    "structure": {"strong": "Separates front door (doctors by hour) from back door (beds and discharges). States both may be needed.", "weak": "Treats it as 'more staff' or 'more beds' only."},
+    "quant": {"strong": "Uses Little's law with all 60 admissions and sees 216 vs 200 as a timing problem.", "weak": "Forgets planned admissions or reads per-hour values as per-block."},
+    "judgment": {"strong": "Chooses discharge flow over building beds given budget and space limits.", "weak": "Recommends 23 beds despite no space and an over-budget cost."},
+    "exhibits": {"strong": "Splits breaches by cause and ignores ambulance and age as noise.", "weak": "Treats all 48 breaches as a doctor problem."},
+    "synthesis": {"strong": "One combined plan with cost, performance (76% → 97%), a risk and a pilot.", "weak": "Lists ten ideas with no sizing."},
+    "communication": {"strong": "Gives the chief executive one defensible sentence and number.", "weak": "Overloads the answer with clinical detail."},
+    "understanding": {"strong": "Asks how the target is measured, the budget and how rosters work.", "weak": "Doesn't ask about constraints such as no new buildings."}
+  },
+  "mustHit": [
+    "Total doctor capacity is sufficient; the gap is 10:00–20:00 timing",
+    "28 of 48 breaches are admitted patients waiting for a bed",
+    "Wards run at ~97% occupancy; reaching 90% needs 23 beds or 0.5 fewer days per stay",
+    "Both fixes together reach ~97%, either alone falls short"
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "casey-heat-pump-capacity",
+  "title": "Halvard Thermal: how should we add heat-pump capacity?",
+  "industry": "Industrials",
+  "type": "Operations",
+  "format": "casey",
+  "difficulty": 2,
+  "minutes": 30,
+  "prompt": "Our client is Halvard Thermal, a European heat-pump maker with one plant that can build 200,000 units a year. Sales were 180,000 units in 2025, and the sales team forecasts 280,000 units by 2029 as countries phase out gas boilers. The COO has three options: extend the current plant, build a new plant in Poland, or use a contract manufacturer. The COO wants a recommendation on how Halvard should add capacity over the next four years.",
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Heat-pump demand forecast vs current capacity",
+      "chart": "line",
+      "columns": ["Year", "Base-case demand (k units)", "Low-case demand (k units)", "Current capacity (k units)", "Gas boiler sales index (2025 = 100)"],
+      "rows": [
+        ["2025", 180, 180, 200, 100],
+        ["2026", 200, 185, 200, 92],
+        ["2027", 225, 195, 200, 85],
+        ["2028", 250, 205, 200, 77],
+        ["2029", 280, 215, 200, 70]
+      ],
+      "units": "Thousand units per year; 2025 is actual",
+      "footnote": "Low case assumes subsidy cuts in Halvard's two largest markets.",
+      "insight": "Base demand grows ~11.7% a year and passes capacity in 2027. By 2029 the gap is 80k units in the base case but only 15k in the low case.",
+      "trap": "Demand equals capacity in 2026 (200 = 200), so the first shortfall is 2027, not 2026.",
+      "noise": "The gas boiler index is a different market on a different scale."
+    },
+    {
+      "id": "E2",
+      "title": "Capacity options",
+      "chart": "table",
+      "columns": ["Item", "A. Extend current plant", "B. New plant in Poland", "C. Contract manufacturer"],
+      "rows": [
+        ["Extra capacity (k units per year)", 100, 200, 80],
+        ["Capex (€M)", 60, 150, 0],
+        ["Variable cost per unit (€)", 3400, 3100, 3800],
+        ["Extra fixed cost (€M per year)", 8, 20, 0],
+        ["Available from", "mid-2027", "2029", "2026"],
+        ["Local language skills", "German", "Polish", "Turkish"]
+      ],
+      "units": "Average selling price is €4,000 per unit for all options",
+      "footnote": "Variable cost at the current plant is also €3,400 per unit.",
+      "insight": "A earns €600 a unit, B €900 and C €200. A and C can be ready before the 2027 gap. B can't, and B's 200k capacity is far more than the 80k gap.",
+      "trap": "Capex alone makes C look best, but C earns only €200 a unit.",
+      "noise": "Local language skills don't matter for this decision."
+    },
+    {
+      "id": "E3",
+      "title": "Sales team demand forecasts vs actual sales",
+      "chart": "bar",
+      "columns": ["Year", "Forecast made 12 months earlier (k units)", "Actual sales (k units)"],
+      "rows": [
+        ["2021", 120, 110],
+        ["2022", 140, 150],
+        ["2023", 170, 150],
+        ["2024", 175, 160]
+      ],
+      "units": "Thousand units",
+      "footnote": "2022 was boosted by the energy price spike.",
+      "insight": "Since 2023 the sales team has over-forecast by about 11%. Capacity that pays back even in the low case is safer.",
+      "trap": "2022 is an outlier and the one year the forecast was too low.",
+      "noise": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "type": "multi",
+      "q": "Which of these do you need to compare the three capacity options? Select all that apply.",
+      "options": [
+        "Demand forecast by year, including a downside case",
+        "Capex and lead time of each option",
+        "Contribution per unit under each option",
+        "The CEO's preferred country for a new plant",
+        "Extra fixed costs of each option",
+        "Current share price of Halvard's largest rival"
+      ],
+      "answer": [0, 1, 2, 4],
+      "explanation": "Capacity decisions need the size and timing of the gap (demand vs capacity), what each option costs to build and when it's ready, and what it earns per unit after fixed costs. Preferences and share prices don't size anything."
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "q": "What is the compound annual growth rate of base-case demand from 2025 to 2029, in %?",
+      "exhibitRef": "E1",
+      "answer": 11.68,
+      "unit": "%",
+      "tolerance": 0.3,
+      "calc": "((280/180)**(1/4)-1)*100",
+      "explanation": "280 / 180 = 1.556 over 4 years. The 4th root is about 1.117, so CAGR ≈ 11.7%. A simple average ((280 − 180) / 180 / 4 = 13.9%) overstates it."
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "q": "In the base case, how many units of demand will Halvard be unable to serve in 2029 without new capacity (in thousand units)?",
+      "exhibitRef": "E1",
+      "answer": 80,
+      "unit": "k units",
+      "tolerance": 0.5,
+      "calc": "280-200",
+      "explanation": "Base demand 280k − capacity 200k = 80k units. In the low case the gap is only 215 − 200 = 15k."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "q": "If Option A fills the 2029 base-case gap, what extra annual profit does it make in 2029 (contribution minus extra fixed cost), in €M?",
+      "exhibitRef": ["E1", "E2"],
+      "answer": 40,
+      "unit": "€M per year",
+      "tolerance": 0.5,
+      "calc": "(280-200)*(4000-3400)/1000-8",
+      "explanation": "Contribution = €4,000 − €3,400 = €600 per unit. 80k × €600 = €48M, minus €8M fixed = €40M."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "q": "What is the simple payback of Option A's €60M capex at that profit level, in years?",
+      "exhibitRef": "E2",
+      "answer": 1.5,
+      "unit": "years",
+      "tolerance": 0.05,
+      "calc": "60/q4",
+      "explanation": "€60M / €40M per year = 1.5 years."
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "q": "Option B would also serve the 80k-unit gap in 2029. What is its payback on €150M capex, in years?",
+      "exhibitRef": "E2",
+      "answer": 2.88,
+      "unit": "years",
+      "tolerance": 0.05,
+      "calc": "150/(80*(4000-3100)/1000-20)",
+      "explanation": "€900 × 80k = €72M, minus €20M fixed = €52M a year. €150M / €52M ≈ 2.9 years. Using the full 200k capacity would overstate it: demand isn't there."
+    },
+    {
+      "id": "q7",
+      "type": "numeric",
+      "q": "In the low case (215k units of demand in 2029), what annual profit would Option A make in 2029, in €M?",
+      "exhibitRef": ["E1", "E2"],
+      "answer": 1.0,
+      "unit": "€M per year",
+      "tolerance": 0.05,
+      "calc": "(215-200)*(4000-3400)/1000-8",
+      "explanation": "15k × €600 = €9M, minus €8M fixed = €1M. A barely breaks even in the low case, but its €60M is a much smaller bet than B's €150M."
+    },
+    {
+      "id": "q8",
+      "type": "numeric",
+      "q": "In 2023 and 2024 combined, by how much did the sales team's forecasts exceed actual sales, in %?",
+      "exhibitRef": "E3",
+      "answer": 11.29,
+      "unit": "%",
+      "tolerance": 0.2,
+      "calc": "((170+175)/(150+160)-1)*100",
+      "explanation": "Forecast 345k vs actual 310k = 11.3% over. If the 280k forecast is ~11% high, 2029 demand is closer to 250k, a gap of ~50k, which A covers easily."
+    },
+    {
+      "id": "q9",
+      "type": "mcq",
+      "q": "Which plan should Halvard choose?",
+      "options": [
+        "Build the Poland plant now: lowest variable cost",
+        "Extend the current plant (A) and use the contract manufacturer (C) to bridge 2027, deferring the Poland plant",
+        "Use the contract manufacturer only: no capex",
+        "Do nothing until demand is proven",
+        "Do A and B together to be safe"
+      ],
+      "answer": 1,
+      "explanation": "A pays back in 1.5 years and is ready mid-2027. C covers the 25k gap in 2027 until A is ready. B arrives too late (2029), has 2.5x more capacity than the gap, and is the biggest bet if the forecast is 11% high again. Keep B as an option for after 2029."
+    },
+    {
+      "id": "q10",
+      "type": "text",
+      "q": "What are the two biggest risks of your recommended plan, and what would you do about each?",
+      "answer": "1) Demand falls to the low case (subsidy cuts): A then only breaks even, so keep the extension modular and stage the second half of the line. 2) A's mid-2027 start slips, leaving a 2027–28 gap: sign a flexible contract with the manufacturer for up to 80k units with no minimum volume.",
+      "model": "1) Demand falls to the low case (subsidy cuts): A then only breaks even, so keep the extension modular and stage the second half of the line. 2) A's mid-2027 start slips, leaving a 2027–28 gap: sign a flexible contract with the manufacturer for up to 80k units with no minimum volume.",
+      "explanation": "A strong answer names one demand risk and one execution risk, each with a concrete mitigation."
+    }
+  ],
+  "pitchPrompt": "The COO has 60 seconds before the board meeting. What should Halvard do about capacity, and why?",
+  "pitchModel": "Extend the current plant now and use a contract manufacturer as a bridge, and keep the Poland plant on hold. Demand passes our 200k capacity in 2027 and could be 80k short by 2029. The extension costs €60M, makes about €40M a year and pays back in 1.5 years. It is ready by mid-2027, with the contract manufacturer covering the gap until then. Poland arrives too late, is sized for 200k when the gap is 80k, and our forecasts have run 11% high. The main risk is subsidy cuts. Next step: approve the extension and sign a flexible bridge contract this quarter."
+}

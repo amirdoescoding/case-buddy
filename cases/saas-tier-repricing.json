@@ -1,0 +1,232 @@
+{
+  "id": "saas-tier-repricing",
+  "title": "Ledgerline: seat pricing that shrinks with success",
+  "industry": "Technology",
+  "type": "Pricing",
+  "format": "live",
+  "difficulty": 3,
+  "minutes": 35,
+  "prompt": "Our client is Ledgerline, a B2B software company that sells accounts-payable automation to finance teams on three subscription tiers: Starter, Growth and Enterprise. Annual recurring revenue (ARR) grew 13% last year to $90.4M, but net revenue retention (NRR) fell from 112% two years ago to 98%. The board suspects the per-seat price model is breaking. The CEO wants a pricing and packaging plan that brings NRR back above 105% within two years. How would you approach this?",
+  "clarifying": [
+    {"q": "How exactly is NRR defined?", "a": "ARR at year end from customers who were already customers at the start of the year, divided by their ARR at the start. New customers are excluded.", "onlyIfAsked": false},
+    {"q": "What does Ledgerline sell and how is it priced today?", "a": "Invoice capture, approval workflows and supplier payments. All three tiers are priced per user seat per month; higher tiers unlock more features.", "onlyIfAsked": false},
+    {"q": "Why would seats go down?", "a": "Customers' accounts-payable teams are shrinking, partly because our own automation removes manual work. Fewer clerks need a login.", "onlyIfAsked": true},
+    {"q": "How do competitors price?", "a": "The two incumbents price per seat like us. Two newer entrants price per invoice processed.", "onlyIfAsked": true},
+    {"q": "What does it cost us to serve a customer?", "a": "Gross margin is about 80% in every tier. Processing one invoice costs us roughly $0.10 in cloud and OCR fees.", "onlyIfAsked": true},
+    {"q": "How do contracts and renewals work?", "a": "Annual contracts, renewals spread evenly through the year. Prices can only change at renewal.", "onlyIfAsked": true},
+    {"q": "Any constraints on the plan?", "a": "No discounting war, and the sales team cannot grow next year, so the plan must work through renewals.", "onlyIfAsked": true}
+  ],
+  "structure": {
+    "hypothesis": "NRR is falling because the price metric (seats) is shrinking while the value customers get (invoices processed) is growing. Moving the mid-market tier to a usage-linked price, and taking price in the low tier, can restore NRR.",
+    "buckets": [
+      "Diagnose NRR: expansion vs contraction vs churn, by tier, in dollars",
+      "Value metric: what customers actually get value from (invoices, payments) vs what we charge for (seats)",
+      "Price level and packaging per tier: list price, feature fences, platform fee vs usage fee",
+      "Customer and competitive response: churn risk by tier, per-invoice entrants, migration path"
+    ],
+    "firstBranch": "Split the NRR drop into churn vs seat contraction by tier before talking about price. The fix for losing logos is different from the fix for shrinking accounts.",
+    "alternatives": [
+      "A classic 3C pricing structure (cost, customer value, competition) is fine if it gets to the value-metric question.",
+      "A revenue = customers × ARPU tree works if ARPU is split into seats × price per seat."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "ARR bridge, start to end of FY25",
+      "trigger": "Candidate asks how ARR or NRR moved, or about expansion, contraction and churn.",
+      "chart": "waterfall",
+      "columns": ["Item", "$M", "kind"],
+      "rows": [
+        ["ARR start FY25", 80.0, "total"],
+        ["New customers", 12.0, "delta"],
+        ["Seat expansion", 4.0, "delta"],
+        ["Add-on modules", 1.6, "delta"],
+        ["Seat contraction", -4.8, "delta"],
+        ["Logo churn", -2.4, "delta"],
+        ["ARR end FY25", 90.4, "total"]
+      ],
+      "units": "$M of ARR",
+      "footnote": "Add-on module sales were $1.5M the year before.",
+      "insight": "Excluding new customers, the existing base went from $80.0M to $78.4M: NRR 98%. The biggest negative is seat contraction ($4.8M), twice logo churn ($2.4M). Accounts are shrinking more than they are leaving.",
+      "trap": "Total ARR grew 13%, which looks healthy. NRR must exclude the $12M from new customers.",
+      "noise": "Add-on modules (+$1.6M) are stable year on year and not the cause."
+    },
+    {
+      "id": "E2",
+      "title": "FY25 retention by tier",
+      "trigger": "Candidate asks which tier drives contraction or churn.",
+      "chart": "table",
+      "columns": ["Tier", "Customers", "ARR at start of FY25 ($M)", "ARR lost to seat cuts", "ARR lost to logo churn", "Gross margin"],
+      "rows": [
+        ["Starter", 2000, 10, "2%", "12%", "78%"],
+        ["Growth", 1000, 30, "10%", "2%", "81%"],
+        ["Enterprise", 200, 40, "4%", "1.5%", "82%"],
+        ["Total", 3200, 80, "6%", "3%", "81%"]
+      ],
+      "units": "Percentages are of each tier's start-of-year ARR",
+      "footnote": "List prices: Starter $50, Growth $70, Enterprise $90 per seat per month.",
+      "insight": "Growth tier seat cuts cost $3.0M, 62.5% of all contraction. Starter has the scary churn rate (12%) but it is only $1.2M. The core problem is mid-market accounts shrinking, not small customers leaving.",
+      "trap": "% vs absolute: Starter's 12% churn rate jumps out, but on a $10M base it is worth less than half of Growth's seat cuts.",
+      "noise": "Gross margin is ~80% in every tier and does not explain retention."
+    },
+    {
+      "id": "E3",
+      "title": "Growth tier: seats vs usage per customer (index, FY22 = 100)",
+      "trigger": "Candidate asks why Growth customers cut seats, or what value customers get from the product.",
+      "chart": "line",
+      "columns": ["Year", "Seats per customer", "Invoices processed per customer", "ARR per customer", "Support tickets per customer"],
+      "rows": [
+        ["FY22", 100, 100, 100, 100],
+        ["FY23", 104, 118, 103, 110],
+        ["FY24", 96, 142, 98, 115],
+        ["FY25", 86, 173, 90, 112]
+      ],
+      "units": "Index, FY22 = 100",
+      "footnote": "Invoices processed per Growth customer grew 22% in FY25.",
+      "insight": "Customers process 73% more invoices than in FY22 with 14% fewer seats. Our price tracks seats, so we earn less as we deliver more. The price metric is broken, not the product.",
+      "trap": "Index trap: the lines show change, not size. You cannot read the dollar value of usage from this chart.",
+      "noise": "Support tickets rose then flattened. Tempting as a satisfaction signal, but it has no link to the seat decline."
+    },
+    {
+      "id": "E4",
+      "title": "Repricing pilots, 6-week test at renewal",
+      "trigger": "Release when the candidate proposes a price increase or a usage-based model.",
+      "chart": "table",
+      "columns": ["Pilot", "Price change", "Extra logo churn vs control", "CSAT (1–5)"],
+      "rows": [
+        ["Starter: list price +20%", "+20%", "6 pts", 4.1],
+        ["Starter: list price +35%", "+35%", "24 pts", 3.6],
+        ["Growth: hybrid $12,000 platform fee + $0.75 per invoice", "0% at launch", "1 pt", 4.3]
+      ],
+      "units": "Extra churn = percentage points of tier customers lost on top of normal churn",
+      "footnote": "Growth customers processed 24,000 invoices each on average in FY25. The hybrid replaces seat fees completely.",
+      "insight": "The hybrid is revenue-neutral on day one ($12k + 24,000 × $0.75 = $30k, the current Growth ARPU) and then grows with invoices. Starter +20% adds $1.28M; +35% loses too many customers and adds only $0.26M.",
+      "trap": "Candidates pick +35% because the price is higher, without netting the churn.",
+      "noise": "CSAT differences are small and not decision-relevant."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "Using Exhibit 1, what was Ledgerline's NRR in FY25, in %?",
+      "steps": ["End ARR $90.4M − new customers $12.0M = $78.4M from existing customers", "78.4 / 80.0 = 98%"],
+      "calc": "(90.4-12)/80*100",
+      "answer": 98.0,
+      "tolerance": 0.1,
+      "unit": "%",
+      "commonError": "Using total ARR growth (90.4 / 80 = 113%) and including new customers.",
+      "hints": ["NRR only looks at customers you already had.", "Strip out the new-customer bar.", "78.4 / 80."]
+    },
+    {
+      "id": "m2",
+      "q": "What share of total seat contraction comes from the Growth tier, in %?",
+      "steps": ["Growth seat cuts = $30M × 10% = $3.0M", "Total contraction = $4.8M", "3.0 / 4.8 = 62.5%"],
+      "calc": "30*0.10/4.8*100",
+      "answer": 62.5,
+      "tolerance": 0.5,
+      "unit": "%",
+      "commonError": "Comparing percentages across tiers instead of dollars.",
+      "hints": ["Turn each tier's % into dollars.", "Growth: 10% of $30M.", "3.0 out of 4.8."]
+    },
+    {
+      "id": "m3",
+      "q": "Under the hybrid model in Exhibit 4, what would the average Growth customer pay next year if invoice volume keeps growing 22%, in $k?",
+      "steps": ["Invoices next year = 24,000 × 1.22 = 29,280", "Usage fee = 29,280 × $0.75 = $21,960", "+ platform fee $12,000 = $33,960 ≈ $34.0k"],
+      "calc": "(12000+0.75*24000*(1+0.22))/1000",
+      "answer": 33.96,
+      "tolerance": 0.05,
+      "unit": "$k per customer",
+      "commonError": "Growing the platform fee too, or forgetting to grow the invoice volume.",
+      "hints": ["Only the usage part grows with invoices.", "Next year's invoices: 24,000 × 1.22.", "12,000 + 0.75 × 29,280."]
+    },
+    {
+      "id": "m4",
+      "q": "Under seat pricing, Growth ARPU of $30k would fall another ~10% next year as seats keep shrinking. How much more Growth-tier ARR does the hybrid produce next year across 1,000 customers, before churn, in $M?",
+      "steps": ["Seat model ARPU = $30k × 0.90 = $27.0k", "Hybrid ARPU = $33.96k", "Difference $6.96k × 1,000 customers = $6.96M"],
+      "calc": "(m3-30*(1-0.10))*1000/1000",
+      "answer": 6.96,
+      "tolerance": 0.05,
+      "unit": "$M",
+      "commonError": "Comparing the hybrid with today's $30k instead of with where seat pricing is heading ($27k).",
+      "hints": ["The right comparison is next year vs next year.", "Seat model: $30k minus 10%.", "(33.96 − 27) × 1,000 customers, in $k → $M."]
+    },
+    {
+      "id": "m5",
+      "q": "For Starter, what is the maximum share of customers Ledgerline can lose and still not lose revenue with a 20% price increase, in %?",
+      "steps": ["Revenue neutral when (1 + 20%) × (1 − x) = 1", "x = 0.20 / 1.20 = 16.7%"],
+      "calc": "0.20/(1+0.20)*100",
+      "answer": 16.67,
+      "tolerance": 0.1,
+      "unit": "%",
+      "commonError": "Answering 20%: a 20% price rise does not offset a 20% customer loss (1.2 × 0.8 = 0.96).",
+      "hints": ["Set new price × remaining customers equal to today's revenue.", "1.2 × (1 − x) = 1.", "x = 0.2 / 1.2."]
+    },
+    {
+      "id": "m6",
+      "q": "Using the +20% Starter pilot, how much ARR does the price rise add, in $M?",
+      "steps": ["Extra churn 6 pts is well below the 16.7% break-even", "$10M × 1.20 × (1 − 0.06) = $11.28M", "Gain = +$1.28M (vs +$0.26M at +35%: 10 × 1.35 × 0.76 − 10)"],
+      "calc": "10*(1+0.20)*(1-0.06)-10",
+      "answer": 1.28,
+      "tolerance": 0.02,
+      "unit": "$M",
+      "commonError": "Picking the +35% option without netting off its 24 pts of extra churn.",
+      "hints": ["Apply the price rise and the lost customers together.", "10 × 1.2 × 0.94.", "Subtract the $10M you had."]
+    },
+    {
+      "id": "m7",
+      "q": "Roughly what NRR would Ledgerline reach if both changes are added to the FY25 base, in %?",
+      "steps": ["Extra ARR = 6.96 + 1.28 = $8.24M", "8.24 / 80 = +10.3 pts", "98% + 10.3 = ~108%, above the 105% target"],
+      "calc": "m1+(m4+m6)/80*100",
+      "answer": 108.3,
+      "tolerance": 0.1,
+      "unit": "%",
+      "commonError": "Dividing by end ARR of $90.4M, which includes new customers.",
+      "hints": ["NRR uses start-of-year ARR from existing customers.", "Add both gains and divide by $80M.", "98 + 10.3."]
+    }
+  ],
+  "brainstorm": {
+    "q": "Moving Growth customers off seats is a big change. What could go wrong, and how would you manage the migration?",
+    "buckets": [
+      {"name": "Customer reaction", "ideas": ["Bill shock for high-volume customers: cap year-one increases", "Show customers a side-by-side bill before renewal", "Let customers choose seat or hybrid for one renewal cycle", "Volume tiers so price per invoice falls at scale"]},
+      {"name": "Competition", "ideas": ["Per-invoice entrants may undercut $0.75", "Incumbents may target our unhappy customers with seat discounts", "Bundle payments into the platform fee to raise switching costs"]},
+      {"name": "Revenue predictability", "ideas": ["Committed annual invoice volumes with true-up", "Minimum platform fee protects downside", "New forecasting model for finance"]},
+      {"name": "Internal readiness", "ideas": ["Billing system must meter invoices", "Sales compensation moves from seats to committed volume", "Customer success tracks usage, not logins"]},
+      {"name": "Other tiers", "ideas": ["Keep Starter on seats but raise price 20%", "Pilot hybrid for Enterprise with negotiated volume bands", "Fence features so Starter customers upgrade"]}
+    ],
+    "goodBar": "At least 3 buckets with 2+ ideas each. Strong candidates name bill shock and billing-system readiness as the top two risks and suggest a phased, opt-in migration."
+  },
+  "pushback": [
+    {"when": "After Exhibit 1", "line": "ARR grew 13% last year. Why is the board so worried?", "goodResponse": "The growth is all new customers. The existing base shrank: NRR 98%, down from 112%. Without new sales we would be shrinking, and seat contraction ($4.8M) is the biggest leak.", "level": "standard"},
+    {"when": "After Exhibit 2", "line": "Starter churns 12% a year. Surely that is where we focus?", "goodResponse": "In dollars Starter churn is $1.2M. Growth seat cuts are $3.0M, 62.5% of all contraction. Fix Growth first; Starter gets a simple price move.", "level": "standard"},
+    {"when": "After Exhibit 3", "line": "So what? Customers cut seats because of hiring freezes. That's macro, not pricing.", "goodResponse": "Invoices per customer are up 73% while seats are down 14%. Customers get more value from us every year; we just don't charge for it. That is a pricing-model problem we control.", "level": "standard"},
+    {"when": "After the Starter math", "line": "The +35% pilot has the higher price. Why leave money on the table?", "goodResponse": "It loses 24 pts of customers, just under its 25.9% break-even, so it adds just $0.26M vs $1.28M at +20%, and it shrinks the pool that upgrades to Growth.", "level": "standard"},
+    {"when": "Final recommendation", "line": "I'm the CEO. Usage pricing makes our revenue less predictable and our biggest customers will see bigger bills. Convince me in one minute.", "goodResponse": "The hybrid is revenue-neutral on day one and adds ~$7M next year vs seat pricing. A $12k platform fee keeps a predictable floor. Protect big customers with volume bands and a year-one cap, and migrate at renewal. NRR goes to ~108%.", "level": "partner"}
+  ],
+  "recommendation": {
+    "answer": "Move the Growth tier from per-seat pricing to a hybrid of a $12,000 platform fee plus $0.75 per invoice, migrated at renewal. Raise Starter list prices by 20%. Together this lifts NRR from 98% to about 108%, above the 105% target.",
+    "reasons": [
+      "NRR is 98% because existing accounts shrink: seat contraction is $4.8M, and $3.0M (62.5%) of it is the Growth tier.",
+      "Growth customers process 73% more invoices than in FY22 with 14% fewer seats. The hybrid is revenue-neutral at launch and earns $6.96M more next year than seat pricing.",
+      "Starter +20% stays far below the 16.7% break-even churn (pilot: 6 pts) and adds $1.28M; +35% adds only $0.26M."
+    ],
+    "risk": "Bill shock for the heaviest users could push them to per-invoice entrants. Mitigate with volume bands and a cap on year-one increases.",
+    "nextStep": "Upgrade billing to meter invoices, then run the hybrid as opt-in for the next quarter's Growth renewals and track churn against a seat-priced control group.",
+    "mustHitNumbers": ["NRR 98% excluding $12M new ARR", "$3.0M = 62.5% of contraction from Growth", "+$6.96M hybrid vs seats", "16.7% break-even churn, +$1.28M Starter", "NRR ~108%"]
+  },
+  "rubricAnchors": {
+    "structure": {"strong": "Splits NRR into expansion, contraction and churn by tier, and separates price level from price metric.", "weak": "Generic 'raise prices / cut costs' structure with no value-metric lens."},
+    "quant": {"strong": "Strips new logos out of NRR, uses dollars not %, and gets the 0.2 / 1.2 break-even right.", "weak": "Uses 113% ARR growth as NRR, or says a 20% price rise absorbs 20% churn."},
+    "judgment": {"strong": "Sees seats decoupling from value and protects big customers in the migration.", "weak": "Recommends a blanket price rise across all tiers."},
+    "exhibits": {"strong": "Reads the index chart as relative change and ignores support tickets and gross margin.", "weak": "Treats index values as absolute volumes or chases the 12% Starter churn."},
+    "synthesis": {"strong": "Answer-first with the 98% → ~108% path, two levers sized, one risk, one test.", "weak": "Lists pricing models without choosing one or sizing it."},
+    "communication": {"strong": "Explains the hybrid in one sentence a CFO would understand.", "weak": "Jargon about 'value-based monetisation' with no numbers."},
+    "understanding": {"strong": "Asks how NRR is defined and why seats are falling.", "weak": "Never clarifies whether new customers are in NRR."}
+  },
+  "mustHit": [
+    "NRR is 98% once new-customer ARR is excluded; contraction beats churn",
+    "Growth-tier seat cuts are 62.5% of contraction while usage is up 73%",
+    "Hybrid platform + per-invoice pricing is neutral at launch and adds ~$7M next year",
+    "Starter +20% is safe vs the 16.7% break-even; NRR returns to ~108%"
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "id": "logistics-saas-synergy",
+  "title": "Corvane and Lanecraft: do the synergies pay for the premium?",
+  "industry": "Technology",
+  "type": "M&A",
+  "format": "live",
+  "difficulty": 3,
+  "minutes": 35,
+  "prompt": "Our client is Corvane Group, a European freight-forwarding group with €6B in revenue. Corvane has agreed in principle to buy Lanecraft, a fast-growing logistics-software company with €90M of annual recurring revenue, for €600M. Lanecraft's standalone value is estimated at €420M, and Corvane's management says €82M a year of synergies more than justify the premium. The board wants an independent view on whether the synergies justify the price before signing next month. How would you approach this?",
+  "clarifying": [
+    {
+      "q": "What exactly does the board want?",
+      "a": "To know whether realistic synergies cover the premium plus integration costs, and if not, the most Corvane should pay.",
+      "onlyIfAsked": false
+    },
+    {
+      "q": "What does Lanecraft sell?",
+      "a": "Cloud software for transport management and shipment tracking, sold by subscription to shippers and freight forwarders.",
+      "onlyIfAsked": false
+    },
+    {
+      "q": "How should we value synergies?",
+      "a": "Use Corvane's rule of thumb: tax rate 25%, and a permanent after-tax synergy is worth 10x its annual amount (10% discount rate).",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Who are Lanecraft's customers?",
+      "a": "About 1,200 customers. Shippers make up 70% of recurring revenue; the other 30% comes from freight forwarders, some of which compete with Corvane.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "What does Corvane use for tracking today?",
+      "a": "An in-house tracking system that costs about €12M a year to run and is due for a costly upgrade.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Is the price final?",
+      "a": "No, it can be renegotiated before signing. A private-equity fund bid €560M earlier in the process.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "How would cross-selling work?",
+      "a": "Corvane's sales force of 400 would offer Lanecraft software to Corvane's 20,000 shipper customers, many of whom use spreadsheets or email today.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Why does Corvane want Lanecraft?",
+      "a": "To offer digital tools to shippers and to replace its own outdated tracking system.",
+      "onlyIfAsked": true
+    }
+  ],
+  "structure": {
+    "hypothesis": "The deal makes strategic sense, but management's €82M mixes revenue with profit and ignores timing and delivery risk. Realistic synergies probably fall short of the €230M hurdle at €600M.",
+    "buckets": [
+      "Hurdle: premium over standalone value plus one-off integration costs",
+      "Cost synergies: IT replacement, hosting, overlapping sales and admin; check for double counting",
+      "Revenue synergies: cross-sell and upsell, converted to profit, with delivery risk",
+      "Timing and risk: phasing, probability, dis-synergies (customers who compete with Corvane), price and structure"
+    ],
+    "firstBranch": "Set the hurdle first: how much synergy value is needed to justify the premium. Then rebuild the synergies in profit terms and haircut them.",
+    "alternatives": [
+      "Strategic fit / valuation / synergies / risks is fine if it ends with a synergy value vs the premium.",
+      "A value-bridge structure (standalone value + synergies − integration cost vs price) is strong."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "From price paid to the synergy hurdle",
+      "trigger": "Candidate asks about the price, the premium or what the synergies need to cover.",
+      "chart": "waterfall",
+      "columns": [
+        "Item",
+        "€M",
+        "kind"
+      ],
+      "rows": [
+        [
+          "Price paid",
+          600,
+          "total"
+        ],
+        [
+          "Lanecraft standalone value",
+          -420,
+          "delta"
+        ],
+        [
+          "Premium paid",
+          180,
+          "total"
+        ],
+        [
+          "One-off integration costs",
+          50,
+          "delta"
+        ],
+        [
+          "Synergy value needed",
+          230,
+          "total"
+        ]
+      ],
+      "units": "€M",
+      "footnote": "Standalone value from a discounted cash flow of Lanecraft's own plan. Bankers note listed logistics-software companies trade at about 8x recurring revenue.",
+      "insight": "Corvane needs €230M of synergy value, not €180M, because integration costs must also be recovered. That is the bar to clear.",
+      "trap": "Candidates often compare synergies with the €180M premium and forget the €50M of integration costs.",
+      "noise": "The 8x revenue multiple (8 × €90M = €720M) suggests a bargain, but it is not relevant to whether Corvane earns back its premium."
+    },
+    {
+      "id": "E2",
+      "title": "Management's synergy case, annual run-rate by year 5",
+      "trigger": "Candidate asks what the synergies are made of.",
+      "chart": "bar",
+      "columns": [
+        "Lever",
+        "Run-rate (€M per year)"
+      ],
+      "rows": [
+        [
+          "Retire IT system",
+          12
+        ],
+        [
+          "Cloud hosting",
+          3
+        ],
+        [
+          "Sales & admin",
+          5
+        ],
+        [
+          "Office merge",
+          2
+        ],
+        [
+          "Cross-sell",
+          45
+        ],
+        [
+          "Upsell modules",
+          15
+        ]
+      ],
+      "units": "€M per year at full run-rate; management total = €82M",
+      "footnote": "Retire IT system = Corvane's in-house tracking system. Cross-sell = to Corvane's shippers. Cross-sell and upsell are shown as revenue. Lanecraft's EBIT margin on extra software revenue is 40%. Office merge is already in Lanecraft's standalone plan.",
+      "insight": "Management adds revenue to cost savings. In profit terms the synergies are €44M a year: €20M of cost (excluding the double-counted office) plus 40% of €60M revenue (€24M).",
+      "trap": "The footnote: €60M of the €82M is revenue, not profit. Valuing €82M at 10x after tax gives €615M, more than the whole price.",
+      "noise": "Office merge (€2M) looks like a synergy but is already in the standalone value."
+    },
+    {
+      "id": "E3",
+      "title": "Synergy ramp-up benchmark from Corvane's past acquisitions",
+      "trigger": "Candidate asks about timing, phasing or how likely the synergies are.",
+      "chart": "line",
+      "columns": [
+        "Year after closing",
+        "Cost synergies (% of run-rate)",
+        "Revenue synergies (% of run-rate)",
+        "Freight volume index (year 1 = 100)"
+      ],
+      "rows": [
+        [
+          "Year 1",
+          50,
+          0,
+          100
+        ],
+        [
+          "Year 2",
+          100,
+          10,
+          102
+        ],
+        [
+          "Year 3",
+          100,
+          30,
+          104
+        ],
+        [
+          "Year 4",
+          100,
+          60,
+          106
+        ],
+        [
+          "Year 5",
+          100,
+          100,
+          108
+        ]
+      ],
+      "units": "% of full run-rate achieved; freight index is an index",
+      "footnote": "Discounting the ramp-up at 10%, cost synergies are worth 95% and revenue synergies 75% of their full capitalized value. In Corvane's past software deals, cost synergies were delivered in full but only half of planned revenue synergies were delivered.",
+      "insight": "Cost synergies arrive fast and are in Corvane's control. Revenue synergies take five years and only half have been delivered in the past. After timing and probability, synergy value is about €210M, €20M short of the €230M hurdle.",
+      "trap": "Applying the timing haircut but forgetting the 50% delivery rate on revenue synergies, or applying both haircuts to cost synergies too.",
+      "noise": "The freight volume index is about the market, not about the synergies."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "How much synergy value does Corvane need to justify the deal, in €M?",
+      "steps": [
+        "Premium = 600 − 420 = €180M",
+        "+ €50M integration = €230M"
+      ],
+      "calc": "600-420+50",
+      "answer": 230,
+      "tolerance": 0.5,
+      "unit": "€M",
+      "commonError": "Stopping at the €180M premium.",
+      "hints": [
+        "Price minus standalone value is the premium.",
+        "One-off integration costs must be recovered too.",
+        "180 + 50."
+      ]
+    },
+    {
+      "id": "m2",
+      "q": "What are the real annual run-rate synergies in EBIT terms, in €M?",
+      "steps": [
+        "Cost: 12 + 3 + 5 = €20M (office already in standalone plan)",
+        "Revenue: (45 + 15) × 40% = €24M",
+        "Total = €44M, not €82M"
+      ],
+      "calc": "12+3+5+(45+15)*0.40",
+      "answer": 44,
+      "tolerance": 0.05,
+      "unit": "€M per year",
+      "commonError": "Including the €2M office or counting revenue as profit.",
+      "hints": [
+        "Revenue synergies need a margin.",
+        "Drop anything already in the standalone plan.",
+        "20 + 24."
+      ]
+    },
+    {
+      "id": "m3",
+      "q": "What are the cost synergies worth after tax and phasing, in €M?",
+      "steps": [
+        "€20M × (1 − 25%) = €15M after tax",
+        "× 10 = €150M",
+        "× 95% for phasing = €142.5M"
+      ],
+      "calc": "(12+3+5)*(1-0.25)*10*0.95",
+      "answer": 142.5,
+      "tolerance": 0.5,
+      "unit": "€M",
+      "commonError": "Applying the 50% delivery haircut to cost synergies as well.",
+      "hints": [
+        "Tax first, then capitalize at 10x.",
+        "Then apply the 95% phasing factor.",
+        "15 × 10 × 0.95."
+      ]
+    },
+    {
+      "id": "m4",
+      "q": "What are the revenue synergies worth after margin, tax, phasing and delivery risk, in €M?",
+      "steps": [
+        "€60M revenue × 40% = €24M EBIT",
+        "× 75% after tax = €18M × 10 = €180M",
+        "× 75% phasing = €135M",
+        "× 50% delivery = €67.5M"
+      ],
+      "calc": "(45+15)*0.40*(1-0.25)*10*0.75*0.5",
+      "answer": 67.5,
+      "tolerance": 0.5,
+      "unit": "€M",
+      "commonError": "Applying only one of the two haircuts.",
+      "hints": [
+        "Convert revenue to EBIT first.",
+        "Then tax and the 10x rule.",
+        "Then 75% phasing and 50% delivery."
+      ]
+    },
+    {
+      "id": "m5",
+      "q": "By how much do realistic synergies exceed (or fall short of) the hurdle, in €M?",
+      "steps": [
+        "Synergy value = 142.5 + 67.5 = €210M",
+        "Hurdle = €230M",
+        "Shortfall = −€20M"
+      ],
+      "calc": "m3+m4-m1",
+      "answer": -20,
+      "tolerance": 0.5,
+      "unit": "€M",
+      "commonError": "Comparing with the €180M premium and concluding there is €30M of headroom.",
+      "hints": [
+        "Add cost and revenue synergy value.",
+        "Compare with the hurdle from m1.",
+        "210 − 230."
+      ]
+    },
+    {
+      "id": "m6",
+      "q": "What is the maximum price Corvane should pay so the synergies just cover the premium and integration costs, in €M?",
+      "steps": [
+        "Standalone value €420M + synergies €210M − integration €50M = €580M",
+        "€20M below the agreed €600M, and still above the PE fund's €560M bid"
+      ],
+      "calc": "420+m3+m4-50",
+      "answer": 580,
+      "tolerance": 0.5,
+      "unit": "€M",
+      "commonError": "Adding synergies to standalone value but forgetting to subtract integration costs (€630M).",
+      "hints": [
+        "Value to Corvane = standalone + synergies − integration.",
+        "Synergies are worth €210M.",
+        "420 + 210 − 50."
+      ]
+    }
+  ],
+  "brainstorm": {
+    "q": "What could go wrong after closing that would make the synergies even smaller?",
+    "buckets": [
+      {
+        "name": "Customer dis-synergies",
+        "ideas": [
+          "Forwarder customers (30% of revenue) leave because Corvane is a competitor",
+          "Shippers worry their data will be used by Corvane's sales team",
+          "Competing forwarders stop recommending Lanecraft"
+        ]
+      },
+      {
+        "name": "People",
+        "ideas": [
+          "Founders and key engineers leave after earn-outs or vesting",
+          "Culture clash between a software start-up and a freight group",
+          "Sales force not trained to sell software"
+        ]
+      },
+      {
+        "name": "Integration",
+        "ideas": [
+          "In-house system migration takes longer, delaying the €12M saving",
+          "Integration costs overrun the €50M",
+          "Product roadmap slows while teams focus on Corvane"
+        ]
+      },
+      {
+        "name": "Commercial",
+        "ideas": [
+          "Corvane shippers prefer free tools bundled with freight",
+          "Software pricing pressure from rivals",
+          "Freight downturn cuts shipper budgets"
+        ]
+      }
+    ],
+    "goodBar": "At least 3 buckets with 2+ ideas each. A strong answer quantifies the forwarder risk: 30% of €90M is €27M of recurring revenue that could leave, and proposes ring-fencing Lanecraft as an independent unit."
+  },
+  "pushback": [
+    {
+      "when": "After Exhibit 1",
+      "line": "The premium is only €180M. Management's synergies are €82M a year. Isn't this obviously a good deal?",
+      "goodResponse": "The hurdle is €230M including integration. And €60M of the €82M is revenue, not profit. In EBIT terms it is €44M.",
+      "level": "standard"
+    },
+    {
+      "when": "After Exhibit 2",
+      "line": "So what? Even €44M a year after tax at 10x is €330M. That still clears €230M easily.",
+      "goodResponse": "Only before timing and risk. Revenue synergies take five years and only half were delivered in past deals. After haircuts the total is about €210M, €20M short.",
+      "level": "standard"
+    },
+    {
+      "when": "During the valuation",
+      "line": "Your haircuts are too pessimistic. Corvane has 20,000 shippers. Cross-selling is a sure thing.",
+      "goodResponse": "Our own track record says half of revenue synergies arrive. Even at 100% delivery the deal only clears by about €47M, so the price depends on a promise we have not kept before.",
+      "level": "partner"
+    },
+    {
+      "when": "After the max price",
+      "line": "If we drop to €580M, the seller may walk. The PE fund is waiting. Do we really risk the deal over €20M?",
+      "goodResponse": "The PE fund bid €560M, so €580M is still the best offer. Or keep €600M but pay €20M as an earn-out tied to cross-sell revenue, so Corvane only pays for synergies that show up.",
+      "level": "partner"
+    },
+    {
+      "when": "Final recommendation",
+      "line": "Give the board your answer in one minute.",
+      "goodResponse": "Buy, but not at €600M in cash. Realistic synergies are worth about €210M against a €230M hurdle. Offer €580M, or €580M plus an earn-out, and protect the forwarder customers.",
+      "level": "standard"
+    }
+  ],
+  "recommendation": {
+    "answer": "Go ahead with the acquisition, but not at €600M all in cash. Realistic synergies are worth about €210M, €20M short of the €230M hurdle. Offer €580M, or €580M upfront plus up to €20M as an earn-out tied to cross-sell revenue.",
+    "reasons": [
+      "The hurdle is €230M: a €180M premium plus €50M of integration costs.",
+      "Management's €82M mixes revenue and profit and double counts the office. In EBIT terms synergies are €44M a year: €20M cost and €24M from revenue.",
+      "After tax, phasing and the 50% delivery record, cost synergies are worth €142.5M and revenue synergies €67.5M, together €210M, so the most Corvane should pay is €580M."
+    ],
+    "risk": "Forwarder customers (30% of Lanecraft's €90M recurring revenue) may leave because Corvane competes with them. Keep Lanecraft as a separate brand with strict data separation.",
+    "nextStep": "Before signing, interview Lanecraft's top 20 forwarder customers on churn risk and draft earn-out terms with the seller.",
+    "mustHitNumbers": [
+      "€230M hurdle",
+      "€44M real run-rate (not €82M)",
+      "€142.5M cost + €67.5M revenue = €210M",
+      "€20M shortfall",
+      "Max price €580M"
+    ]
+  },
+  "rubricAnchors": {
+    "structure": {
+      "strong": "Sets the hurdle first, then splits cost and revenue synergies, then timing and risk.",
+      "weak": "Generic strategic-fit checklist without a value comparison."
+    },
+    "quant": {
+      "strong": "Converts revenue to EBIT, applies tax, the 10x rule, phasing and probability correctly, then back-solves the max price.",
+      "weak": "Values €82M directly, or applies haircuts to the wrong synergy type."
+    },
+    "judgment": {
+      "strong": "Trusts cost synergies more than revenue synergies and spots the forwarder dis-synergy.",
+      "weak": "Treats all synergies as equally certain."
+    },
+    "exhibits": {
+      "strong": "Reads both footnotes in Exhibit 2 and ignores the 8x multiple and freight index.",
+      "weak": "Uses the 8x multiple to call the deal cheap."
+    },
+    "synthesis": {
+      "strong": "A price, a structure (earn-out), a shortfall number and a risk.",
+      "weak": "'Synergies are uncertain, more diligence is needed.'"
+    },
+    "communication": {
+      "strong": "Holds the price line when pressed with the competing bid, using the €560M fact.",
+      "weak": "Gives in to 'we'll lose the deal'."
+    },
+    "understanding": {
+      "strong": "Asks about valuation rules, the in-house system and who Lanecraft's customers are.",
+      "weak": "Never asks how synergies should be valued."
+    }
+  },
+  "mustHit": [
+    "Hurdle is €230M (premium plus integration), not €180M",
+    "Real run-rate synergies are €44M of EBIT, not €82M",
+    "After phasing and delivery risk synergies are worth ~€210M, €20M short",
+    "Max price ~€580M, or an earn-out to bridge to €600M"
+  ]
+}

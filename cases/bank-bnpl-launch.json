@@ -1,0 +1,218 @@
+{
+  "id": "bank-bnpl-launch",
+  "title": "Hartwell Bank: should we launch buy-now-pay-later?",
+  "industry": "Financial services",
+  "type": "New product",
+  "format": "live",
+  "difficulty": 3,
+  "minutes": 35,
+  "prompt": "Our client is Hartwell Bank, a mid-size UK retail bank with 3.5 million current-account customers and 900,000 credit cardholders. Younger customers increasingly pay with buy-now-pay-later (BNPL) at online checkouts instead of using their cards. The head of retail banking proposes launching Hartwell's own interest-free 'pay in 4' product and projects £1.5B of purchase volume by year 3. The CEO wants to know whether Hartwell should launch, and under what conditions. How would you approach this?",
+  "clarifying": [
+    {"q": "What does success look like for the CEO?", "a": "BNPL must at least break even by year 3, after counting any profit it takes away from our credit cards.", "onlyIfAsked": false},
+    {"q": "How does the product work?", "a": "Customers split an online purchase into four interest-free payments over 6 weeks. The merchant pays Hartwell a fee. Customers pay a small late fee if they miss a payment.", "onlyIfAsked": false},
+    {"q": "What does a credit card earn us?", "a": "Every £100 of credit card spend earns Hartwell £2.00 of net revenue after rewards and credit losses, mostly interest on balances customers carry.", "onlyIfAsked": true},
+    {"q": "What are the fixed costs of running BNPL?", "a": "Building it in-house would cost about £14M a year to run: technology, a merchant sales team and marketing.", "onlyIfAsked": true},
+    {"q": "Who are the competitors?", "a": "Three specialist BNPL providers hold about 85% of the market and are signed up with most large online retailers.", "onlyIfAsked": true},
+    {"q": "How are credit losses measured?", "a": "As a % of purchase volume (GMV) over the life of the loan, for a mature book.", "onlyIfAsked": true},
+    {"q": "Any regulatory changes?", "a": "BNPL is coming under FCA regulation. Lenders will need affordability checks, which adds cost but also removes some weaker competitors.", "onlyIfAsked": true}
+  ],
+  "sizing": {
+    "q": "Before we look at Hartwell: how big is the UK BNPL market, in purchase volume per year?",
+    "givens": "If asked: UK adults about 52M; about 30% used BNPL in the last year; users make about 8 BNPL purchases a year; the average purchase is about £80.",
+    "approach": ["52M adults × 30% = 15.6M users", "× 8 purchases × £80 = £640 per user per year", "15.6M × £640 ≈ £10B a year", "Sanity check: Hartwell's £1.5B plan would be a 15% share against entrenched specialists"],
+    "answer": "About £10B of purchase volume per year",
+    "range": "£6–15B is fine if the logic is clear"
+  },
+  "structure": {
+    "hypothesis": "BNPL earns a thin margin per £100 and a big part of Hartwell's volume would come from its own credit cards. A full in-house build is unlikely to break even, but a lower-fixed-cost launch might.",
+    "buckets": [
+      "Market: size, growth, competitors' share, merchant coverage, regulation",
+      "Unit economics per £100 of volume: merchant fee, late fees, funding cost, credit losses, servicing",
+      "Cannibalisation: how much volume moves from Hartwell's own credit cards and what that card profit was worth",
+      "Break-even and launch model: fixed costs, volume needed, build vs partner, risks"
+    ],
+    "firstBranch": "Get contribution per £100 of volume first, then net off cannibalised card profit before computing break-even volume.",
+    "alternatives": [
+      "Market / customer / economics / capabilities / risks is fine if it reaches a break-even volume.",
+      "A strategic (defend the customer) vs financial (stand-alone profit) split is strong if both are quantified."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "BNPL unit economics per £100 of purchase volume (mature book)",
+      "trigger": "Candidate asks how Hartwell would make money on BNPL or about revenues and costs per transaction.",
+      "chart": "waterfall",
+      "columns": ["Item", "£ per £100 of volume", "kind"],
+      "rows": [
+        ["Merchant fee income", 4.0, "total"],
+        ["Late fees", 0.3, "delta"],
+        ["Funding cost", -0.4, "delta"],
+        ["Credit losses", -1.8, "delta"],
+        ["Servicing and payments", -0.7, "delta"],
+        ["Contribution", 1.4, "total"]
+      ],
+      "units": "£ per £100 of purchase volume (GMV)",
+      "footnote": "Mature book. In the first year credit losses run at about 1.5x this level because new borrowers have no repayment history with Hartwell.",
+      "insight": "Contribution is £1.40 per £100, a 1.4% margin on volume. With £14M of fixed costs, Hartwell needs £1.0B of volume just to break even before cannibalisation.",
+      "trap": "Footnote trap: these are mature-book losses. Year-1 losses are ~1.5x higher (about £2.70), which would cut contribution by two thirds early on.",
+      "noise": "Late fees are small (£0.30) and will shrink under regulation. They do not change the answer."
+    },
+    {
+      "id": "E2",
+      "title": "Where would year-3 BNPL volume come from? (£1.5B plan)",
+      "trigger": "Candidate asks about cannibalisation, customer overlap or where the volume comes from.",
+      "chart": "stacked",
+      "columns": ["Customer segment", "Switched from Hartwell credit card", "Switched from debit card or cash", "Switched from other BNPL providers"],
+      "rows": [
+        ["Existing cardholders", 525, 75, 100],
+        ["Customers without a Hartwell card", 0, 250, 150],
+        ["New-to-bank customers", 0, 150, 250]
+      ],
+      "units": "£M of purchase volume in year 3 (total £1,500M)",
+      "footnote": "Based on a survey of 4,000 customers and the bank's own card spending data.",
+      "insight": "£525M of £1.5B (35%) would move off Hartwell's own credit cards. At £2.00 per £100 of card spend, that costs £0.70 per £100 of BNPL volume, half of the £1.40 contribution.",
+      "trap": "Weighting trap: 75% of existing cardholders' BNPL volume is cannibalised. Using 75% for everyone overstates cannibalisation; using 0% because 'BNPL is new' ignores it. The right figure is 35% of total volume.",
+      "noise": "The split between debit/cash and other BNPL providers does not matter for Hartwell's P&L. Both are incremental."
+    },
+    {
+      "id": "E3",
+      "title": "Launch options",
+      "trigger": "Release when the candidate concludes in-house BNPL doesn't break even, or asks about build vs partner.",
+      "chart": "table",
+      "columns": ["Option", "Fixed cost (£M per year)", "Partner fee (% of volume)", "Time to launch", "Checkout app rating"],
+      "rows": [
+        ["Build in-house", 14, "0%", "18 months", "n/a"],
+        ["White-label partner platform", 6, "0.2%", "6 months", 4.7]
+      ],
+      "units": "Partner fee is paid by Hartwell out of its merchant fee income",
+      "footnote": "The white-label partner provides the technology and merchant integrations under the Hartwell brand. Hartwell keeps the credit decision and the loans.",
+      "insight": "With the partner, contribution falls to £0.50 per £100 net of cannibalisation, but fixed costs drop to £6M. Break-even falls to £1.2B, below the £1.5B plan, and year-3 profit is about +£1.5M instead of −£3.5M.",
+      "trap": "Candidates reject the partner because its 0.2% fee lowers the margin, without seeing the much bigger fixed-cost saving.",
+      "noise": "The partner's checkout app rating is nice to have but does not move the economics."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "What is BNPL contribution per £100 of purchase volume, in £?",
+      "steps": ["£4.00 merchant fee + £0.30 late fees = £4.30", "− £0.40 funding − £1.80 losses − £0.70 servicing", "= £1.40 per £100 (1.4%)"],
+      "calc": "4.0+0.3-0.4-1.8-0.7",
+      "answer": 1.4,
+      "tolerance": 0.01,
+      "unit": "£ per £100",
+      "commonError": "Treating the 4% merchant fee as the margin.",
+      "hints": ["Start from the merchant fee.", "Subtract funding, losses and servicing.", "4.3 − 2.9."]
+    },
+    {
+      "id": "m2",
+      "q": "Ignoring cannibalisation, what annual volume does an in-house build need to break even, in £M?",
+      "steps": ["Fixed costs £14M / 1.4% contribution", "= £1,000M = £1.0B"],
+      "calc": "14/m1*100",
+      "answer": 1000,
+      "tolerance": 5,
+      "unit": "£M of volume",
+      "commonError": "Dividing by 4% (the merchant fee) and getting £350M.",
+      "hints": ["Break-even = fixed cost / contribution margin.", "Margin is 1.4% of volume.", "14 / 0.014."]
+    },
+    {
+      "id": "m3",
+      "q": "How much card profit does Hartwell lose per £100 of BNPL volume, in £?",
+      "steps": ["Cannibalised share = £525M / £1,500M = 35%", "Each £100 of card spend earns £2.00", "35% × £2.00 = £0.70 per £100 of BNPL volume"],
+      "calc": "525/1500*2.0",
+      "answer": 0.7,
+      "tolerance": 0.01,
+      "unit": "£ per £100",
+      "commonError": "Using the 75% cannibalisation rate of existing cardholders for all volume.",
+      "hints": ["Only volume switched from Hartwell's cards is cannibalised.", "525 out of 1,500.", "35% × £2.00."]
+    },
+    {
+      "id": "m4",
+      "q": "Including cannibalisation, what volume does the in-house build need to break even, in £M?",
+      "steps": ["Net contribution = £1.40 − £0.70 = £0.70 per £100", "£14M / 0.7% = £2,000M", "= £2.0B, vs a £1.5B plan and a ~£10B market (20% share)"],
+      "calc": "14/(m1-m3)*100",
+      "answer": 2000,
+      "tolerance": 10,
+      "unit": "£M of volume",
+      "commonError": "Subtracting cannibalisation from revenue only once at the total level, or ignoring it entirely.",
+      "hints": ["Net the card profit lost off the BNPL contribution.", "1.40 − 0.70 = 0.70.", "14 / 0.007."]
+    },
+    {
+      "id": "m5",
+      "q": "At the planned £1.5B of volume, what is the in-house build's year-3 profit after cannibalisation, in £M?",
+      "steps": ["£1,500M × 0.70% = £10.5M", "− £14M fixed cost", "= −£3.5M"],
+      "calc": "1500*(m1-m3)/100-14",
+      "answer": -3.5,
+      "tolerance": 0.05,
+      "unit": "£M",
+      "commonError": "Using the £1.40 margin before cannibalisation (+£7M) and calling it profitable.",
+      "hints": ["Use net contribution of 0.70%.", "£1.5B × 0.7%.", "10.5 − 14."]
+    },
+    {
+      "id": "m6",
+      "q": "With the white-label partner, what is the break-even volume including cannibalisation, in £M?",
+      "steps": ["Net contribution = 1.40 − 0.70 − 0.20 partner fee = £0.50 per £100", "£6M / 0.5% = £1,200M", "Below the £1.5B plan"],
+      "calc": "6/(m1-m3-0.2)*100",
+      "answer": 1200,
+      "tolerance": 10,
+      "unit": "£M of volume",
+      "commonError": "Forgetting the 0.2% partner fee, or keeping £14M of fixed costs.",
+      "hints": ["The partner fee reduces contribution per £100.", "0.50% contribution, £6M fixed.", "6 / 0.005."]
+    },
+    {
+      "id": "m7",
+      "q": "With the partner, what is year-3 profit at £1.5B of volume, in £M?",
+      "steps": ["£1,500M × 0.50% = £7.5M", "− £6M fixed", "= +£1.5M (vs −£3.5M in-house)"],
+      "calc": "1500*(m1-m3-0.2)/100-6",
+      "answer": 1.5,
+      "tolerance": 0.05,
+      "unit": "£M",
+      "commonError": "Comparing partner profit to in-house profit before cannibalisation.",
+      "hints": ["Same volume, new margin and fixed cost.", "£1.5B × 0.5%.", "7.5 − 6."]
+    }
+  ],
+  "brainstorm": {
+    "q": "If Hartwell launches with a partner, how could it make BNPL more profitable or less risky?",
+    "buckets": [
+      {"name": "Reduce cannibalisation", "ideas": ["Target customers without a Hartwell card and new-to-bank customers first", "Offer pay-in-4 inside the credit card app instead of as a separate product", "Exclude heavy card revolvers from BNPL marketing"]},
+      {"name": "Grow merchant income", "ideas": ["Sign mid-size merchants the big specialists ignore", "Charge higher fees for longer instalment plans", "Use Hartwell's business-banking clients as a merchant base"]},
+      {"name": "Control credit losses", "ideas": ["Use current-account data for better affordability checks", "Low starting limits that grow with repayment history", "Real-time pauses after a missed payment"]},
+      {"name": "Strategic value", "ideas": ["Keep younger customers in the Hartwell app", "Cross-sell current accounts to new-to-bank BNPL users", "Data on spending to price other products"]},
+      {"name": "Regulation", "ideas": ["Be ready for FCA affordability rules before competitors", "Clear late-fee policy to avoid reputation risk", "Reporting to credit bureaus to help good customers build history"]}
+    ],
+    "goodBar": "At least 3 buckets with 2+ ideas each. Strong candidates lead with reducing cannibalisation, because it halves contribution, and with using Hartwell's current-account data as a credit-loss advantage."
+  },
+  "pushback": [
+    {"when": "After the sizing", "line": "The market is £10B and growing fast. Surely we can take 15% of it?", "goodResponse": "Three specialists hold 85% and are already at most big retailers. 15% would be very ambitious for a newcomer, so any plan should work at lower volume too.", "level": "standard"},
+    {"when": "After Exhibit 1", "line": "We charge merchants 4%. That's twice what we make on cards. This is a great business.", "goodResponse": "The 4% is gross. After funding, credit losses and servicing we keep £1.40 per £100, and year-1 losses are higher. The margin is thin and depends on volume.", "level": "standard"},
+    {"when": "After Exhibit 2", "line": "So what? If we don't offer BNPL, these customers go to the specialists anyway. Cannibalisation is just a cost of staying relevant.", "goodResponse": "Partly true, which is why it's a strategic question too. But 35% of our planned volume would come from our own cards and costs £0.70 per £100. With it, an in-house build needs £2.0B to break even, 20% of the market.", "level": "partner"},
+    {"when": "After the break-even math", "line": "Your break-even uses mature-book losses. Isn't year 1 worse?", "goodResponse": "Yes: losses run 1.5x in year 1, about £2.70 instead of £1.80, which wipes out most of the contribution early on. Another reason to keep fixed costs low and start with small limits.", "level": "standard"},
+    {"when": "Final recommendation", "line": "I'm the CEO. My board wants a clear yes or no. Which is it?", "goodResponse": "Yes, but only through a white-label partner, not an in-house build. It breaks even at £1.2B and earns ~£1.5M at plan; the build loses ~£3.5M. Launch first to customers without a Hartwell card to limit cannibalisation, and review at 12 months.", "level": "partner"}
+  ],
+  "recommendation": {
+    "answer": "Launch, but through a white-label partner rather than building in-house, and aim it first at customers who don't hold a Hartwell credit card. On those terms BNPL breaks even at £1.2B of volume and earns about £1.5M at the £1.5B plan; an in-house build would lose about £3.5M.",
+    "reasons": [
+      "BNPL contributes only £1.40 per £100 of volume, and 35% of planned volume comes off Hartwell's own cards, which costs £0.70 per £100.",
+      "In-house, fixed costs of £14M need £2.0B of volume to break even, about 20% of a ~£10B market dominated by three specialists.",
+      "The partner cuts fixed costs to £6M. Even after its 0.2% fee, break-even falls to £1.2B, below the £1.5B plan."
+    ],
+    "risk": "First-year credit losses run 1.5x the mature level, and volume may fall short of £1.5B against strong incumbents. Start with low limits and use current-account data in credit decisions.",
+    "nextStep": "Negotiate partner terms (fee, exit rights, data ownership) and run a 6-month pilot with 20 mid-size merchants, tracking cannibalisation and losses against plan.",
+    "mustHitNumbers": ["Market ~£10B", "£1.40 contribution per £100", "35% cannibalisation = £0.70 per £100", "£2.0B break-even in-house vs £1.2B with partner", "−£3.5M vs +£1.5M at plan"]
+  },
+  "rubricAnchors": {
+    "structure": {"strong": "Market, unit economics, cannibalisation and launch model, ending in a break-even volume.", "weak": "Generic market-entry framework with no unit economics or cannibalisation."},
+    "quant": {"strong": "Builds contribution per £100, nets off cannibalisation and back-solves break-even for both options.", "weak": "Uses the 4% fee as margin or ignores card profit lost."},
+    "judgment": {"strong": "Separates strategic value from stand-alone profit and finds the partner route.", "weak": "Recommends a flat yes or no without conditions."},
+    "exhibits": {"strong": "Uses 35% overall cannibalisation, not 75%, and spots the year-1 loss footnote.", "weak": "Reads segment shares as totals or ignores the footnote."},
+    "synthesis": {"strong": "Conditional yes with two break-even numbers, a risk and a pilot.", "weak": "'BNPL is attractive but risky.'"},
+    "communication": {"strong": "Gives the CEO a clear yes-with-conditions in under a minute.", "weak": "Hedges and never commits."},
+    "understanding": {"strong": "Asks what a card earns and how the CEO defines success.", "weak": "Never asks about the credit card business."}
+  },
+  "mustHit": [
+    "BNPL earns £1.40 per £100 before cannibalisation",
+    "35% of volume comes off Hartwell's own cards, costing £0.70 per £100",
+    "In-house build needs £2.0B to break even and loses ~£3.5M at plan",
+    "A white-label partner breaks even at £1.2B and earns ~£1.5M"
+  ]
+}

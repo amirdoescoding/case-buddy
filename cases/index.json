@@ -1,9 +1,117 @@
 [
  {
+  "id": "airline-route-margin",
+  "title": "Skarven Air: which short-haul routes to cut",
+  "industry": "Transport & Travel",
+  "type": "Profitability",
+  "format": "live",
+  "difficulty": 3,
+  "minutes": 35
+ },
+ {
+  "id": "airport-security-throughput",
+  "title": "Port Calder Airport: the morning security queue",
+  "industry": "Transport & Travel",
+  "type": "Operations",
+  "format": "live",
+  "difficulty": 1,
+  "minutes": 30
+ },
+ {
+  "id": "bank-bnpl-launch",
+  "title": "Hartwell Bank: should we launch buy-now-pay-later?",
+  "industry": "Financial services",
+  "type": "New product",
+  "format": "live",
+  "difficulty": 3,
+  "minutes": 35
+ },
+ {
+  "id": "casey-airline-loyalty",
+  "title": "Aerovela: sell a stake in the loyalty programme or grow it first?",
+  "industry": "Transport & Travel",
+  "type": "Growth strategy",
+  "format": "casey",
+  "difficulty": 3,
+  "minutes": 35
+ },
+ {
+  "id": "casey-heat-pump-capacity",
+  "title": "Halvard Thermal: how should we add heat-pump capacity?",
+  "industry": "Industrials",
+  "type": "Operations",
+  "format": "casey",
+  "difficulty": 2,
+  "minutes": 30
+ },
+ {
+  "id": "casey-pharma-distributor",
+  "title": "Corvane Distribution: why is our wholesale margin shrinking?",
+  "industry": "Pharma & Healthcare",
+  "type": "Profitability",
+  "format": "casey",
+  "difficulty": 2,
+  "minutes": 35
+ },
+ {
+  "id": "casey-quick-commerce",
+  "title": "Zipcart: can 15-minute grocery delivery make money?",
+  "industry": "Retail & Consumer",
+  "type": "Profitability",
+  "format": "casey",
+  "difficulty": 1,
+  "minutes": 30
+ },
+ {
+  "id": "chem-discount-creep",
+  "title": "Kestrel Additives: list prices up, profit down",
+  "industry": "Industrials & Chemicals",
+  "type": "Pricing",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 30
+ },
+ {
+  "id": "city-bus-electrification",
+  "title": "Port Aldren Transit: how fast can we electrify the bus fleet?",
+  "industry": "Public sector & Sustainability",
+  "type": "Public sector",
+  "format": "live",
+  "difficulty": 1,
+  "minutes": 25
+ },
+ {
+  "id": "climbing-gym-growth",
+  "title": "Cragworks: own the walls or franchise them?",
+  "industry": "Consumer services",
+  "type": "Growth strategy",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 30
+ },
+ {
   "id": "dental-rollup-pe",
   "title": "Smilecraft Dental: should a PE fund buy the platform?",
   "industry": "Healthcare / Private Equity",
   "type": "PE due diligence",
+  "format": "live",
+  "difficulty": 3,
+  "minutes": 35
+ },
+ {
+  "id": "ev-charging-poland",
+  "title": "Voltpunkt: fast charging across the border",
+  "industry": "Energy & Mobility",
+  "type": "Market entry",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 35
+ },
+ {
+  "id": "green-steel-investment",
+  "title": "Kestrel Steel: should we commit $2B to a green-steel plant?",
+  "industry": "Energy & Materials",
+  "type": "Energy transition",
   "format": "live",
   "difficulty": 3,
   "minutes": 35
@@ -16,5 +124,68 @@
   "format": "live",
   "difficulty": 2,
   "minutes": 30
+ },
+ {
+  "id": "hospital-er-capacity",
+  "title": "Kestrel Valley Hospital: the four-hour wait",
+  "industry": "Public sector & Health",
+  "type": "Operations",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 30
+ },
+ {
+  "id": "insurer-genai-claims",
+  "title": "Brightwater Insurance: which GenAI use cases to build first in claims",
+  "industry": "Financial services",
+  "type": "Digital & AI",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 30
+ },
+ {
+  "id": "logistics-saas-synergy",
+  "title": "Corvane and Lanecraft: do the synergies pay for the premium?",
+  "industry": "Technology",
+  "type": "M&A",
+  "format": "live",
+  "difficulty": 3,
+  "minutes": 35
+ },
+ {
+  "id": "oncology-launch-pricing",
+  "title": "Ardenne Pharma: one price for Europe?",
+  "industry": "Pharma & Healthcare",
+  "type": "Pricing",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 35
+ },
+ {
+  "id": "saas-tier-repricing",
+  "title": "Ledgerline: seat pricing that shrinks with success",
+  "industry": "Technology",
+  "type": "Pricing",
+  "format": "live",
+  "difficulty": 3,
+  "minutes": 35
+ },
+ {
+  "id": "skincare-india-entry",
+  "title": "Hanamori: which door into India?",
+  "industry": "Consumer goods",
+  "type": "Market entry",
+  "format": "live",
+  "difficulty": 1,
+  "minutes": 30
+ },
+ {
+  "id": "streaming-churn-turnaround",
+  "title": "Kitestream: churn is eating our growth",
+  "industry": "Media & Telecom",
+  "type": "Turnaround",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 35
  }
 ]

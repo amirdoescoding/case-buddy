@@ -1,0 +1,426 @@
+{
+  "id": "skincare-india-entry",
+  "title": "Hanamori: which door into India?",
+  "industry": "Consumer goods",
+  "type": "Market entry",
+  "format": "live",
+  "difficulty": 1,
+  "minutes": 30,
+  "prompt": "Our client is Hanamori, a Japanese premium skincare brand with about $900M in global sales, mostly in Japan and Southeast Asia. Hanamori wants to enter India, where premium skincare sales reached about $800M in 2025. It is choosing between selling through e-commerce, opening counters in modern retail, or appointing a local distribution partner. The CEO wants a channel recommendation and to know in which year India would break even. How would you approach this?",
+  "clarifying": [
+    {
+      "q": "What does success look like?",
+      "a": "Annual break-even by year 3, and a brand of real size: at least $30M in retail sales by year 3.",
+      "onlyIfAsked": false
+    },
+    {
+      "q": "Does Hanamori have any presence in India today?",
+      "a": "No. Some products reach India through grey imports, but there is no official presence.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Who is the target customer?",
+      "a": "Urban women aged 22–40 in the top 8 cities who already buy premium skincare. Hanamori's average product sells for about $35.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Who are the competitors?",
+      "a": "Korean and Western premium brands. Most of the Korean brands entered India online first.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Who is the potential distribution partner?",
+      "a": "A Mumbai-based distributor of luxury brands, strong in department stores and pharmacies. It would handle import, sales and stock but expects a large margin.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Are there import duties?",
+      "a": "Yes. Product cost in the channel table already includes import duty and freight.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Can Hanamori combine channels?",
+      "a": "Yes, later. The CEO wants one lead channel for the first three years.",
+      "onlyIfAsked": true
+    }
+  ],
+  "structure": {
+    "hypothesis": "E-commerce is the best lead channel: it is where premium skincare is growing fastest, and its contribution margin can cover the fixed country cost by year 3.",
+    "buckets": [
+      "Market: size and growth by channel, target customer, competitors",
+      "Channel economics: contribution per $100 of retail sales and fixed cost per channel",
+      "Sales ramp and break-even: annual and cumulative, by channel",
+      "Brand and execution: brand control, speed, partner risk"
+    ],
+    "firstBranch": "Look at where premium skincare is sold and how fast each channel grows, then compare contribution and fixed cost by channel.",
+    "alternatives": [
+      "Market / customer / competition / economics is fine if it ends with a break-even year per channel.",
+      "A simple channel comparison table (growth, margin, fixed cost, control) is a good shortcut."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Premium skincare sales in India by channel, 2021 and 2025",
+      "trigger": "Candidate asks about the market, its growth or the channel mix.",
+      "chart": "bar",
+      "columns": [
+        "Channel",
+        "2021 ($M)",
+        "2025 ($M)"
+      ],
+      "rows": [
+        [
+          "E-commerce",
+          150,
+          420
+        ],
+        [
+          "Modern retail",
+          200,
+          260
+        ],
+        [
+          "Pharmacies",
+          60,
+          75
+        ],
+        [
+          "Salons and spas",
+          40,
+          45
+        ]
+      ],
+      "units": "Retail sales value, $M",
+      "footnote": "Premium = products priced above about $20 per unit. Modern retail = department stores and beauty chains.",
+      "insight": "E-commerce nearly tripled and now makes up more than half the premium market ($420M of $800M), growing about 29% a year. Modern retail grows only about 7% a year.",
+      "trap": "2021 to 2025 is four years of growth, not five. Using five understates the e-commerce growth rate.",
+      "noise": "Pharmacies and salons are small and slow-growing. They are not real options for a launch."
+    },
+    {
+      "id": "E2",
+      "title": "Channel economics per $100 of retail sales",
+      "trigger": "Candidate asks about margins, costs or profitability by channel.",
+      "chart": "table",
+      "columns": [
+        "Item",
+        "E-commerce",
+        "Modern retail",
+        "Distribution partner"
+      ],
+      "rows": [
+        [
+          "Retail sales ($)",
+          100,
+          100,
+          100
+        ],
+        [
+          "Channel or partner margin ($)",
+          30,
+          40,
+          55
+        ],
+        [
+          "Product cost incl. import duty ($)",
+          25,
+          25,
+          25
+        ],
+        [
+          "Marketing and promotions ($)",
+          20,
+          10,
+          10
+        ],
+        [
+          "Logistics and returns ($)",
+          5,
+          3,
+          0
+        ],
+        [
+          "Fixed country cost ($M per year)",
+          5,
+          6,
+          1
+        ],
+        [
+          "Average selling price per unit ($)",
+          32,
+          38,
+          30
+        ]
+      ],
+      "units": "$ per $100 of retail sales, except the fixed-cost row ($M per year) and the price row ($ per unit)",
+      "footnote": "Fixed country cost: local team, office, and for modern retail the beauty advisers on counters.",
+      "insight": "Contribution per $100 is $20 for e-commerce, $22 for modern retail and $10 for the partner. Modern retail has the best margin but the highest fixed cost; the partner is cheap to run but keeps most of the margin.",
+      "trap": "The fixed-cost row is in $M per year, not $ per $100. Adding it into the margin column is the classic mistake.",
+      "noise": "Average selling price per unit differs by channel but does not affect the per-$100 economics."
+    },
+    {
+      "id": "E3",
+      "title": "Projected retail sales by lead channel, years 1–4",
+      "trigger": "Candidate asks about the sales ramp, forecasts or the break-even year.",
+      "chart": "line",
+      "columns": [
+        "Year",
+        "E-commerce ($M)",
+        "Modern retail ($M)",
+        "Distribution partner ($M)"
+      ],
+      "rows": [
+        [
+          "Year 1",
+          10,
+          5,
+          6
+        ],
+        [
+          "Year 2",
+          20,
+          10,
+          9
+        ],
+        [
+          "Year 3",
+          30,
+          15,
+          12
+        ],
+        [
+          "Year 4",
+          40,
+          20,
+          15
+        ]
+      ],
+      "units": "Retail sales, $M",
+      "footnote": "Modern retail assumes counters in 20 stores in year 1, growing to 60 by year 4. Partner forecast is the distributor's own estimate.",
+      "insight": "E-commerce reaches annual profit in year 3 ($1M) and recovers all earlier losses by the end of year 4. Modern retail still loses $1.6M in year 4. The partner breaks even in year 3 but stays tiny at $12M of sales.",
+      "trap": "Annual vs cumulative break-even: e-commerce is profitable in year 3, but cumulative losses are only recovered at the end of year 4.",
+      "noise": "The partner line starts higher than modern retail in year 1, which looks good but flattens fast."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "What was the annual growth rate (CAGR) of premium skincare e-commerce in India from 2021 to 2025, in %?",
+      "steps": [
+        "420 / 150 = 2.8x over 4 years",
+        "2.8^(1/4) ≈ 1.29",
+        "CAGR ≈ 29%"
+      ],
+      "calc": "((420/150)**(1/4)-1)*100",
+      "answer": 29.36,
+      "tolerance": 0.3,
+      "unit": "%",
+      "commonError": "Dividing total growth by the number of years (180% / 4 = 45%), or using 5 years.",
+      "hints": [
+        "Growth compounds.",
+        "Four years from 2021 to 2025.",
+        "1.3^4 ≈ 2.86, so a bit under 30%."
+      ]
+    },
+    {
+      "id": "m2",
+      "q": "What is the e-commerce contribution per $100 of retail sales, in $?",
+      "steps": [
+        "100 − 30 channel − 25 product − 20 marketing − 5 logistics = $20"
+      ],
+      "calc": "100-30-25-20-5",
+      "answer": 20,
+      "tolerance": 0.05,
+      "unit": "$ per $100",
+      "commonError": "Subtracting the $5M fixed cost as if it were $5 per $100.",
+      "hints": [
+        "Start from $100 of retail sales.",
+        "Subtract every per-$100 cost.",
+        "Fixed cost is a separate row in $M."
+      ]
+    },
+    {
+      "id": "m3",
+      "q": "What is Hanamori's e-commerce profit in year 3, in $M?",
+      "steps": [
+        "Contribution = $30M × 20% = $6M",
+        "− $5M fixed cost = +$1M"
+      ],
+      "calc": "30*m2/100-5",
+      "answer": 1,
+      "tolerance": 0.05,
+      "unit": "$M",
+      "commonError": "Applying the contribution rate to year-3 sales but forgetting the fixed cost.",
+      "hints": [
+        "Contribution is 20% of retail sales.",
+        "Then subtract fixed cost.",
+        "6 − 5."
+      ]
+    },
+    {
+      "id": "m4",
+      "q": "What is the cumulative e-commerce profit after four years, in $M?",
+      "steps": [
+        "Sales total 10 + 20 + 30 + 40 = $100M",
+        "Contribution = 20% × 100 = $20M",
+        "Fixed cost = 4 × $5M = $20M",
+        "Cumulative = $0M, so cumulative break-even at the end of year 4"
+      ],
+      "calc": "(10+20+30+40)*m2/100-4*5",
+      "answer": 0,
+      "tolerance": 0.05,
+      "unit": "$M",
+      "commonError": "Calling year 3 the payback year because annual profit turns positive.",
+      "hints": [
+        "Add up four years of contribution.",
+        "Subtract four years of fixed cost.",
+        "20 − 20."
+      ]
+    },
+    {
+      "id": "m5",
+      "q": "What is the modern retail profit in year 4, in $M?",
+      "steps": [
+        "Contribution per $100 = 100 − 40 − 25 − 10 − 3 = $22",
+        "$20M × 22% = $4.4M",
+        "− $6M fixed = −$1.6M"
+      ],
+      "calc": "20*(100-40-25-10-3)/100-6",
+      "answer": -1.6,
+      "tolerance": 0.05,
+      "unit": "$M",
+      "commonError": "Picking modern retail because it has the highest contribution per $100.",
+      "hints": [
+        "Compute contribution per $100 first.",
+        "Apply it to year-4 sales.",
+        "4.4 − 6."
+      ]
+    }
+  ],
+  "brainstorm": {
+    "q": "We lead with e-commerce. How could Hanamori make the launch succeed and reach break-even sooner?",
+    "buckets": [
+      {
+        "name": "Marketplaces and own site",
+        "ideas": [
+          "Launch on the two largest beauty marketplaces with brand stores",
+          "Own website later for loyalty and data",
+          "Exclusive launch kits for marketplace sale events"
+        ]
+      },
+      {
+        "name": "Marketing",
+        "ideas": [
+          "Indian skincare creators and dermatologists",
+          "Sampling with marketplace orders",
+          "Content on Japanese skincare rituals",
+          "Push hero products rather than the full range"
+        ]
+      },
+      {
+        "name": "Product and price",
+        "ideas": [
+          "Smaller trial sizes at lower price points",
+          "Products for humid climates and Indian skin concerns",
+          "Bundles to raise basket size"
+        ]
+      },
+      {
+        "name": "Cost",
+        "ideas": [
+          "Local bottling or packaging to cut import duty",
+          "Reduce returns with better product descriptions",
+          "Share a warehouse with a third-party logistics provider"
+        ]
+      },
+      {
+        "name": "Next channel",
+        "ideas": [
+          "Pop-up counters in 2–3 premium malls from year 3",
+          "Selective modern retail once brand awareness exists",
+          "Travel retail at Indian airports"
+        ]
+      }
+    ],
+    "goodBar": "At least 3 buckets with 2+ ideas each, and some ideas that cut the $5M fixed cost or the 20% marketing line, since those decide the break-even year."
+  },
+  "pushback": [
+    {
+      "when": "After Exhibit 2",
+      "line": "Modern retail has the highest contribution. Why not go with that?",
+      "goodResponse": "Its $22 per $100 is only slightly above e-commerce's $20, but fixed cost is $6M and sales ramp half as fast. It still loses $1.6M in year 4.",
+      "level": "standard"
+    },
+    {
+      "when": "After Exhibit 3",
+      "line": "The partner is profitable in year 3 with almost no risk. Isn't that the safest choice?",
+      "goodResponse": "It breaks even but only reaches $12M of sales in year 3, below the $30M target, and the partner keeps 55% of the price. Safe, but it does not build a brand.",
+      "level": "standard"
+    },
+    {
+      "when": "During the break-even math",
+      "line": "E-commerce makes $1M in year 3. So what? Is that the break-even answer the CEO asked for?",
+      "goodResponse": "Annual profit turns positive in year 3 ($1M), but we only recover the earlier $4M of losses by the end of year 4. Both answers matter to the CEO.",
+      "level": "standard"
+    },
+    {
+      "when": "Final recommendation",
+      "line": "I'm the CEO of Hanamori. Our brand is built on in-store counselling in Japan. Selling online feels cheap. Convince me.",
+      "goodResponse": "More than half of Indian premium skincare is already sold online, growing 29% a year, and that is how Korean rivals entered. E-commerce hits $30M and annual profit in year 3. Add selected counters from year 3 to show the brand in person.",
+      "level": "partner"
+    }
+  ],
+  "recommendation": {
+    "answer": "Lead with e-commerce. India turns profitable in year 3 and recovers all launch losses by the end of year 4. Add a few premium modern-retail counters from year 3 for brand visibility, and do not appoint the distribution partner.",
+    "reasons": [
+      "E-commerce is already $420M of the $800M premium market and grew about 29% a year since 2021.",
+      "E-commerce earns $20 per $100 of sales. At $30M in year 3 that is $6M of contribution against $5M fixed cost: +$1M profit, with cumulative break-even at the end of year 4.",
+      "Modern retail still loses $1.6M in year 4, and the partner only reaches $12M of sales by year 3, well below the $30M target."
+    ],
+    "risk": "Marketplace discount wars could push marketing above 20% of sales. Agree a cap on promotional spend and protect price with exclusive bundles.",
+    "nextStep": "Negotiate brand-store terms with the two largest beauty marketplaces and pick 5 hero products for a launch in 6 months.",
+    "mustHitNumbers": [
+      "E-commerce ~29% CAGR, $420M of $800M",
+      "$20 contribution per $100",
+      "Year-3 profit +$1M",
+      "Cumulative break-even end of year 4",
+      "Modern retail −$1.6M in year 4"
+    ]
+  },
+  "rubricAnchors": {
+    "structure": {
+      "strong": "Market by channel, channel economics, ramp and break-even, brand fit.",
+      "weak": "Generic market-entry checklist with no channel economics."
+    },
+    "quant": {
+      "strong": "Correct CAGR over 4 years, keeps fixed cost separate, distinguishes annual and cumulative break-even.",
+      "weak": "Linear growth rate, or subtracts $5M as $5 per $100."
+    },
+    "judgment": {
+      "strong": "Picks e-commerce and explains why the partner fails the size goal.",
+      "weak": "Picks modern retail on contribution margin alone."
+    },
+    "exhibits": {
+      "strong": "Spots the unit trap in the fixed-cost row and ignores price per unit.",
+      "weak": "Treats pharmacies and salons as serious options."
+    },
+    "synthesis": {
+      "strong": "Channel, break-even year, two numbers, risk and next step.",
+      "weak": "'All channels have pros and cons.'"
+    },
+    "communication": {
+      "strong": "Answers the CEO's brand concern with evidence, not opinion.",
+      "weak": "Dismisses the brand concern."
+    },
+    "understanding": {
+      "strong": "Asks what break-even and success mean before comparing channels.",
+      "weak": "Doesn't ask about the year-3 target."
+    }
+  },
+  "mustHit": [
+    "E-commerce is over half the premium market and growing ~29% a year",
+    "E-commerce contribution is $20 per $100; profit turns positive in year 3",
+    "Cumulative break-even only at the end of year 4",
+    "Modern retail still loses money in year 4; the partner stays too small"
+  ]
+}

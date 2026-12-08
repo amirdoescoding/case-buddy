@@ -1,0 +1,226 @@
+{
+  "id": "ev-charging-poland",
+  "title": "Voltpunkt: fast charging across the border",
+  "industry": "Energy & Mobility",
+  "type": "Market entry",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 35,
+  "prompt": "Our client is Voltpunkt, a German operator of 350 fast-charging sites along motorways and in cities. Its German sites pay back their investment in about 5 years. Voltpunkt is considering entering Poland, where the battery-electric car fleet is expected to grow from about 150,000 today to 1 million by 2030. The CEO wants to know whether Voltpunkt should enter Poland and, if so, how. How would you approach this?",
+  "clarifying": [
+    {"q": "What does success look like?", "a": "The board requires every new site to pay back within 6 years. The ambition is to own 10% of Poland's fast-charging points by 2030.", "onlyIfAsked": false},
+    {"q": "How much capital is available?", "a": "Up to €100M over the next five years for Poland.", "onlyIfAsked": true},
+    {"q": "Why Poland?", "a": "It is next door, many German drivers transit through it, and the EV fleet is growing fast from a low base. Voltpunkt already knows the charging hardware and software.", "onlyIfAsked": true},
+    {"q": "Who are the main competitors?", "a": "PetroWisła, the largest Polish fuel-station chain, is adding chargers at its motorway stations. Iskra Charge is a local operator with 150 sites; its owners want to sell for €120M.", "onlyIfAsked": true},
+    {"q": "Are there subsidies?", "a": "EU and national grants exist for motorway sites, but awards are slow and uncertain. Leave them out of the base case.", "onlyIfAsked": true},
+    {"q": "How long does a new site take to ramp up?", "a": "About two years to reach steady-state volume. For a first-pass payback, use steady-state cash flow.", "onlyIfAsked": true},
+    {"q": "What is a fast-charge point?", "a": "A 150 kW DC charger. A typical site has 4 points.", "onlyIfAsked": true}
+  ],
+  "sizing": {
+    "q": "Before we look at Voltpunkt's options: roughly how many fast-charge points will Poland need by 2030?",
+    "givens": "If asked: 1 million battery-electric cars in 2030; average 12,000 km driven per car per year; consumption 18 kWh per 100 km; 30% of charging energy comes from public fast chargers; one fast-charge point sells about 300 kWh per day at healthy utilization.",
+    "approach": [
+      "Energy per car = 12,000 km × 18 kWh / 100 km = 2,160 kWh per year",
+      "× 1M cars = 2.16 TWh; × 30% fast-charged = 648 GWh per year",
+      "One point sells 300 kWh × 365 = ~110 MWh per year",
+      "648 GWh / 110 MWh ≈ 5,900, so roughly 6,000 points (about 1,500 sites)"
+    ],
+    "answer": "About 6,000 fast-charge points by 2030",
+    "range": "4,000–8,000 is fine if the logic is clear"
+  },
+  "structure": {
+    "hypothesis": "Poland is attractive because fast-charging capacity must roughly triple by 2030, but a standalone build does not meet the 6-year payback. Voltpunkt should enter through a partnership model that lowers capex and opex.",
+    "buckets": [
+      "Market: EV fleet growth, charging demand, installed base vs what is needed, competitors",
+      "Site economics: energy sold, price vs electricity cost, opex, capex, payback vs the 6-year hurdle",
+      "Entry mode: build alone, partner with site hosts, or acquire a local operator",
+      "Capabilities and risks: grid connections, permits, local team, adoption risk"
+    ],
+    "firstBranch": "Check site-level payback first. If a typical Polish site cannot meet 6 years, the market size does not matter until the entry model fixes the unit economics.",
+    "alternatives": [
+      "Market / competition / company / economics is fine if it ends in a per-site payback.",
+      "A 'where to play, how to win' structure is strong if 'how to win' covers entry modes."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Fast-charge points installed in Poland by operator, 2023–2025",
+      "trigger": "Candidate asks about the competitive landscape or the installed base.",
+      "chart": "stacked",
+      "columns": ["Year", "PetroWisła (fuel chain)", "Iskra Charge (local operator)", "Others"],
+      "rows": [
+        ["2023", 400, 300, 300],
+        ["2024", 600, 450, 350],
+        ["2025", 900, 600, 500]
+      ],
+      "units": "Number of fast-charge points (≥50 kW), not sites",
+      "footnote": "An average site has 4 points. Others = about 40 small operators and car dealers.",
+      "insight": "About 2,000 points are installed against roughly 6,000 needed by 2030, so about 4,000 points (around 1,000 sites) still have to be built. No operator outside the fuel chain has scale.",
+      "trap": "Unit trap: these are points, not sites. Iskra's 600 points are 150 sites, matching its sale offer.",
+      "noise": "The fragmented 'Others' group is growing but is not a real competitor for good locations."
+    },
+    {
+      "id": "E2",
+      "title": "Steady-state site economics: Voltpunkt Germany vs Poland standalone estimate",
+      "trigger": "Candidate asks about site economics, profitability or payback.",
+      "chart": "table",
+      "columns": ["Per site", "Germany (actual)", "Poland standalone (estimate)"],
+      "rows": [
+        ["Charge points", 4, 4],
+        ["Energy sold (MWh/yr)", 600, 500],
+        ["Charging price, excl. VAT (€/kWh)", 0.59, 0.55],
+        ["Electricity and grid fees (€/kWh)", 0.29, 0.25],
+        ["Site opex: rent, maintenance, payment fees (€k/yr)", 60, 50],
+        ["Capex incl. grid connection (€k)", 600, 700],
+        ["Average session length (minutes)", 26, 29]
+      ],
+      "units": "Per site, steady state (year 3 onwards)",
+      "footnote": "Polish grid connections often need medium-voltage upgrades, which raises capex.",
+      "insight": "A standalone Polish site earns €100k a year on €700k capex: a 7.0-year payback, above the 6-year hurdle. The margin per kWh (€0.30) is the same as Germany. The gap comes from lower volume and higher grid capex.",
+      "trap": "Units: energy is in MWh but prices are per kWh. 500 MWh × €0.30/kWh = €150k, not €150 or €150M.",
+      "noise": "Session length is longer in Poland but does not change the economics once energy sold is known."
+    },
+    {
+      "id": "E3",
+      "title": "Polish entry options, per site",
+      "trigger": "Candidate asks about ways to enter, partners or acquisitions.",
+      "chart": "table",
+      "columns": ["Option", "Capex or price per site (€k)", "Energy sold (MWh/yr)", "Fee to partner (€/kWh)", "Site opex (€k/yr)", "Months to first 50 sites"],
+      "rows": [
+        ["A. Build alone", 700, 500, 0, 50, 24],
+        ["B. Grocery car-park host (Polish supermarket chain)", 550, 500, 0.03, 30, 12],
+        ["C. Motorway partner (PetroWisła stations)", 700, 700, 0.06, 50, 18],
+        ["D. Acquire Iskra Charge (€120M for 150 sites)", 800, 450, 0, 50, 3]
+      ],
+      "units": "Per site, steady state. Charging price €0.55/kWh and electricity €0.25/kWh in all options.",
+      "footnote": "B: the supermarket provides land and shares an existing grid connection. C: PetroWisła keeps the best motorway sites for itself and offers the rest.",
+      "insight": "Grocery hosting pays back in about 5.2 years and is fastest to scale organically. The motorway partnership is just under the hurdle at about 5.9 years. Building alone (7.0) and buying Iskra (9.4) fail.",
+      "trap": "The motorway option sells the most energy (700 MWh), which looks best, but the €0.06/kWh fee and full capex leave it close to the hurdle. The acquisition is fastest but the most expensive per site.",
+      "noise": "Months to first 50 sites matters for speed but not for whether the payback rule is met."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "What is the annual cash flow of a standalone Polish site at steady state, in €k?",
+      "steps": ["Margin = 0.55 − 0.25 = €0.30/kWh", "500 MWh × €0.30/kWh = €150k", "− €50k opex = €100k"],
+      "calc": "500*(0.55-0.25)-50",
+      "answer": 100,
+      "tolerance": 0.5,
+      "unit": "€k per year",
+      "commonError": "Mixing MWh and kWh, or forgetting site opex.",
+      "hints": ["Margin per kWh first.", "1 MWh × €1/kWh = €1k.", "150 − 50."]
+    },
+    {
+      "id": "m2",
+      "q": "What is the payback of a standalone Polish site, in years?",
+      "steps": ["€700k / €100k per year = 7.0 years", "Above the 6-year hurdle (Germany: 600 / 120 = 5.0)"],
+      "calc": "700/m1",
+      "answer": 7.0,
+      "tolerance": 0.05,
+      "unit": "years",
+      "commonError": "Using German capex (€600k), which gives 6.0 years.",
+      "hints": ["Payback = capex / annual cash flow.", "Polish capex is €700k.", "700 / 100."]
+    },
+    {
+      "id": "m3",
+      "q": "What is the payback of the grocery car-park host model (option B), in years?",
+      "steps": ["Margin = 0.55 − 0.25 − 0.03 fee = €0.27/kWh", "500 MWh × 0.27 = €135k − €30k opex = €105k", "€550k / €105k ≈ 5.2 years"],
+      "calc": "550/(500*(0.55-0.25-0.03)-30)",
+      "answer": 5.24,
+      "tolerance": 0.05,
+      "unit": "years",
+      "commonError": "Forgetting the €0.03/kWh fee to the host, which gives 4.6 years.",
+      "hints": ["Subtract the host fee from the margin per kWh.", "Cash flow is €105k.", "550 / 105."]
+    },
+    {
+      "id": "m4",
+      "q": "What is the payback of the motorway partner model (option C), in years?",
+      "steps": ["Margin = 0.55 − 0.25 − 0.06 = €0.24/kWh", "700 × 0.24 = €168k − €50k = €118k", "€700k / €118k ≈ 5.9 years"],
+      "calc": "700/(700*(0.55-0.25-0.06)-50)",
+      "answer": 5.93,
+      "tolerance": 0.05,
+      "unit": "years",
+      "commonError": "Using the 500 MWh standalone volume instead of 700 MWh.",
+      "hints": ["Higher volume but a higher fee.", "Cash flow is €118k.", "700 / 118."]
+    },
+    {
+      "id": "m5",
+      "q": "What is the payback of buying Iskra Charge (option D), in years?",
+      "steps": ["Margin €0.30/kWh × 450 MWh = €135k − €50k = €85k", "€800k per site / €85k ≈ 9.4 years"],
+      "calc": "800/(450*(0.55-0.25)-50)",
+      "answer": 9.41,
+      "tolerance": 0.05,
+      "unit": "years",
+      "commonError": "Dividing €120M by 600 (points instead of sites).",
+      "hints": ["Price per site = €120M / 150 sites.", "Cash flow is €85k.", "800 / 85."]
+    },
+    {
+      "id": "m6",
+      "q": "Using the sizing assumptions, how many sites does Voltpunkt need to own 10% of the fast-charge points Poland needs by 2030?",
+      "steps": ["Points needed = 1M × 12,000 × 0.18 × 30% / (300 × 365) ≈ 5,920", "10% = ~590 points", "/ 4 points per site ≈ 148 sites"],
+      "calc": "1e6*12000*0.18*0.30/(300*365)*0.10/4",
+      "answer": 147.9,
+      "tolerance": 1.5,
+      "unit": "sites",
+      "commonError": "Stopping at points (~590) and calling them sites.",
+      "hints": ["Start from the sizing answer of ~5,900 points.", "Take 10%.", "Divide by 4 points per site."]
+    },
+    {
+      "id": "m7",
+      "q": "How much capex would those sites need if built under the grocery host model, in €M?",
+      "steps": ["~148 sites × €550k ≈ €81M", "Within the €100M budget; the standalone model would need ~€104M"],
+      "calc": "m6*550/1000",
+      "answer": 81.3,
+      "tolerance": 0.5,
+      "unit": "€M",
+      "commonError": "Using €700k standalone capex.",
+      "hints": ["Sites × capex per site.", "€550k per site.", "148 × 0.55."]
+    }
+  ],
+  "brainstorm": {
+    "q": "Before committing, what are the biggest risks to Voltpunkt's Polish entry, and how would you reduce them?",
+    "buckets": [
+      {"name": "Demand", "ideas": ["EV adoption slower than 1M by 2030", "Home charging share higher than expected", "Price war with PetroWisła on motorway corridors"]},
+      {"name": "Costs and grid", "ideas": ["Grid connection delays and costs", "Electricity price spikes (hedge with supply contracts)", "Hardware price changes"]},
+      {"name": "Partner", "ideas": ["Supermarket chain renegotiates the fee after contract term", "Exclusivity: will the host also invite competitors?", "Car-park opening hours limit 24/7 charging"]},
+      {"name": "Execution", "ideas": ["Permits and local construction capacity", "Hiring a Polish team", "Payment and app localization (Polish zloty, local cards)"]},
+      {"name": "Regulation", "ideas": ["Price transparency and ad-hoc payment rules", "Grant schemes that favour competitors", "Changes to grid tariffs"]}
+    ],
+    "goodBar": "At least 3 buckets with 2+ ideas each. A strong candidate names adoption speed as the top risk and links it to volume: the grocery model can lose about 10% of volume (to ~450 MWh) before payback exceeds 6 years."
+  },
+  "pushback": [
+    {"when": "After the sizing", "line": "Poland already has 2,000 fast-charge points. Isn't the market already covered?", "goodResponse": "Demand points to about 6,000 by 2030, so roughly 4,000 more points, around 1,000 sites, still have to be built.", "level": "standard"},
+    {"when": "After Exhibit 2", "line": "Our German sites pay back in five years. Poland is next door. Why would it be any different?", "goodResponse": "Margin per kWh is the same (€0.30), but sites sell 500 vs 600 MWh and grid capex is €700k vs €600k. Standalone payback is 7.0 years, above the 6-year rule.", "level": "standard"},
+    {"when": "After Exhibit 3", "line": "Buying Iskra gets us 150 sites in three months. Speed matters more than payback. Let's just buy it.", "goodResponse": "At €800k per site and €85k cash flow, Iskra pays back in about 9.4 years, and €120M exceeds our €100M budget. Grocery hosting builds the same 150 sites for about €81M with a 5.2-year payback.", "level": "partner"},
+    {"when": "After the grocery payback", "line": "So what? 5.2 years is barely under the hurdle. What if volumes disappoint?", "goodResponse": "Volume can fall about 10%, to roughly 450 MWh per site, before payback passes 6 years. Mitigate by starting in the big cities and on transit corridors, and add motorway sites with PetroWisła selectively.", "level": "standard"},
+    {"when": "Final recommendation", "line": "I'm the CEO. Do we go or not? One minute.", "goodResponse": "Go, but not alone. Partner with a supermarket chain for about 150 sites (~€81M, 5.2-year payback), add motorway sites with PetroWisła where volume is high, and don't buy Iskra at €120M.", "level": "partner"}
+  ],
+  "recommendation": {
+    "answer": "Enter Poland, but through a grocery car-park host partnership rather than building alone or buying Iskra. Roll out about 150 sites by 2030 (about €81M) to reach the 10% share target, and add selected motorway sites with PetroWisła.",
+    "reasons": [
+      "Poland needs about 6,000 fast-charge points by 2030 against 2,000 today, so there is room for about 1,000 new sites.",
+      "A standalone site pays back in 7.0 years, above the 6-year hurdle. The grocery host model pays back in 5.2 years and the motorway model in 5.9.",
+      "Buying Iskra costs €800k per site with a 9.4-year payback, and €120M is above the €100M budget. The grocery model reaches 148 sites for about €81M."
+    ],
+    "risk": "EV adoption could be slower than 1M cars by 2030. The grocery model only tolerates about a 10% volume shortfall before missing the hurdle, so roll out in waves tied to local EV registrations.",
+    "nextStep": "Shortlist two Polish supermarket chains, negotiate the host fee and contract length, and run a 10-site pilot in Warsaw, Poznań and along the Berlin–Warsaw corridor.",
+    "mustHitNumbers": ["~6,000 points needed by 2030", "7.0-year standalone payback", "5.2-year grocery host payback", "9.4-year Iskra payback", "~148 sites, ~€81M"]
+  },
+  "rubricAnchors": {
+    "structure": {"strong": "Market, site economics and entry mode, with payback vs the 6-year hurdle as the decision rule.", "weak": "Generic market-entry list that never reaches a per-site number."},
+    "quant": {"strong": "Clean sizing, keeps MWh and kWh straight, computes all four paybacks.", "weak": "Mixes kWh and MWh, or divides Iskra's price by points."},
+    "judgment": {"strong": "Says 'enter, but via partners', resists buying Iskra for speed, and flags adoption risk.", "weak": "Says 'don't enter' because standalone fails, or buys Iskra for speed."},
+    "exhibits": {"strong": "Notices points vs sites and the host fee. Ignores session length.", "weak": "Picks the motorway option because it has the most volume."},
+    "synthesis": {"strong": "Go/no-go, model, number of sites, capex, payback, risk and pilot.", "weak": "Lists the options without choosing."},
+    "communication": {"strong": "Signposts sizing → economics → options; calm with the CEO.", "weak": "Gets lost in the sizing arithmetic."},
+    "understanding": {"strong": "Asks for the payback hurdle, budget and share ambition upfront.", "weak": "Never asks what return the board needs."}
+  },
+  "mustHit": [
+    "Poland needs ~6,000 fast-charge points by 2030 vs ~2,000 today",
+    "Standalone Polish sites pay back in 7.0 years, above the 6-year hurdle",
+    "Grocery host model pays back in ~5.2 years; Iskra acquisition ~9.4 years",
+    "About 150 sites for ~€81M reaches 10% share within budget"
+  ]
+}

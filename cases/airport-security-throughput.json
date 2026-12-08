@@ -1,0 +1,207 @@
+{
+  "id": "airport-security-throughput",
+  "title": "Port Calder Airport: the morning security queue",
+  "industry": "Transport & Travel",
+  "type": "Operations",
+  "format": "live",
+  "difficulty": 1,
+  "minutes": 30,
+  "prompt": "Our client is Port Calder Airport, a regional UK airport handling 9 million passengers a year. Every morning between 05:00 and 08:00, queues at the central security checkpoint grow to over 20 minutes and airlines complain about passengers missing flights. The airport wants no passenger to wait more than 10 minutes at security. The operations director must choose between adding staff to the existing lanes and investing in new CT scanners. How would you approach this?",
+  "clarifying": [
+    {"q": "What exactly is the target?", "a": "No passenger should wait more than 10 minutes in the security queue at any time of day.", "onlyIfAsked": false},
+    {"q": "How many lanes are there, and can we add more?", "a": "8 lanes in the central checkpoint. There is no space for more lanes until a terminal extension, which is at least 6 years away.", "onlyIfAsked": false},
+    {"q": "How fast is a lane today?", "a": "A conventional lane screens about 150 passengers per hour when fully staffed.", "onlyIfAsked": true},
+    {"q": "Is the problem only in the morning?", "a": "Yes. Outside 05:00–08:00 queues rarely exceed 5 minutes, because the morning wave of short-haul departures is the only real peak.", "onlyIfAsked": true},
+    {"q": "Can we hire more security officers?", "a": "It's hard. The airport already has 40 open officer vacancies and it takes about 4 months to recruit and vet a new officer.", "onlyIfAsked": true},
+    {"q": "Is there a capex budget?", "a": "The airport can fund up to £10M of capex this year from its own cash.", "onlyIfAsked": true},
+    {"q": "Is traffic growing?", "a": "Passenger numbers are growing about 4% a year.", "onlyIfAsked": true}
+  ],
+  "structure": {
+    "hypothesis": "At the morning peak, arrivals exceed what 8 conventional lanes can screen, so a queue builds. Faster lanes (CT scanners) fix it with headroom; extra staff could fix it today but depend on hiring officers the airport can't find.",
+    "buckets": [
+      "Demand: passenger arrivals per 15 minutes at the peak, fast-track vs standard, growth",
+      "Capacity: lanes open × passengers per lane per hour, staffing levels",
+      "Options: more staff per lane (divest assistants), CT scanners, better scheduling",
+      "Economics and feasibility: capex, staff cost, recruitment, installation time, payback"
+    ],
+    "firstBranch": "Compare arrivals with checkpoint capacity in the same unit (passengers per 15 minutes) to see when the queue builds and how big it gets.",
+    "alternatives": [
+      "A process-flow view (arrive → divest → scan → search → reclaim) is fine if it ends with throughput per lane.",
+      "Demand-side levers (spread arrivals, online slot booking) are a good add-on but not enough alone."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Passengers arriving at security vs checkpoint capacity, 05:00–08:00",
+      "trigger": "Candidate asks about passenger arrivals, the timing of the peak, or capacity.",
+      "chart": "line",
+      "columns": ["15-minute slot starting", "Passengers arriving", "Checkpoint capacity (8 lanes)", "Of which fast-track passengers"],
+      "rows": [
+        ["05:00", 200, 300, 20],
+        ["05:15", 290, 300, 30],
+        ["05:30", 360, 300, 35],
+        ["05:45", 420, 300, 40],
+        ["06:00", 420, 300, 40],
+        ["06:15", 390, 300, 40],
+        ["06:30", 320, 300, 30],
+        ["06:45", 270, 300, 25],
+        ["07:00", 240, 300, 25],
+        ["07:15", 210, 300, 20],
+        ["07:30", 180, 300, 20],
+        ["07:45", 150, 300, 15]
+      ],
+      "units": "Passengers per 15 minutes",
+      "footnote": "Fast-track passengers use the same 8 lanes and are included in total arrivals.",
+      "insight": "Arrivals exceed capacity for five slots in a row (05:30–06:45). The queue builds to about 410 passengers by 06:45, which takes about 20 minutes to clear. Every other slot has spare capacity, so the problem lasts only about 1.25 hours.",
+      "trap": "Unit trap: lane speed is quoted per hour (150), but this chart is per 15 minutes. 8 lanes × 150 / 4 = 300 per slot.",
+      "noise": "Fast-track passengers are a small share and already included. Separating them doesn't change total capacity."
+    },
+    {
+      "id": "E2",
+      "title": "Lane options compared",
+      "trigger": "Candidate asks how to make lanes faster, about CT scanners, or staffing per lane.",
+      "chart": "bar",
+      "columns": ["Lane type", "Passengers screened per hour", "Officers per lane", "Passenger satisfaction (1–5)"],
+      "rows": [
+        ["Conventional X-ray (today)", 150, 5, 3.2],
+        ["Conventional + 2 divest assistants", 180, 7, 3.6],
+        ["CT scanner lane", 240, 4, 4.4]
+      ],
+      "units": "Per lane",
+      "footnote": "With CT scanners, passengers leave liquids and laptops in their bags, so fewer bags are rejected for manual search and fewer officers are needed.",
+      "insight": "A CT lane screens 60% more passengers than today with one officer fewer. Divest assistants add 20% throughput but need two extra officers per lane.",
+      "trap": "Mixed scales on one chart: throughput (150–240) dwarfs officers (4–7) and satisfaction. Compare each series on its own.",
+      "noise": "Satisfaction is nice to have, but the decision rests on throughput and staffing."
+    },
+    {
+      "id": "E3",
+      "title": "Cost and implementation facts",
+      "trigger": "Candidate asks about the cost of the options or payback.",
+      "chart": "table",
+      "columns": ["Item", "Value"],
+      "rows": [
+        ["CT scanner capex per lane (£M)", 1.0],
+        ["Annual cost of one officer position, all shifts (£M)", 0.12],
+        ["Installation downtime per lane (weeks)", 6],
+        ["Equipment life (years)", 10],
+        ["Retail operator's claim: extra airside spend per passenger if queues stay under 10 minutes (£)", 1.2]
+      ],
+      "units": "£M unless stated",
+      "footnote": "Capex is per lane. Officer cost covers one position staffed across all shifts for a year.",
+      "insight": "Converting all 8 lanes costs £8M. Versus the divest-assistant option, CT avoids 16 extra positions (£1.92M a year) and removes 8 more (£0.96M), so it pays back in under 3 years on a 10-year asset.",
+      "trap": "Unit trap: capex is per lane. Candidates who forget × 8 think CT costs £1M and pays back in months.",
+      "noise": "The retailer's spend claim is unverified and not needed to make the case."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "How many passengers can the checkpoint screen per 15 minutes today?",
+      "steps": ["8 lanes × 150 per hour = 1,200 per hour", "÷ 4 = 300 per 15 minutes"],
+      "calc": "8*150/4",
+      "answer": 300,
+      "tolerance": 0.5,
+      "unit": "passengers per 15 min",
+      "commonError": "Comparing 1,200 per hour directly with arrivals per 15 minutes.",
+      "hints": ["Put capacity in the same unit as the chart.", "There are 4 quarter-hours in an hour.", "1,200 / 4."]
+    },
+    {
+      "id": "m2",
+      "q": "What is the largest queue that builds up during the morning peak, in passengers?",
+      "steps": ["Excess per slot: 05:30 +60, 05:45 +120, 06:00 +120, 06:15 +90, 06:30 +20", "Running total peaks at 410 at the end of 06:30", "From 06:45 capacity exceeds arrivals and the queue shrinks"],
+      "calc": "(360-m1)+(420-m1)+(420-m1)+(390-m1)+(320-m1)",
+      "answer": 410,
+      "tolerance": 1,
+      "unit": "passengers",
+      "commonError": "Taking only the worst slot (120) instead of adding up the excess over consecutive slots.",
+      "hints": ["The queue carries over from one slot to the next.", "Add arrivals minus capacity while it is positive.", "60 + 120 + 120 + 90 + 20."]
+    },
+    {
+      "id": "m3",
+      "q": "How long does the last passenger in that queue wait, in minutes?",
+      "steps": ["Queue 410 / 300 screened per 15 minutes", "= 1.37 slots × 15 minutes", "≈ 20.5 minutes vs a 10-minute target"],
+      "calc": "m2/m1*15",
+      "answer": 20.5,
+      "tolerance": 0.2,
+      "unit": "minutes",
+      "commonError": "Dividing the queue by one lane's throughput instead of the whole checkpoint.",
+      "hints": ["Wait = queue / service rate.", "The checkpoint clears 300 per 15 minutes.", "410 / 300 × 15."]
+    },
+    {
+      "id": "m4",
+      "q": "How many CT lanes are needed to keep up with the busiest 15 minutes (420 passengers)?",
+      "steps": ["CT lane: 240 per hour / 4 = 60 per 15 minutes", "420 / 60 = 7 lanes", "All 8 lanes as CT = 480 per slot: no queue and 1 lane spare"],
+      "calc": "420/(240/4)",
+      "answer": 7,
+      "tolerance": 0.01,
+      "unit": "lanes",
+      "commonError": "Using 240 per 15 minutes instead of per hour.",
+      "hints": ["Convert CT throughput to 15-minute slots.", "240 / 4 = 60.", "420 / 60."]
+    },
+    {
+      "id": "m5",
+      "q": "With divest assistants in all 8 lanes (180 per hour each), what would the longest wait be, in minutes?",
+      "steps": ["Capacity = 8 × 180 / 4 = 360 per slot", "Excess: 05:45 +60, 06:00 +60, 06:15 +30 → queue peaks at 150", "150 / 360 × 15 ≈ 6.3 minutes: meets the target today"],
+      "calc": "((420-8*180/4)*2+(390-8*180/4))/(8*180/4)*15",
+      "answer": 6.25,
+      "tolerance": 0.1,
+      "unit": "minutes",
+      "commonError": "Assuming assistants remove the queue entirely.",
+      "hints": ["New capacity per slot is 360.", "Only three slots exceed it.", "150 / 360 × 15."]
+    },
+    {
+      "id": "m6",
+      "q": "Compared with the divest-assistant option, how many years does converting all 8 lanes to CT take to pay back?",
+      "steps": ["CT capex = 8 × £1.0M = £8M", "Assistants need 8 × 2 = 16 extra positions × £0.12M = £1.92M a year", "CT removes 8 × 1 position × £0.12M = £0.96M a year", "Annual difference £2.88M → payback ≈ 2.8 years"],
+      "calc": "8*1.0/(8*2*0.12+8*1*0.12)",
+      "answer": 2.78,
+      "tolerance": 0.05,
+      "unit": "years",
+      "commonError": "Comparing CT only with today's cost (£0.96M saving → 8.3 years) instead of with the alternative that also meets the target.",
+      "hints": ["Compare the two options that both hit 10 minutes.", "Add the staff assistants would cost and the staff CT saves.", "8 / 2.88."]
+    }
+  ],
+  "brainstorm": {
+    "q": "CT scanners take about a year to install. What could the airport do in the meantime to cut the morning queue?",
+    "buckets": [
+      {"name": "Spread the demand", "ideas": ["Ask airlines to stagger the first wave of departures by 10–15 minutes", "Bookable security time slots in the airport app", "Clear messaging on when to arrive (not too early)"]},
+      {"name": "Speed up existing lanes", "ideas": ["Pre-divest area with trays and bags before the lane", "Move officers from late shifts into the 05:30–06:45 window", "Dedicated lane for families and passengers with special needs"]},
+      {"name": "Staffing", "ideas": ["Overtime or temporary officers only for the peak hours", "Split shifts starting at 05:00", "Speed up vetting of the 40 open vacancies"]},
+      {"name": "Installation plan", "ideas": ["Install CT one lane at a time outside summer", "Start with the 2 lanes used most at the peak", "Temporary extra lane during installation downtime"]}
+    ],
+    "goodBar": "At least 3 buckets with 2+ ideas each. Strong candidates note the excess lasts only about 1.25 hours, so shifting even 60 passengers out of 05:45–06:15 makes a big difference."
+  },
+  "pushback": [
+    {"when": "After Exhibit 1", "line": "Arrivals peak at 420 and capacity is 300. Isn't the wait just 120 passengers' worth?", "goodResponse": "No. The queue carries over. Arrivals exceed capacity for five slots in a row, so the queue builds to about 410 and the wait reaches ~20 minutes.", "level": "standard"},
+    {"when": "After Exhibit 2", "line": "Divest assistants get us under 10 minutes for no capex. Why spend £8M?", "goodResponse": "They need 16 more officers when we already have 40 vacancies, and they cost £1.92M a year. With 4% traffic growth, 360 per slot runs out within a few years. CT gives 480 per slot and pays back in under 3 years.", "level": "standard"},
+    {"when": "After Exhibit 3", "line": "So what? £8M is most of our capex budget for the year.", "goodResponse": "It fits within the £10M, has a 10-year life and pays back in ~2.8 years versus the staffing option. It also frees 8 officer positions in a market where we can't hire.", "level": "standard"},
+    {"when": "Final recommendation", "line": "I'm the operations director. Airlines are angry now and CT takes a year. What do I tell them tomorrow?", "goodResponse": "Two things. Today: move officers into the 05:30–06:45 window and ask airlines to stagger first-wave departures. Within 12 months: CT in all 8 lanes, which removes the queue entirely at today's traffic.", "level": "partner"}
+  ],
+  "recommendation": {
+    "answer": "Invest about £8M in CT scanners for all 8 lanes, installed one lane at a time over the next year. Bridge the gap now by moving officers into the 05:30–06:45 peak and asking airlines to stagger first-wave departures.",
+    "reasons": [
+      "Capacity is 300 passengers per 15 minutes vs a peak of 420. The queue builds to ~410 and the wait reaches ~20.5 minutes, twice the target.",
+      "CT lanes screen 240 per hour, so 7 lanes cover the peak and 8 give headroom for 4% annual growth. Divest assistants reach 6.3 minutes today but need 16 more officers the airport cannot hire.",
+      "Against the staffing option, CT saves £2.88M a year and pays back in ~2.8 years on a 10-year asset."
+    ],
+    "risk": "Installation removes each lane for 6 weeks, which would make queues worse during the project. Install outside summer and start with the peak lanes.",
+    "nextStep": "Run the CT tender this quarter and agree a lane-by-lane installation plan with airlines, plus an interim peak roster from next month.",
+    "mustHitNumbers": ["300 vs 420 per 15 min", "Queue ~410, wait ~20.5 min", "7 CT lanes needed", "£8M capex, payback ~2.8 years"]
+  },
+  "rubricAnchors": {
+    "structure": {"strong": "Demand vs capacity in the same time unit, then options compared on throughput, staff and cost.", "weak": "Brainstorms ideas without comparing arrivals with capacity."},
+    "quant": {"strong": "Converts per-hour to per-15-minutes, adds the queue up across slots and converts it to a wait.", "weak": "Uses the peak slot excess (120) as the whole queue, or forgets × 8 on capex."},
+    "judgment": {"strong": "Notices the 40 vacancies make the staffing option fragile, and plans an interim fix.", "weak": "Picks assistants because they need no capex."},
+    "exhibits": {"strong": "Reads each series on the mixed-scale bar chart separately and ignores the retail claim.", "weak": "Compares officers with throughput bar heights."},
+    "synthesis": {"strong": "Answer-first: CT plus interim measures, with wait, lanes and payback numbers.", "weak": "'Both options have pros and cons.'"},
+    "communication": {"strong": "Gives the director a concrete message for airlines tomorrow.", "weak": "Talks only about the long-term fix."},
+    "understanding": {"strong": "Asks about the target, whether lanes can be added and if officers can be hired.", "weak": "Assumes more lanes can be built."}
+  },
+  "mustHit": [
+    "Capacity is 300 per 15 minutes vs peak arrivals of 420",
+    "The queue builds to ~410, a ~20-minute wait",
+    "CT lanes (60 per slot) mean 7 lanes cover the peak",
+    "CT pays back in ~2.8 years vs the staffing option, which needs 16 hard-to-hire officers"
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "id": "airline-route-margin",
+  "title": "Skarven Air: which short-haul routes to cut",
+  "industry": "Transport & Travel",
+  "type": "Profitability",
+  "format": "live",
+  "difficulty": 3,
+  "minutes": 35,
+  "prompt": "Our client is Skarven Air, a Scandinavian network airline based in Oslo. Its short-haul network of five routes earned an EBIT margin of about 6% in 2023, but in 2025 it lost €4M on revenue of €344M. Three of the five routes now lose money, and the board is leaning towards cutting all three. The CEO has asked us which routes to cut, which to reprice, and how to get short-haul back to at least break-even next year. How would you approach this?",
+  "clarifying": [
+    {
+      "q": "What exactly is the objective?",
+      "a": "Short-haul EBIT of at least break-even in 2026. Long-haul is out of scope.",
+      "onlyIfAsked": false
+    },
+    {
+      "q": "Has capacity changed?",
+      "a": "No. Short-haul capacity has been flat at about 4,400M available seat-km (ASK) a year since 2023.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "What is happening in the market?",
+      "a": "Low-cost carriers added a lot of seats on leisure and Eastern European routes in 2024–2025. Domestic and business routes are stable.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Do short-haul routes feed long-haul?",
+      "a": "Mainly Bergen: about 30% of Oslo–Bergen passengers connect onto Skarven's long-haul flights.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "If we cut a route, can we use the aircraft elsewhere?",
+      "a": "Not quickly. The aircraft are leased until 2027 and there is no profitable route ready to absorb them. Assume a cut route's direct costs go away (crew, fuel, airport fees, the leased aircraft can be sub-leased at cost) but overhead stays.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "How do we measure route profitability?",
+      "a": "Route EBIT = revenue − fully allocated cost, where revenue = ASK × RASK and cost = ASK × CASK.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Is fuel hedged?",
+      "a": "Yes, about 60% for the next 12 months. Fuel is not expected to change much.",
+      "onlyIfAsked": true
+    }
+  ],
+  "structure": {
+    "hypothesis": "The decline is revenue-driven (falling RASK from low-cost competition), and because overhead stays when a route is cut, some loss-making routes still make a positive contribution and should be repriced or fixed rather than cut.",
+    "buckets": [
+      "Revenue per ASK: load factor × yield, by route, and what changed since 2023",
+      "Cost per ASK: direct vs allocated overhead, stage-length effects, fuel",
+      "Route decision: contribution after avoidable costs, network value (feed to long-haul)",
+      "Options per route: cut, reprice, change schedule or aircraft size"
+    ],
+    "firstBranch": "Compare the change in network RASK with the change in CASK. That tells you whether this is a revenue or a cost problem before going route by route.",
+    "alternatives": [
+      "A revenue/cost profit tree is fine if revenue is split into load factor × yield.",
+      "A route-by-route portfolio view is strong if it separates avoidable from allocated cost."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Short-haul network unit revenue and unit cost, 2023–2025",
+      "trigger": "Candidate asks how revenue and costs developed, or for unit economics.",
+      "chart": "line",
+      "columns": [
+        "Year",
+        "RASK (€ cents)",
+        "CASK (€ cents)",
+        "CASK excluding fuel (€ cents)"
+      ],
+      "rows": [
+        [
+          "2023",
+          8.6,
+          8.1,
+          5.9
+        ],
+        [
+          "2024",
+          8.2,
+          8.0,
+          6.0
+        ],
+        [
+          "2025",
+          7.82,
+          7.91,
+          6.1
+        ]
+      ],
+      "units": "€ cents per available seat-km (ASK); RASK = revenue / ASK, CASK = cost / ASK",
+      "footnote": "Short-haul only.",
+      "insight": "RASK fell 0.78 cents while CASK fell slightly. This is a revenue problem. On 4,400M ASK, 0.78 cents is about €34M of lost revenue a year.",
+      "trap": "The lines are less than a cent apart, so the changes look tiny. Multiplied by 4,400M ASK, each cent is €44M.",
+      "noise": "CASK excluding fuel is creeping up (5.9 → 6.1), which invites a cost-cutting story. It is small next to the RASK drop."
+    },
+    {
+      "id": "E2",
+      "title": "Route economics, 2025",
+      "trigger": "Candidate asks to go route by route, or for load factors and yields.",
+      "chart": "table",
+      "columns": [
+        "Route",
+        "Stage length (km)",
+        "ASK (M)",
+        "Load factor",
+        "Yield (€ cents per RPK)",
+        "CASK (€ cents)",
+        "On-time performance"
+      ],
+      "rows": [
+        [
+          "Oslo–Stockholm",
+          420,
+          800,
+          "82%",
+          12.5,
+          9.0,
+          "88%"
+        ],
+        [
+          "Oslo–London",
+          1150,
+          1200,
+          "85%",
+          10.0,
+          7.5,
+          "81%"
+        ],
+        [
+          "Oslo–Bergen",
+          310,
+          400,
+          "65%",
+          20.0,
+          14.0,
+          "90%"
+        ],
+        [
+          "Oslo–Gdańsk",
+          860,
+          500,
+          "60%",
+          10.0,
+          8.0,
+          "79%"
+        ],
+        [
+          "Oslo–Málaga",
+          3050,
+          1500,
+          "80%",
+          6.5,
+          6.0,
+          "84%"
+        ]
+      ],
+      "units": "ASK = available seat-km; RPK = revenue passenger-km. RASK = load factor × yield.",
+      "footnote": "CASK includes allocated hub and head-office overhead equal to 20% of each route's cost. This overhead stays if a route is cut.",
+      "insight": "Route EBIT: Stockholm +€10M, London +€12M, Bergen −€4M, Gdańsk −€10M, Málaga −€12M. But after removing the 20% overhead that stays, Málaga still contributes +€6M and Bergen +€7.2M. Only Gdańsk (−€2M) loses money on avoidable costs. Cutting all three would take EBIT from −€4M to −€15.2M.",
+      "trap": "Stage-length trap: Bergen has by far the highest CASK (14.0 cents), but short routes always have high CASK. Its loss is the smallest. And the footnote: fully allocated loss is not the saving from a cut.",
+      "noise": "On-time performance varies but does not drive the economics here."
+    },
+    {
+      "id": "E3",
+      "title": "Fare test: load factor before and after a 10% fare increase, Q3 2025",
+      "trigger": "Candidate proposes repricing, or asks how sensitive passengers are to price.",
+      "chart": "bar",
+      "columns": [
+        "Route",
+        "Load factor before (%)",
+        "Load factor after +10% fare (%)"
+      ],
+      "rows": [
+        [
+          "Oslo–Bergen",
+          65,
+          64
+        ],
+        [
+          "Oslo–Gdańsk",
+          60,
+          57
+        ],
+        [
+          "Oslo–Málaga",
+          80,
+          70
+        ],
+        [
+          "London (control)",
+          85,
+          84
+        ]
+      ],
+      "units": "Load factor in %",
+      "footnote": "Yields on tested routes rose 10%: Bergen 22.0 cents, Gdańsk 11.0 cents, Málaga 7.15 cents. Oslo–London had no fare change and serves as a control.",
+      "insight": "Bergen passengers barely react (65% → 64%, about the same as the control), so +10% fares turn Bergen from −€4M to +€0.3M. Gdańsk stays deeply loss-making. Málaga is very price-sensitive: RASK falls from 5.2 to about 5.0 cents, so repricing makes Málaga worse.",
+      "trap": "A 10-point drop in load factor sounds like a disaster but may be fine if yield rises enough. Candidates must compute RASK = load factor × yield, not judge by load factor alone.",
+      "noise": "The London control row is there to show the seasonal dip (−1 point), not for a decision."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "How much annual revenue did Skarven lose from the fall in RASK between 2023 and 2025, in €M?",
+      "steps": [
+        "RASK fell 8.6 − 7.82 = 0.78 cents",
+        "× 4,400M ASK = 3,432M cents",
+        "= €34.3M"
+      ],
+      "calc": "(8.6-7.82)*4400/100",
+      "answer": 34.32,
+      "tolerance": 0.1,
+      "unit": "€M",
+      "commonError": "Forgetting the cents-to-euros conversion, or using the change in RASK minus CASK.",
+      "hints": [
+        "Capacity is flat, so all of the revenue change is RASK.",
+        "Cents × M ASK / 100 = €M.",
+        "0.78 × 44."
+      ]
+    },
+    {
+      "id": "m2",
+      "q": "What is the 2025 EBIT of the Oslo–Gdańsk route, in €M?",
+      "steps": [
+        "RASK = 60% × 10.0 = 6.0 cents",
+        "Margin per ASK = 6.0 − 8.0 = −2.0 cents",
+        "× 500M ASK = −€10M"
+      ],
+      "calc": "(0.60*10-8.0)*500/100",
+      "answer": -10,
+      "tolerance": 0.05,
+      "unit": "€M",
+      "commonError": "Comparing yield (10.0) directly with CASK (8.0) and concluding the route makes money.",
+      "hints": [
+        "Yield is per passenger-km; CASK is per seat-km.",
+        "RASK = load factor × yield.",
+        "(6.0 − 8.0) × 500 / 100."
+      ]
+    },
+    {
+      "id": "m3",
+      "q": "If Skarven cuts Oslo–Málaga, how does EBIT change, in €M? (Remember the overhead footnote.)",
+      "steps": [
+        "Revenue lost = 80% × 6.5 × 1,500 / 100 = €78M",
+        "Cost avoided = 80% of 6.0 × 1,500 / 100 = €72M",
+        "EBIT change = 72 − 78 = −€6M, so cutting Málaga makes EBIT worse"
+      ],
+      "calc": "(1-0.20)*6.0*1500/100-0.80*6.5*1500/100",
+      "answer": -6,
+      "tolerance": 0.05,
+      "unit": "€M",
+      "commonError": "Assuming the full €12M loss disappears, which ignores the overhead that stays.",
+      "hints": [
+        "Only 80% of the route's cost goes away.",
+        "Compare revenue lost with avoidable cost.",
+        "72 − 78."
+      ]
+    },
+    {
+      "id": "m4",
+      "q": "If Skarven cuts Oslo–Gdańsk, how does EBIT change, in €M?",
+      "steps": [
+        "Revenue lost = €30M",
+        "Cost avoided = 80% × 8.0 × 500 / 100 = €32M",
+        "EBIT change = +€2M, not +€10M"
+      ],
+      "calc": "(1-0.20)*8.0*500/100-0.60*10*500/100",
+      "answer": 2,
+      "tolerance": 0.05,
+      "unit": "€M",
+      "commonError": "Claiming the full €10M back.",
+      "hints": [
+        "Same logic as Málaga.",
+        "Avoidable cost = 80% of €40M.",
+        "32 − 30."
+      ]
+    },
+    {
+      "id": "m5",
+      "q": "Using the fare test, what would Oslo–Bergen's EBIT be after a 10% fare increase, in €M?",
+      "steps": [
+        "New RASK = 64% × 22.0 = 14.08 cents",
+        "Margin per ASK = 14.08 − 14.0 = +0.08 cents",
+        "× 400M ASK = +€0.32M (from −€4M)"
+      ],
+      "calc": "(0.64*22-14.0)*400/100",
+      "answer": 0.32,
+      "tolerance": 0.02,
+      "unit": "€M",
+      "commonError": "Keeping the old load factor of 65%, or applying +10% to RASK and ignoring the load factor drop.",
+      "hints": [
+        "Recompute RASK with the new load factor and yield.",
+        "0.64 × 22.",
+        "(14.08 − 14.0) × 4."
+      ]
+    },
+    {
+      "id": "m6",
+      "q": "If Skarven reprices Bergen, cuts Gdańsk and keeps Málaga, what is short-haul EBIT, in €M?",
+      "steps": [
+        "Start: −€4M",
+        "Bergen: from −€4M to +€0.32M = +€4.32M",
+        "Cut Gdańsk: +€2M",
+        "New EBIT ≈ +€2.3M (vs −€15.2M if all three are cut)"
+      ],
+      "calc": "-4+(m5-(0.65*20-14.0)*400/100)+m4",
+      "answer": 2.32,
+      "tolerance": 0.05,
+      "unit": "€M",
+      "commonError": "Adding Bergen's new EBIT (+0.32) instead of the improvement (+4.32).",
+      "hints": [
+        "Add the change on each route, not the new level.",
+        "Bergen improves by 0.32 − (−4).",
+        "−4 + 4.32 + 2."
+      ]
+    }
+  ],
+  "brainstorm": {
+    "q": "We keep Málaga because it covers its avoidable costs. How could we make it profitable without simply raising fares?",
+    "buckets": [
+      {
+        "name": "Schedule",
+        "ideas": [
+          "Fly summer only and park or sub-lease aircraft in winter",
+          "Cut weekday frequencies, keep weekends",
+          "Move to slots with lower airport fees"
+        ]
+      },
+      {
+        "name": "Revenue mix",
+        "ideas": [
+          "Sell holiday packages with hotel partners",
+          "Unbundle bags and seats like the low-cost carriers",
+          "Target Norwegians with second homes in Spain (frequent, less price-sensitive)"
+        ]
+      },
+      {
+        "name": "Cost",
+        "ideas": [
+          "Use a larger, lower-CASK aircraft at fewer frequencies",
+          "Wet-lease the route to a leisure partner",
+          "Reduce crew overnight costs with rotation changes"
+        ]
+      },
+      {
+        "name": "Network",
+        "ideas": [
+          "Connect Málaga with long-haul traffic through Oslo",
+          "Codeshare with a leisure carrier",
+          "Swap to another sun destination with less low-cost competition"
+        ]
+      }
+    ],
+    "goodBar": "Covers at least 3 buckets with 2+ ideas each, and recognizes that Málaga passengers are price-sensitive, so the levers are cost, schedule and ancillary revenue, not base fares."
+  },
+  "pushback": [
+    {
+      "when": "After Exhibit 1",
+      "line": "RASK dropped less than one cent. That's a rounding error. Surely the problem is costs?",
+      "goodResponse": "Each cent is €44M on 4,400M ASK. The 0.78-cent drop is €34M of revenue, while CASK actually fell. It is a revenue problem.",
+      "level": "standard"
+    },
+    {
+      "when": "After Exhibit 2",
+      "line": "Bergen has a CASK of 14 cents, nearly double the network. It's obviously our worst route. Cut it.",
+      "goodResponse": "Short routes always have high CASK. Bergen's yield is the highest at 20 cents, its loss is only €4M, and it contributes €7.2M after overhead. It also feeds 30% of its passengers to long-haul.",
+      "level": "standard"
+    },
+    {
+      "when": "After the avoidable-cost math",
+      "line": "Your numbers say keep two loss-making routes. The board sees −€12M on Málaga in every report. How do I explain that?",
+      "goodResponse": "The −€12M includes €18M of overhead that stays if we cut. Cutting Málaga turns −€4M into −€10M. Cutting all three gives −€15.2M. Keep Málaga and fix it.",
+      "level": "partner"
+    },
+    {
+      "when": "After Exhibit 3",
+      "line": "Málaga lost 10 points of load factor in the fare test. So what? Yield went up 10%.",
+      "goodResponse": "RASK went from 80% × 6.5 = 5.2 to 70% × 7.15 = 5.0 cents. Higher fares make Málaga worse, so the fix must come from cost or schedule.",
+      "level": "standard"
+    },
+    {
+      "when": "Final recommendation",
+      "line": "I'm the CEO. One minute. What do we do?",
+      "goodResponse": "Don't cut all three. Raise Bergen fares 10% (+€4.3M), cut Gdańsk (+€2M), keep Málaga but move it to a summer-heavy schedule. Short-haul goes from −€4M to about +€2.3M.",
+      "level": "partner"
+    }
+  ],
+  "recommendation": {
+    "answer": "Do not cut all three loss-making routes. Cut only Oslo–Gdańsk, raise Oslo–Bergen fares by about 10%, and keep Oslo–Málaga while redesigning its schedule and costs. This takes short-haul from −€4M to about +€2.3M next year.",
+    "reasons": [
+      "The decline is revenue-driven: RASK fell 0.78 cents (about €34M) while CASK fell slightly.",
+      "20% of each route's cost is overhead that stays. Málaga still contributes +€6M and Bergen +€7.2M, so cutting all three would worsen EBIT to −€15.2M. Only Gdańsk loses money on avoidable costs (cutting it adds +€2M).",
+      "Bergen passengers are price-insensitive (load factor 65% → 64% on +10% fares), turning −€4M into +€0.3M, a €4.3M gain."
+    ],
+    "risk": "Low-cost carriers may add more Málaga capacity and push RASK down further. If Málaga's contribution falls below zero, cut it in winter 2026.",
+    "nextStep": "Implement the Bergen fare change for the next booking window, give notice on Gdańsk, and build a summer-heavy Málaga schedule with a sub-lease plan for the winter aircraft.",
+    "mustHitNumbers": [
+      "RASK −0.78 cents ≈ €34M",
+      "Málaga +€6M contribution after overhead",
+      "Gdańsk cut +€2M",
+      "Bergen +€4.3M from repricing",
+      "EBIT ≈ +€2.3M vs −€15.2M if all three are cut"
+    ]
+  },
+  "rubricAnchors": {
+    "structure": {
+      "strong": "Splits RASK into load factor × yield and separates avoidable from allocated cost before deciding on routes.",
+      "weak": "Ranks routes by fully allocated EBIT and cuts the bottom three."
+    },
+    "quant": {
+      "strong": "Converts cents × ASK into €M correctly and computes contribution after the 20% overhead.",
+      "weak": "Compares yield with CASK, or claims the full allocated loss as savings."
+    },
+    "judgment": {
+      "strong": "Sees that cutting Málaga destroys €6M of contribution and that Bergen feeds long-haul.",
+      "weak": "Recommends cutting by highest CASK or lowest load factor."
+    },
+    "exhibits": {
+      "strong": "Catches the stage-length trap and the overhead footnote. Uses London as a control.",
+      "weak": "Treats the Málaga load factor drop as fine without checking RASK."
+    },
+    "synthesis": {
+      "strong": "Route-by-route answer with the €2.3M outcome and the −€15.2M counterfactual.",
+      "weak": "'Some routes should be cut and some repriced' without numbers."
+    },
+    "communication": {
+      "strong": "Explains the overhead logic simply enough for a board.",
+      "weak": "Gets lost in cents and kilometres."
+    },
+    "understanding": {
+      "strong": "Asks about overhead, aircraft redeployment and feed traffic.",
+      "weak": "Never asks what costs go away if a route is cut."
+    }
+  },
+  "mustHit": [
+    "It is a revenue (RASK) problem, not a cost problem",
+    "Only 80% of route cost is avoidable; Málaga and Bergen still contribute",
+    "Cutting all three loss-making routes would take EBIT to −€15.2M",
+    "Reprice Bergen, cut Gdańsk, fix Málaga: about +€2.3M EBIT"
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "id": "streaming-churn-turnaround",
+  "title": "Kitestream: churn is eating our growth",
+  "industry": "Media & Telecom",
+  "type": "Turnaround",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 35,
+  "prompt": "Our client is Kitestream, a subscription video streaming service in a large European country. It adds about 300,000 new subscribers every month, but it has been stuck at 6.0 million subscribers for two years because monthly churn has risen from 3% to 5%. Kitestream loses about €40M a year at EBITDA level. The new CEO wants a plan to return to subscriber growth and break even within 18 months. How would you approach this?",
+  "clarifying": [
+    {"q": "What exactly is the objective?", "a": "Grow the subscriber base again and reach at least break-even EBITDA on a run-rate basis within 18 months.", "onlyIfAsked": false},
+    {"q": "What do subscribers pay, and what do we keep?", "a": "One plan at €10 per month. After payment fees, VAT and streaming costs, each subscriber contributes €7 per month before content and marketing costs.", "onlyIfAsked": true},
+    {"q": "How do we acquire subscribers?", "a": "Three channels: organic and word of mouth, a telecom bundle partner, and paid social ads with a €1 first-month promotion. Paid social has grown from 10% to 50% of new subscribers since 2023.", "onlyIfAsked": true},
+    {"q": "What are competitors doing?", "a": "Two large rivals launched ad-supported tiers at €5–7 per month in the last year.", "onlyIfAsked": true},
+    {"q": "Have we tested an ad tier?", "a": "We surveyed subscribers who cancelled. An ad tier would cost €6 per month and earn about €3 per month in ad revenue per subscriber. About 15% of current subscribers say they would downgrade to it.", "onlyIfAsked": true},
+    {"q": "How much do we spend on content?", "a": "About €400M a year. The CFO has proposed a €100M cut, spread equally across all content types, to reach break-even.", "onlyIfAsked": true},
+    {"q": "Can we raise the price?", "a": "Not now. We are already at the top of the market at €10.", "onlyIfAsked": true}
+  ],
+  "sizing": {
+    "q": "Before we dig in: roughly how many paid video-streaming subscriptions are there in Kitestream's country?",
+    "givens": "If asked: about 30M households; about 80% of households pay for at least one streaming service; those households pay for 2.5 services on average.",
+    "approach": ["30M households × 80% = 24M paying households", "× 2.5 services = ~60M subscriptions", "Sanity check: Kitestream's 6.0M is ~10% share, plausible for a strong local player"],
+    "answer": "About 60M paid subscriptions",
+    "range": "40–80M is fine if the logic is clear"
+  },
+  "structure": {
+    "hypothesis": "Churn rose because Kitestream bought low-quality subscribers with €1 promotions who leave within three months. Cutting that spend and adding an ad tier can restore growth without cutting the content that keeps loyal subscribers.",
+    "buckets": [
+      "Subscriber flows: gross adds, churn by cohort and by acquisition channel",
+      "Unit economics: lifetime value vs acquisition cost per channel",
+      "Offer: pricing tiers, ad tier, bundles and cancellation-saving options",
+      "Cost base: content spend by type vs viewing, marketing, overheads"
+    ],
+    "firstBranch": "Split churn by cohort and channel first. Is everyone leaving faster, or only the new subscribers?",
+    "alternatives": [
+      "Revenue (subscribers × ARPU) vs cost is fine if churn is split by cohort.",
+      "Acquire / retain / monetise is a strong customer-lifecycle structure."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Share of each joining cohort still subscribed, by month since joining",
+      "trigger": "Candidate asks about churn over time, by cohort or by tenure.",
+      "chart": "line",
+      "columns": ["Months since joining", "2023 cohort (%)", "2024 cohort (%)", "H1 2025 cohort (%)", "Hours watched per week, H1 2025 cohort"],
+      "rows": [
+        ["1", 94, 89, 80, 6],
+        ["2", 90, 83, 71, 6],
+        ["3", 87, 80, 67, 5],
+        ["6", 81, 75, 62, 5],
+        ["9", 76, 70, 58, 5],
+        ["12", 71, 66, 54, 5]
+      ],
+      "units": "% of the cohort still paying at each month",
+      "footnote": "Cohort = all subscribers who joined in that period.",
+      "insight": "The newer cohorts lose far more subscribers in the first three months (33% of the H1 2025 cohort vs 13% of 2023). After month 3 the curves run parallel: about 81% of month-3 subscribers are still there at month 12 in every cohort. The problem is the quality of new subscribers, not the loyalty of the base.",
+      "trap": "Retention vs churn: these are survival curves, not monthly churn rates. Candidates who compare the month-12 points alone miss that all the gap opens by month 3.",
+      "noise": "Hours watched per week is on a different scale and barely moves. It does not explain the early drop."
+    },
+    {
+      "id": "E2",
+      "title": "New subscribers by acquisition channel",
+      "trigger": "Candidate asks about acquisition channels, marketing spend, CAC or lifetime value.",
+      "chart": "table",
+      "columns": ["Channel", "Share of new subscribers", "Cost to acquire (€)", "Monthly churn", "Brand recall in survey"],
+      "rows": [
+        ["Organic / word of mouth", "30%", 10, "2.5%", "high"],
+        ["Telecom bundle partner", "20%", 25, "2.0%", "medium"],
+        ["Paid social, €1 first month", "50%", 50, "15%", "high"]
+      ],
+      "units": "Shares are of new subscribers (0.3M per month), not of the 6.0M base",
+      "footnote": "Monthly churn is the average over each subscriber's life. Contribution is €7 per subscriber per month in all channels.",
+      "insight": "Paid social subscribers are worth €7 / 15% ≈ €47 over their life but cost €50 to acquire, so LTV/CAC is about 0.9. Organic subscribers are worth €280 for €10 (28x). About three-quarters of acquisition spend (about €90M of €119M a year) buys subscribers who never pay back.",
+      "trap": "Base vs flow: the 50% is a share of new subscribers. Candidates who apply it to the 6.0M base overstate the problem.",
+      "noise": "Brand recall is high for paid social, which sounds positive but has no link to value."
+    },
+    {
+      "id": "E3",
+      "title": "Survey: what would cancelling subscribers do if a €6 ad tier existed?",
+      "trigger": "Candidate proposes an ad tier, a cheaper plan or a way to save cancelling subscribers.",
+      "chart": "stacked",
+      "columns": ["Cancelling subscriber type", "Switch to ad tier (%)", "Cancel anyway (%)", "Not sure (%)"],
+      "rows": [
+        ["Joined via €1 promotion", 30, 60, 10],
+        ["Joined organically or via bundle", 55, 35, 10]
+      ],
+      "units": "% of cancelling subscribers in each group",
+      "footnote": "60% of monthly cancellations come from subscribers who joined via the €1 promotion. 'Not sure' answers are excluded from all estimates.",
+      "insight": "Weighted by who cancels, 40% of cancellers would switch to the ad tier (0.6 × 30% + 0.4 × 55%). That cuts monthly churn from 5% to 3%. After a year the base would be about 7.4M instead of flat 6.0M.",
+      "trap": "Weighting trap: the simple average is 42.5%. Cancellations are skewed to promo joiners, who are less likely to switch.",
+      "noise": "The 'Not sure' segment is excluded by the footnote and should not be counted."
+    },
+    {
+      "id": "E4",
+      "title": "Content spend vs viewing by content type",
+      "trigger": "Candidate asks about content costs, the CFO's proposed cut or what keeps subscribers watching.",
+      "chart": "bar",
+      "columns": ["Content type", "Annual spend (€M)", "Share of viewing hours (%)", "Monthly churn of main viewers (%)"],
+      "rows": [
+        ["Local originals", 100, 35, 2],
+        ["Licensed US series", 130, 30, 4],
+        ["Licensed films", 100, 15, 5],
+        ["Live sport", 70, 20, 7]
+      ],
+      "units": "Spend in €M per year; viewing share in % of total hours; churn in % per month",
+      "footnote": "Sport viewers' churn is seasonal: most cancel in the summer break and rejoin in August.",
+      "insight": "Licensed films cost €6.7M per point of viewing share vs €2.9M for local originals. Originals also have the most loyal viewers (2% churn). An equal 25% cut across all types would hit originals hardest relative to value. Any cut should come from films.",
+      "trap": "Mixed-scale trap: € spend and % shares sit on one axis, so bar heights cannot be compared across series.",
+      "noise": "Sport churn looks alarming, but it is seasonal and these viewers come back."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "What is the LTV/CAC ratio of a paid-social (€1 promotion) subscriber?",
+      "steps": ["Expected life = 1 / 15% ≈ 6.7 months", "LTV = €7 / 0.15 ≈ €46.7", "LTV/CAC = 46.7 / 50 ≈ 0.93"],
+      "calc": "7/0.15/50",
+      "answer": 0.93,
+      "tolerance": 0.02,
+      "unit": "x",
+      "commonError": "Using the €10 price instead of the €7 contribution (gives 1.33x).",
+      "hints": ["LTV = monthly contribution / monthly churn.", "Use contribution, not price.", "46.7 / 50."]
+    },
+    {
+      "id": "m2",
+      "q": "And for an organic subscriber?",
+      "steps": ["LTV = €7 / 0.025 = €280", "CAC = €10", "LTV/CAC = 28x"],
+      "calc": "7/0.025/10",
+      "answer": 28,
+      "tolerance": 0.2,
+      "unit": "x",
+      "commonError": "Dividing by 2.5 instead of 0.025.",
+      "hints": ["Same formula, different churn.", "2.5% = 0.025.", "280 / 10."]
+    },
+    {
+      "id": "m3",
+      "q": "What share of all cancelling subscribers would switch to the ad tier, in %?",
+      "steps": ["Promo joiners: 60% of cancellers × 30% = 18%", "Others: 40% × 55% = 22%", "Total = 40%"],
+      "calc": "0.6*30+0.4*55",
+      "answer": 40,
+      "tolerance": 0.2,
+      "unit": "%",
+      "commonError": "Simple average (42.5%) or counting the 'not sure' group.",
+      "hints": ["Weight by who actually cancels.", "60% of cancellers are promo joiners.", "18 + 22."]
+    },
+    {
+      "id": "m4",
+      "q": "With the ad tier, roughly how many subscribers would Kitestream have after 12 months (in M, ignoring that saved subscribers may churn later)?",
+      "steps": ["Monthly cancellations today = 6.0M × 5% = 300k", "40% saved = 120k per month", "× 12 months = 1.44M", "6.0 + 1.44 = 7.44M"],
+      "calc": "6.0+12*6.0*0.05*m3/100",
+      "answer": 7.44,
+      "tolerance": 0.02,
+      "unit": "M subscribers",
+      "commonError": "Applying 40% to the whole base instead of to monthly cancellations.",
+      "hints": ["Gross adds stay at 0.3M and roughly equal today's cancellations.", "The ad tier saves 40% of each month's cancellations.", "120k × 12."]
+    },
+    {
+      "id": "m5",
+      "q": "After 12 months, how much does the ad tier add to monthly contribution, in €M (net of downgrades)?",
+      "steps": ["Ad-tier contribution = €6 price + €3 ads − €3 variable cost = €6", "Saved subscribers: 1.44M × €6 = €8.64M", "Downgraders: 15% × 6.0M = 0.9M, each losing €1 (€10 → €9 revenue) = −€0.9M", "Net ≈ +€7.7M per month, about €93M a year"],
+      "calc": "(m4-6.0)*(6+3-(10-7))-6.0*0.15*(10-(6+3))",
+      "answer": 7.74,
+      "tolerance": 0.05,
+      "unit": "€M per month",
+      "commonError": "Ignoring downgrades, or treating ad-tier subscribers as worth the full €7.",
+      "hints": ["Variable cost is €3 (price €10 − contribution €7).", "Downgraders still pay, but €1 less in total revenue.", "8.64 − 0.9."]
+    },
+    {
+      "id": "m6",
+      "q": "How much does Kitestream spend on licensed films per percentage point of viewing hours, in €M?",
+      "steps": ["Films: €100M / 15 points ≈ €6.7M per point", "Compare: originals €100M / 35 ≈ €2.9M"],
+      "calc": "100/15",
+      "answer": 6.67,
+      "tolerance": 0.05,
+      "unit": "€M per point",
+      "commonError": "Comparing absolute spend only (films and originals both €100M look the same).",
+      "hints": ["Divide spend by viewing share.", "Do the same for originals to compare.", "100 / 15."]
+    }
+  ],
+  "brainstorm": {
+    "q": "Beyond the ad tier, what else could Kitestream do to cut churn and grow?",
+    "buckets": [
+      {"name": "Acquisition quality", "ideas": ["Replace the €1 promotion with a 7-day free trial requiring a card", "Shift paid budget to referrals (organic LTV/CAC 28x)", "Add more telecom and broadband bundle partners", "Target lookalikes of 12-month survivors"]},
+      {"name": "Retention", "ideas": ["Pause option instead of cancel (for sport off-season)", "Annual plan at a discount", "Save offers at the cancellation screen", "Better recommendations in the first 30 days"]},
+      {"name": "Offer and pricing", "ideas": ["Ad tier at €6", "Family plan with more screens", "Sport add-on instead of including it in the base"]},
+      {"name": "Content", "ideas": ["Shift film licensing money into local originals", "Release originals weekly instead of all at once", "Time big releases to sport off-season"]}
+    ],
+    "goodBar": "At least 3 buckets with 2+ ideas each, prioritising acquisition quality and the first 90 days, since E1 shows all the extra churn happens by month 3."
+  },
+  "pushback": [
+    {"when": "After Exhibit 1", "line": "So what? Churn is up across the board. Customers just don't love us any more.", "goodResponse": "Not across the board. After month 3 every cohort retains about 81%. The extra loss is all in the first three months, which points at who we acquire, not at the product.", "level": "standard"},
+    {"when": "After Exhibit 2", "line": "Paid social brings half our new subscribers. If we cut it, we stop growing.", "goodResponse": "Those subscribers cost €50 and are worth about €47, and they leave in under 7 months. Cutting them lowers gross adds but saves about €90M a year. Move part of that budget to referrals and bundles.", "level": "standard"},
+    {"when": "After Exhibit 3", "line": "An ad tier at €6 will just cannibalise our €10 plan.", "goodResponse": "Some will downgrade: 0.9M subscribers × €1 = €0.9M a month. But saving 40% of cancellations adds about €8.6M a month after a year. Net is about +€7.7M a month.", "level": "partner"},
+    {"when": "After Exhibit 4", "line": "The CFO's €100M content cut gets us to break-even immediately. Why not just do that?", "goodResponse": "An equal cut takes €25M from originals, our cheapest viewing (€2.9M per point) and most loyal viewers (2% churn). It would raise churn again. The ad tier alone adds about €93M a year. If we cut content, cut films first.", "level": "partner"},
+    {"when": "During the math", "line": "Your 40% comes from a survey. People say one thing and do another.", "goodResponse": "Agreed, survey intent usually overstates. Even at half (20%), the ad tier still adds about €3.4M a month net. I'd launch it in one region first to measure real take-up.", "level": "standard"}
+  ],
+  "recommendation": {
+    "answer": "Kitestream's churn problem is an acquisition problem. Stop the €1 paid-social promotion, launch a €6 ad tier to save cancelling subscribers, and fund any savings from licensed films, not originals. That returns the base to growth (about 7.4M in a year) and adds about €93M of annual contribution, enough to reach break-even well within 18 months.",
+    "reasons": [
+      "All the extra churn happens in the first three months. Paid-social subscribers have an LTV/CAC of 0.93 vs 28x for organic.",
+      "40% of cancellers would switch to a €6 ad tier, cutting churn from 5% to 3% and adding about €7.7M a month in contribution after downgrades.",
+      "Licensed films cost €6.7M per point of viewing vs €2.9M for originals, so the CFO's equal cut would damage the most loyal viewing."
+    ],
+    "risk": "Survey intent may overstate ad-tier take-up, and the ad market may pay less than €3 a month. Test in one region before a national launch.",
+    "nextStep": "Pause the €1 promotion this month, launch a 3-month regional ad-tier pilot, and review film licences up for renewal in the next 12 months.",
+    "mustHitNumbers": ["LTV/CAC 0.93 vs 28x", "40% switch to ad tier", "~7.4M subscribers in 12 months", "+€7.7M a month (~€93M a year)", "€6.7M vs €2.9M per viewing point"]
+  },
+  "rubricAnchors": {
+    "structure": {"strong": "Splits churn by cohort and channel before jumping to fixes. Covers acquisition, retention, offer and content cost.", "weak": "Generic 'increase revenue, cut costs' with no subscriber-flow view."},
+    "quant": {"strong": "LTV on contribution, weighted 40%, net ad-tier effect including downgrades.", "weak": "Uses price instead of contribution, or ignores cannibalisation."},
+    "judgment": {"strong": "Sees that the promotion is buying churn, and that originals should be protected.", "weak": "Accepts the CFO's equal content cut or keeps paid social for 'growth'."},
+    "exhibits": {"strong": "Reads the cohort chart as survival curves and spots the gap by month 3. Weights the survey by who cancels.", "weak": "Compares month-12 points only, or reads mixed-scale bars as comparable."},
+    "synthesis": {"strong": "Three moves, each with a number, plus a test plan.", "weak": "A long list of ideas with no priority."},
+    "communication": {"strong": "Calm and numeric under the cannibalisation and CFO challenges.", "weak": "Gets defensive about survey data."},
+    "understanding": {"strong": "Asks about channels, contribution per subscriber and what competitors did.", "weak": "Doesn't clarify what 'flat subscribers' means in flows."}
+  },
+  "mustHit": [
+    "Extra churn is concentrated in the first 3 months of new cohorts",
+    "Paid-social €1 promo has LTV/CAC below 1 (0.93) vs 28x organic",
+    "Ad tier saves 40% of cancellers, adding ~€7.7M a month net",
+    "Protect originals; any content cut should come from licensed films"
+  ]
+}

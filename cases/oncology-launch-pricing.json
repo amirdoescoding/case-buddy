@@ -1,0 +1,451 @@
+{
+  "id": "oncology-launch-pricing",
+  "title": "Ardenne Pharma: one price for Europe?",
+  "industry": "Pharma & Healthcare",
+  "type": "Pricing",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 35,
+  "prompt": "Our client is Ardenne Pharma, a mid-size European pharmaceutical company. Its new drug Kelvarib has just been approved in the EU for advanced stomach cancer after first treatment has failed, and in the trial it extended median survival from 9 to 16 months. Ardenne will launch first in Germany, France and Italy, where payers are already warning about the cost to their budgets, and the commercial team wants one value-based price per patient across all three. The CEO wants to know what price to set in each country to maximize launch revenue. How would you approach this?",
+  "clarifying": [
+    {
+      "q": "What is the objective?",
+      "a": "Maximize peak annual revenue across the three launch countries without hurting prices in other markets.",
+      "onlyIfAsked": false
+    },
+    {
+      "q": "What does standard treatment cost?",
+      "a": "The current standard second-line treatment costs about €20k per patient course.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "How do payers judge value?",
+      "a": "For end-of-life cancer drugs, payers in these countries accept up to about €80k per quality-adjusted life year (QALY) gained.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Does Kelvarib save any other costs?",
+      "a": "Fewer severe side effects save about €4k per patient in hospital costs.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Is there a minimum price?",
+      "a": "Yes. The board will not accept a net price below €50k per course in any European country.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Can prices be confidential?",
+      "a": "Yes. Payers in all three countries accept confidential rebates off the published list price.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "Are there competing drugs?",
+      "a": "No direct competitor in this line of treatment for at least three years.",
+      "onlyIfAsked": true
+    },
+    {
+      "q": "What is a course of treatment?",
+      "a": "About six months of daily tablets. Price is quoted per patient course.",
+      "onlyIfAsked": true
+    }
+  ],
+  "sizing": {
+    "q": "Before pricing, roughly how many patients a year would be eligible for Kelvarib in Germany?",
+    "givens": "If asked: Germany has 84M people; about 18 new stomach cancer cases per 100,000 people a year; 60% of patients reach the advanced stage; 45% of those get a second-line treatment; 60% of those have the tumour type Kelvarib is approved for.",
+    "approach": [
+      "New cases = 84M × 18 / 100,000 ≈ 15,100",
+      "× 60% advanced ≈ 9,100",
+      "× 45% second-line ≈ 4,100",
+      "× 60% right tumour type ≈ 2,450, so about 2,500 patients a year"
+    ],
+    "answer": "About 2,500 eligible patients a year in Germany",
+    "range": "1,500–4,000 is fine if the funnel is logical"
+  },
+  "structure": {
+    "hypothesis": "One value-based price works in Germany but triggers access restrictions in France and Italy. A lower confidential net price in France earns more, as long as the published list price stays the same.",
+    "buckets": [
+      "Value: clinical benefit vs standard care, QALYs gained, cost offsets, value-based price",
+      "Payer constraints: eligible patients, uptake, budget-impact ceilings, restriction rules",
+      "Price vs volume by country: revenue at different prices",
+      "Spillovers: international reference pricing, price floor, confidential rebates"
+    ],
+    "firstBranch": "Work out the value-based price first, then test it country by country against each payer's budget ceiling.",
+    "alternatives": [
+      "Value / payer / competition / company is fine if it ends with a price per country.",
+      "A price-volume grid per country is a strong shortcut if referencing is covered."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Kelvarib vs standard care: clinical results",
+      "trigger": "Candidate asks about clinical benefit or how to set a value-based price.",
+      "chart": "table",
+      "columns": [
+        "Outcome",
+        "Standard care",
+        "Kelvarib"
+      ],
+      "rows": [
+        [
+          "Median overall survival (months)",
+          9,
+          16
+        ],
+        [
+          "Quality-adjusted life years (QALYs) per patient",
+          0.6,
+          1.1
+        ],
+        [
+          "Patients with severe side effects (%)",
+          "45%",
+          "30%"
+        ]
+      ],
+      "units": "Per patient; months, QALYs and % of patients",
+      "footnote": "From the phase 3 trial (about 600 patients).",
+      "insight": "Kelvarib adds 0.5 QALYs. At €80k per QALY, plus the €20k standard care cost and €4k of avoided hospital costs, the value-based price is about €64k per course.",
+      "trap": "Survival gain is 7 months (0.58 years), but payers pay for QALYs, which adjust for quality of life: 0.5, not 0.58.",
+      "noise": "The side-effect rate is a real benefit, but its money value (€4k) is already given and the % itself does not enter the price."
+    },
+    {
+      "id": "E2",
+      "title": "Payer access by country",
+      "trigger": "Candidate asks about patients, uptake or payer budgets.",
+      "chart": "table",
+      "columns": [
+        "Country",
+        "Eligible patients per year",
+        "Uptake with full access",
+        "Uptake if restricted to subgroup",
+        "Budget-impact ceiling (€M per year)",
+        "Months from approval to reimbursement"
+      ],
+      "rows": [
+        [
+          "Germany",
+          2500,
+          "50%",
+          "20%",
+          100,
+          1
+        ],
+        [
+          "France",
+          2000,
+          "50%",
+          "20%",
+          50,
+          10
+        ],
+        [
+          "Italy",
+          1500,
+          "50%",
+          "20%",
+          30,
+          14
+        ]
+      ],
+      "units": "Budget impact = patients treated × net price per course",
+      "footnote": "If expected spend at full access exceeds the ceiling, the payer restricts reimbursement to a high-need subgroup.",
+      "insight": "At €64k, Germany fits its ceiling (€80M vs €100M). France (€64M vs €50M) and Italy (€48M vs €30M) would both restrict access. In France a net price of €50k keeps full access and earns €50M instead of €25.6M.",
+      "trap": "Ceilings apply to spend (patients × price), not to price. And the uptake column is a %, not a number of patients.",
+      "noise": "Time to reimbursement matters for launch sequencing, not for the peak price."
+    },
+    {
+      "id": "E3",
+      "title": "Revenue in markets that reference European prices",
+      "trigger": "Candidate proposes a lower price somewhere, or asks about spillovers to other markets.",
+      "chart": "line",
+      "columns": [
+        "Lowest published European list price (€k per course)",
+        "Revenue in 15 referencing markets (€M per year)",
+        "Same, if launch is delayed 12 months (€M per year)"
+      ],
+      "rows": [
+        [
+          "40",
+          60,
+          45
+        ],
+        [
+          "50",
+          75,
+          56
+        ],
+        [
+          "60",
+          90,
+          68
+        ],
+        [
+          "64",
+          96,
+          72
+        ]
+      ],
+      "units": "€M per year at peak",
+      "footnote": "Referencing markets use published list prices. Confidential rebates agreed with payers are not visible to them.",
+      "insight": "Publishing €50k in France would cost about €21M a year in referencing markets, wiping out most of the €24.4M French gain. A confidential rebate keeps the list price at €64k and captures the full gain.",
+      "trap": "The x-axis is the published list price, not the net price. Candidates who miss the footnote conclude that any discount is too costly.",
+      "noise": "The delayed-launch series is a distraction; nobody is proposing a delay."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "What is Kelvarib's value-based price per course, in €k?",
+      "steps": [
+        "QALY gain = 1.1 − 0.6 = 0.5",
+        "0.5 × €80k = €40k of value",
+        "+ €20k standard care + €4k avoided hospital costs = €64k"
+      ],
+      "calc": "20+(1.1-0.6)*80+4",
+      "answer": 64,
+      "tolerance": 0.1,
+      "unit": "€k per course",
+      "commonError": "Using life-years (7 months ≈ 0.58) instead of QALYs, which gives about €71k.",
+      "hints": [
+        "Value = what payers already pay + the extra health gain at their threshold.",
+        "QALY gain is 0.5.",
+        "20 + 40 + 4."
+      ]
+    },
+    {
+      "id": "m2",
+      "q": "At that price, what would France spend per year with full access, in €M?",
+      "steps": [
+        "Patients = 2,000 × 50% = 1,000",
+        "× €64k = €64M, above the €50M ceiling, so France restricts access"
+      ],
+      "calc": "2000*0.5*m1/1000",
+      "answer": 64,
+      "tolerance": 0.1,
+      "unit": "€M",
+      "commonError": "Comparing the price (€64k) with the ceiling directly.",
+      "hints": [
+        "Budget impact = patients treated × price.",
+        "Half of 2,000 patients.",
+        "1,000 × €64k."
+      ]
+    },
+    {
+      "id": "m3",
+      "q": "What is Ardenne's French revenue at €64k with restricted access, in €M?",
+      "steps": [
+        "2,000 × 20% = 400 patients",
+        "× €64k = €25.6M"
+      ],
+      "calc": "2000*0.20*m1/1000",
+      "answer": 25.6,
+      "tolerance": 0.1,
+      "unit": "€M",
+      "commonError": "Keeping 50% uptake.",
+      "hints": [
+        "Restriction cuts uptake to 20%.",
+        "400 patients.",
+        "400 × 64."
+      ]
+    },
+    {
+      "id": "m4",
+      "q": "What is the highest net price in France that keeps full access, in €k?",
+      "steps": [
+        "Ceiling €50M / 1,000 patients = €50k",
+        "Exactly at the board's €50k floor"
+      ],
+      "calc": "50/(2000*0.5)*1000",
+      "answer": 50,
+      "tolerance": 0.1,
+      "unit": "€k per course",
+      "commonError": "Dividing by all 2,000 eligible patients (€25k).",
+      "hints": [
+        "Only treated patients count.",
+        "1,000 patients at full access.",
+        "€50M / 1,000."
+      ]
+    },
+    {
+      "id": "m5",
+      "q": "How much more French revenue does the €50k net price earn than €64k with restricted access, in €M?",
+      "steps": [
+        "Full access at €50k = 1,000 × 50 = €50M",
+        "vs €25.6M restricted",
+        "Gain = €24.4M"
+      ],
+      "calc": "m4*2000*0.5/1000-m3",
+      "answer": 24.4,
+      "tolerance": 0.1,
+      "unit": "€M",
+      "commonError": "Comparing with €64M (full access at €64k), which France would not allow.",
+      "hints": [
+        "Compare the two options France would accept.",
+        "€50M vs €25.6M.",
+        "50 − 25.6."
+      ]
+    },
+    {
+      "id": "m6",
+      "q": "Italy would need a net price of €40k for full access, below the €50k floor. What does Ardenne earn in Italy at €64k with restricted access, in €M?",
+      "steps": [
+        "1,500 × 20% = 300 patients",
+        "× €64k = €19.2M (vs €15M restricted at €50k)"
+      ],
+      "calc": "1500*0.20*m1/1000",
+      "answer": 19.2,
+      "tolerance": 0.1,
+      "unit": "€M",
+      "commonError": "Cutting Italy's price to €50k, which still restricts access and earns only €15M.",
+      "hints": [
+        "Full access is off the table.",
+        "So keep the highest price within restricted access.",
+        "300 × 64."
+      ]
+    },
+    {
+      "id": "m7",
+      "q": "What is total peak revenue in the three launch countries under the recommended prices, in €M?",
+      "steps": [
+        "Germany: 2,500 × 50% × €64k = €80M",
+        "France: €50M",
+        "Italy: €19.2M",
+        "Total ≈ €149.2M, vs €124.8M with one €64k price everywhere"
+      ],
+      "calc": "2500*0.5*m1/1000+m4*2000*0.5/1000+m6",
+      "answer": 149.2,
+      "tolerance": 0.1,
+      "unit": "€M",
+      "commonError": "Applying France's €50k to Germany too, which loses €17.5M there for no reason.",
+      "hints": [
+        "Germany fits its ceiling at €64k.",
+        "Add France at €50k and Italy restricted.",
+        "80 + 50 + 19.2."
+      ]
+    }
+  ],
+  "brainstorm": {
+    "q": "Italy stays restricted at any price we accept. What else could Ardenne do to win broader access there?",
+    "buckets": [
+      {
+        "name": "Payment models",
+        "ideas": [
+          "Outcome-based deal: pay only for patients who respond",
+          "Spread payment over several budget years",
+          "Price-volume agreement with a spend cap and rebate above it"
+        ]
+      },
+      {
+        "name": "Evidence",
+        "ideas": [
+          "Real-world data from Germany to show hospital savings",
+          "Italian subgroup analysis from the trial",
+          "Health-economic model using Italian hospital costs"
+        ]
+      },
+      {
+        "name": "Patient selection",
+        "ideas": [
+          "Biomarker test to target likely responders",
+          "Start with the highest-need subgroup and expand later",
+          "Fund testing to make selection easier"
+        ]
+      },
+      {
+        "name": "Timing and sequencing",
+        "ideas": [
+          "Launch Italy after France to protect reference prices",
+          "Use the 14-month reimbursement window to build evidence",
+          "Early-access programme for the restricted subgroup"
+        ]
+      }
+    ],
+    "goodBar": "At least 3 buckets with 2+ ideas each, and the insight that outcome-based or capped deals lower budget impact without lowering the published price."
+  },
+  "pushback": [
+    {
+      "when": "After Exhibit 1",
+      "line": "Patients live 7 months longer. That's 0.58 years at €80k. Shouldn't the price be higher?",
+      "goodResponse": "Payers value QALYs, not life-years. The gain is 0.5 QALYs, which gives €64k including standard care and hospital savings.",
+      "level": "standard"
+    },
+    {
+      "when": "After Exhibit 2",
+      "line": "So what? France is just negotiating. Hold the line at €64k.",
+      "goodResponse": "At €64k France restricts access and we earn €25.6M. At €50k net with full access we earn €50M. Holding the line costs us €24.4M a year.",
+      "level": "standard"
+    },
+    {
+      "when": "After Exhibit 3",
+      "line": "Fifteen countries reference our price. If France gets €50k, we lose €21M elsewhere. Isn't the discount a mistake?",
+      "goodResponse": "Only if €50k is published. With a confidential rebate the list stays €64k, so referencing markets are unaffected and we keep the full €24.4M.",
+      "level": "partner"
+    },
+    {
+      "when": "Italy discussion",
+      "line": "Why not just cut Italy to €50k too? Some access is better than none.",
+      "goodResponse": "At €50k Italy still restricts access (750 × 50 = €37.5M > €30M ceiling), so we would earn €15M instead of €19.2M. Keep €64k and work on an outcome-based deal.",
+      "level": "standard"
+    },
+    {
+      "when": "Final recommendation",
+      "line": "I'm the CEO. What are our three prices?",
+      "goodResponse": "One list price of €64k everywhere. Net €64k in Germany (€80M), net €50k in France through a confidential rebate (€50M), and €64k restricted in Italy (€19.2M) while we negotiate an outcome-based deal. About €149M vs €125M with one net price.",
+      "level": "partner"
+    }
+  ],
+  "recommendation": {
+    "answer": "Publish one list price of about €64k per course across Europe, but differentiate net prices: €64k in Germany, €50k net in France through a confidential rebate, and €64k with restricted access in Italy while negotiating an outcome-based deal. This earns about €149M a year at peak, €24M more than one net price everywhere.",
+    "reasons": [
+      "Kelvarib adds 0.5 QALYs; at €80k per QALY plus €20k standard care and €4k savings, its value-based price is €64k, and Germany's €80M spend fits its €100M ceiling.",
+      "In France, €64k triggers restriction (€64M vs €50M ceiling) and earns €25.6M. €50k net keeps full access and earns €50M, +€24.4M.",
+      "Publishing €50k would cost about €21M in 15 referencing markets, so the French discount must be a confidential rebate. Italy at €50k would still be restricted (€15M), so €64k restricted (€19.2M) is better."
+    ],
+    "risk": "Confidential rebates can leak or be challenged by payers in referencing markets. Lock in confidentiality clauses and track reference-price rules country by country.",
+    "nextStep": "Open French negotiations on a €64k list price with a confidential rebate to €50k, and prepare an outcome-based proposal for Italy using early German real-world data.",
+    "mustHitNumbers": [
+      "€64k value-based price",
+      "France €25.6M restricted vs €50M at €50k (+€24.4M)",
+      "€21M referencing risk if published",
+      "Italy €19.2M restricted",
+      "Total ~€149M vs ~€125M"
+    ]
+  },
+  "rubricAnchors": {
+    "structure": {
+      "strong": "Value, payer constraints, price-volume per country and referencing spillovers, ending in three prices.",
+      "weak": "Generic 'cost-plus vs competitor vs value' pricing list."
+    },
+    "quant": {
+      "strong": "QALY-based value price, budget impact = patients × price, back-solves the French price and compares Italy options.",
+      "weak": "Uses life-years, compares price to the ceiling directly, or forgets uptake."
+    },
+    "judgment": {
+      "strong": "Separates list and net price and keeps Germany at full value.",
+      "weak": "Cuts the price everywhere or holds €64k everywhere."
+    },
+    "exhibits": {
+      "strong": "Catches the QALY vs survival trap and the list-price footnote in Exhibit 3. Ignores the delay series.",
+      "weak": "Compares bars across mixed units in Exhibit 1."
+    },
+    "synthesis": {
+      "strong": "Three prices, total revenue, the referencing risk and a next step.",
+      "weak": "'Price depends on the country' without numbers."
+    },
+    "communication": {
+      "strong": "Explains list vs net price simply to the CEO.",
+      "weak": "Gets lost in health-economics jargon."
+    },
+    "understanding": {
+      "strong": "Asks about thresholds, price floors and whether rebates can be confidential.",
+      "weak": "Never asks how payers decide."
+    }
+  },
+  "mustHit": [
+    "Value-based price is €64k, based on 0.5 QALYs, not 7 months of survival",
+    "France restricts at €64k; €50k net earns €24.4M more",
+    "The French discount must be confidential to protect €96M in referencing markets",
+    "Italy stays at €64k restricted (€19.2M); total ~€149M"
+  ]
+}
