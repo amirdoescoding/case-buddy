@@ -1,0 +1,5 @@
+.DS_Store
+.claude/
+briefs/
+PROGRESS.md
+__pycache__/

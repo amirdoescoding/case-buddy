@@ -1,0 +1,203 @@
+{
+  "id": "dental-rollup-pe",
+  "title": "Smilecraft Dental: should a PE fund buy the platform?",
+  "industry": "Healthcare / Private Equity",
+  "type": "PE due diligence",
+  "format": "live",
+  "difficulty": 3,
+  "minutes": 35,
+  "prompt": "Our client is Northbeam Capital, a mid-market private equity fund. Northbeam is considering buying Smilecraft Dental, a UK chain of 60 private dental clinics built through acquisitions over the last eight years. The seller is asking £288M, which they describe as 12x 'adjusted EBITDA'. Northbeam's investment committee meets in two weeks. They want to know whether to bid, and at what price. How would you approach this?",
+  "clarifying": [
+    {"q": "What does Northbeam need from this deal?", "a": "Northbeam targets a 2.5x money multiple (MOIC) on its equity over a 5-year hold.", "onlyIfAsked": false},
+    {"q": "Is this a platform for further acquisitions?", "a": "Yes. Northbeam would keep buying clinics, but the IC wants the base deal to work on its own first.", "onlyIfAsked": true},
+    {"q": "What does Smilecraft offer?", "a": "Mostly private treatments: check-ups, hygiene, implants, aligners and cosmetic work. Less than 10% of revenue is NHS.", "onlyIfAsked": true},
+    {"q": "How is the 'adjusted EBITDA' calculated?", "a": "The seller adds back the expected profit improvement of recently acquired clinics, assuming they reach the performance of mature clinics.", "onlyIfAsked": true},
+    {"q": "Who are the competitors / buyers?", "a": "Two large corporate dental groups and many independent practices. At least one other PE fund is looking at Smilecraft.", "onlyIfAsked": true},
+    {"q": "What are comparable valuations?", "a": "Recent UK dental platform deals were done at 11x–13x actual EBITDA.", "onlyIfAsked": true},
+    {"q": "How is the deal financed?", "a": "Banks will lend up to 7.5x actual (not adjusted) EBITDA. The rest is Northbeam equity.", "onlyIfAsked": true}
+  ],
+  "sizing": {
+    "q": "Before we look at Smilecraft: roughly how big is the UK private dental market, in £ per year?",
+    "givens": "If asked: UK adult population about 54M; about 40% of adults use private dentistry; average private spend about £350 per user per year.",
+    "approach": ["Adults 54M × 40% private users = 21.6M users", "× £350 per year = ~£7.6B", "Sanity check: Smilecraft at £120M revenue would be ~1.6% share, so there is plenty of room for a roll-up"],
+    "answer": "About £7.6B per year",
+    "range": "£5–10B is fine if the logic is clear"
+  },
+  "structure": {
+    "hypothesis": "Smilecraft is an attractive platform, but the asking price relies on adjusted EBITDA that has not been earned yet, so Northbeam should bid lower or tie part of the price to performance.",
+    "buckets": [
+      "Market attractiveness: size, growth, private vs NHS mix, fragmentation (room for roll-up)",
+      "Target quality: actual vs adjusted EBITDA, mature vs recently acquired clinics, dentist supply and retention",
+      "Valuation and returns: implied multiple on actual EBITDA, financing, exit value, MOIC vs 2.5x target",
+      "Risks and deal structure: regulation, key-dentist departure, integration, earn-out options"
+    ],
+    "firstBranch": "Start with the quality of earnings: rebuild actual EBITDA, because the price and the debt both depend on it.",
+    "alternatives": ["Market / company / financials / risks is fine if it ends in a price and a MOIC check.", "A value-creation-plan structure (buy, fix, grow, exit) is also strong."]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Smilecraft clinics by maturity, last financial year",
+      "trigger": "Candidate asks about Smilecraft's financials or how the EBITDA is built.",
+      "chart": "table",
+      "columns": ["Clinic group", "Clinics", "Avg revenue per clinic (£M)", "EBITDA margin"],
+      "rows": [
+        ["Mature (owned > 3 years)", 45, 2.2, "18%"],
+        ["Recently acquired (< 3 years)", 15, 1.4, "6%"]
+      ],
+      "units": "£M; actual results, not adjusted",
+      "footnote": "Seller's 'adjusted EBITDA' of £24M assumes recently acquired clinics already perform like mature clinics.",
+      "insight": "Actual EBITDA is ~£19.1M, not £24M. The asking price is therefore ~15.1x actual EBITDA, well above the 11–13x paid in comparable deals. The £4.7M gap is profit that the recent clinics have not yet earned.",
+      "trap": "Weighting trap: candidates multiply total revenue by an average margin (12%) instead of computing each group separately.",
+      "noise": ""
+    },
+    {
+      "id": "E2",
+      "title": "Why are recent clinics behind? Chair and dentist utilization",
+      "trigger": "Candidate asks why recently acquired clinics underperform, or about operational drivers.",
+      "chart": "bar",
+      "columns": ["Clinic group", "Chairs per clinic", "Dentist FTE per clinic", "Chair utilization (%)"],
+      "rows": [
+        ["Mature", 5, 4.5, 85],
+        ["Recently acquired", 5, 3.0, 48]
+      ],
+      "units": "Averages per clinic; utilization = % of available chair hours booked",
+      "footnote": "UK dentist vacancy rates are at a 10-year high. Average time to hire an associate dentist is 7 months.",
+      "insight": "Recent clinics have the same chairs but 1.5 fewer dentists, so chairs sit idle (48% vs 85%). The upside is real but depends on recruiting dentists in a tight labour market. That is execution risk Northbeam should not pay for upfront.",
+      "trap": "Mixed units on one chart (counts vs %): candidates may compare bar heights across different metrics.",
+      "noise": "Chairs per clinic are identical, so capacity is not the issue."
+    },
+    {
+      "id": "E3",
+      "title": "Deal and financing assumptions",
+      "trigger": "Candidate asks about returns, financing, the exit or the fund's hurdle.",
+      "chart": "table",
+      "columns": ["Item", "Value"],
+      "rows": [
+        ["Asking price (enterprise value, £M)", 288],
+        ["Debt available (£M, 7.5x actual EBITDA)", 144],
+        ["Year-5 EBITDA, management plan (£M)", 30],
+        ["Exit multiple (x EBITDA)", 12.0],
+        ["Net debt remaining at exit (£M)", 100],
+        ["Northbeam target MOIC", 2.5],
+        ["Fund management fee", "2% p.a."]
+      ],
+      "units": "£M unless stated",
+      "footnote": "Year-5 plan includes recent clinics maturing and 10 bolt-on clinic acquisitions.",
+      "insight": "At £288M the equity returns 1.8x, short of the 2.5x target. Working backwards, Northbeam can pay at most ~£248M (~13.0x actual EBITDA, at the top of the comparable range) and still hit 2.5x.",
+      "trap": "Candidates compute MOIC on enterprise value instead of equity, or forget to subtract exit debt.",
+      "noise": "The management fee is irrelevant to the deal-level MOIC."
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "What is Smilecraft's actual EBITDA, in £M?",
+      "steps": ["Mature: 45 × £2.2M × 18% = £17.82M", "Recent: 15 × £1.4M × 6% = £1.26M", "Total ≈ £19.1M (vs £24M claimed)"],
+      "calc": "45*2.2*0.18+15*1.4*0.06",
+      "answer": 19.08,
+      "tolerance": 0.05,
+      "unit": "£M",
+      "commonError": "Using the simple average margin: £120M × 12% = £14.4M.",
+      "hints": ["Compute each clinic group separately.", "Revenue per group = clinics × revenue per clinic.", "17.8 + 1.3."]
+    },
+    {
+      "id": "m2",
+      "q": "What multiple of actual EBITDA does the asking price imply?",
+      "steps": ["£288M / £19.1M ≈ 15.1x", "Compare: comparable deals at 11x–13x"],
+      "calc": "288/m1",
+      "answer": 15.09,
+      "tolerance": 0.05,
+      "unit": "x",
+      "commonError": "Accepting the seller's 12x at face value.",
+      "hints": ["Divide price by actual EBITDA.", "Actual EBITDA is about £19M.", "288 / 19.1."]
+    },
+    {
+      "id": "m3",
+      "q": "If the 15 recent clinics reached mature performance, how much EBITDA would that add?",
+      "steps": ["Mature clinic EBITDA = £2.2M × 18% = £0.396M", "Recent clinic EBITDA = £1.4M × 6% = £0.084M", "Gap per clinic = £0.312M × 15 = £4.7M"],
+      "calc": "15*(2.2*0.18-1.4*0.06)",
+      "answer": 4.68,
+      "tolerance": 0.05,
+      "unit": "£M",
+      "commonError": "Only raising the margin, without also raising revenue per clinic.",
+      "hints": ["Compare EBITDA per clinic, not margins.", "Mature £0.396M vs recent £0.084M.", "× 15 clinics."]
+    },
+    {
+      "id": "m4",
+      "q": "What MOIC does Northbeam earn if it pays the asking price?",
+      "steps": ["Exit EV = £30M × 12.0 = £360M", "Exit equity = £360M − £100M debt = £260M", "Entry equity = £288M − £144M debt = £144M", "MOIC = 260 / 144 ≈ 1.8x (target 2.5x)"],
+      "calc": "(30*12.0-100)/(288-144)",
+      "answer": 1.806,
+      "tolerance": 0.01,
+      "unit": "x",
+      "commonError": "Dividing exit EV by entry EV (1.25x), or forgetting the exit debt (2.5x).",
+      "hints": ["MOIC is equity out / equity in.", "Equity = EV − debt, at entry and at exit.", "260 / 144."]
+    },
+    {
+      "id": "m5",
+      "q": "What is the maximum price (EV) Northbeam can pay and still hit 2.5x?",
+      "steps": ["Exit equity stays £260M", "Max entry equity = £260M / 2.5 = £104M", "+ £144M debt = £248M EV", "= ~13.0x actual EBITDA, the top of the comparable range"],
+      "calc": "(30*12.0-100)/2.5+144",
+      "answer": 248,
+      "tolerance": 0.5,
+      "unit": "£M",
+      "commonError": "Applying 2.5x to EV instead of equity.",
+      "hints": ["Work backwards from exit equity.", "Divide by the target MOIC to get max equity in.", "Add back the debt."]
+    },
+    {
+      "id": "m6",
+      "q": "What multiple of actual EBITDA is that maximum price?",
+      "steps": ["£248M / £19.1M ≈ 13.0x"],
+      "calc": "m5/m1",
+      "answer": 13.0,
+      "tolerance": 0.05,
+      "unit": "x",
+      "commonError": "Dividing by the adjusted £24M (10.3x) and concluding there is plenty of headroom.",
+      "hints": ["Use actual EBITDA.", "248 / 19.1.", "About 13x."]
+    }
+  ],
+  "brainstorm": {
+    "q": "Beyond price, what are the biggest risks you would investigate in due diligence?",
+    "buckets": [
+      {"name": "Dentist supply & retention", "ideas": ["Associate dentist contracts and non-competes", "Dentist turnover and dependence on a few high billers", "Recruitment pipeline, including international hiring", "Dentists leaving with their patient lists"]},
+      {"name": "Quality of earnings", "ideas": ["Validity of the other add-backs in adjusted EBITDA", "Deferred chair or equipment capex", "Working capital and patient prepayments"]},
+      {"name": "Commercial", "ideas": ["Pricing power and membership plans", "Local competition from the corporate groups", "Exposure of cosmetic and aligner demand to the economic cycle"]},
+      {"name": "Regulatory & reputation", "ideas": ["CQC inspection results", "Clinical complaints and litigation", "Changes to NHS contracts"]},
+      {"name": "Buy-and-build engine", "ideas": ["Pipeline and prices of bolt-on targets", "Integration track record (why do the recent 15 lag?)", "Central systems and scalability"]}
+    ],
+    "goodBar": "At least 3 buckets, and dentist supply is ranked as the #1 risk with a link back to Exhibit 2."
+  },
+  "pushback": [
+    {"when": "After Exhibit 1", "line": "The seller says the recent clinics will hit mature margins within a year. Why shouldn't we pay on the £24M?", "goodResponse": "The £4.7M is not earned yet and depends on hiring dentists in a market with record vacancies (Exhibit 2). Pay for actual EBITDA. Offer an earn-out to share the upside if it materializes.", "level": "standard"},
+    {"when": "After the valuation", "line": "Comparable deals happen at up to 13x and this is a platform. Doesn't a platform deserve a premium?", "goodResponse": "Our maximum of £248M already is 13x actual EBITDA, the top of the range. The asking price at 15.1x leaves Northbeam at 1.8x MOIC, below the 2.5x target.", "level": "standard"},
+    {"when": "During the MOIC math", "line": "Isn't MOIC just exit value over entry value? That gives 1.25x.", "goodResponse": "No. MOIC is equity out over equity in: (360 − 100) / (288 − 144) = 1.8x. Debt leverage is why it's above 1.25x.", "level": "standard"},
+    {"when": "Final recommendation", "line": "Another fund is rumoured to bid £280M. If we offer £248M we lose the deal. Do we walk away?", "goodResponse": "Bid ~£248M upfront plus an earn-out of up to £40M paid only if the recent clinics deliver the extra EBITDA. That matches the seller's headline price while Northbeam pays for performance. Walk away if the seller insists on £288M in cash.", "level": "partner"}
+  ],
+  "recommendation": {
+    "answer": "Bid, but not at the asking price. Offer ~£248M upfront (~13x actual EBITDA) with an earn-out of up to £40M tied to the recent clinics reaching mature performance. Walk away from an all-cash £288M.",
+    "reasons": [
+      "Actual EBITDA is £19.1M, not £24M, so the asking price is 15.1x versus 11–13x comparable deals.",
+      "At £288M the equity returns 1.8x, below the 2.5x target. £248M is the most Northbeam can pay and still reach 2.5x.",
+      "The £4.7M upside is real (recent clinics run at 48% chair utilization) but depends on hiring dentists, which is execution risk the seller should share."
+    ],
+    "risk": "Dentist recruitment and retention: if Smilecraft cannot staff the recent clinics, even £248M is a full price.",
+    "nextStep": "Commission commercial and operational due diligence focused on the dentist pipeline and retention, and draft the earn-out terms before the IC meeting.",
+    "mustHitNumbers": ["Actual EBITDA ~£19.1M", "15.1x implied multiple", "1.8x vs 2.5x MOIC", "Max price ~£248M (~13x)"]
+  },
+  "rubricAnchors": {
+    "structure": {"strong": "Market, target quality, valuation and returns, and risks, with quality of earnings flagged first. Ends in a price.", "weak": "Generic market/company/synergies tree that never gets to a price or MOIC."},
+    "quant": {"strong": "Segment-weighted EBITDA. MOIC on equity with debt both in and out. Back-solves the max price.", "weak": "Uses average margin, computes MOIC on EV, or gets lost in the back-solve."},
+    "judgment": {"strong": "Questions 'adjusted EBITDA' immediately. Sees dentist supply as the crux. Proposes an earn-out.", "weak": "Takes the seller's numbers at face value, or simply says 'don't buy'."},
+    "exhibits": {"strong": "Notices identical chairs and the gap in dentist FTEs. Ignores the management fee.", "weak": "Compares bars across different units, or reads every row."},
+    "synthesis": {"strong": "A price, a structure, the MOIC gap, one risk and one next step.", "weak": "'It's attractive but risky, we need more data.'"},
+    "communication": {"strong": "Holds the line on price under partner pressure, with numbers.", "weak": "Caves when told a competitor will bid more."},
+    "understanding": {"strong": "Asks about the return target, financing and how the EBITDA is adjusted.", "weak": "Doesn't establish what success means for a PE fund."}
+  },
+  "mustHit": [
+    "Actual EBITDA is £19.1M, not £24M",
+    "Asking price is ~15x actual, above the 11–13x comparable range",
+    "MOIC at the asking price is 1.8x, below the 2.5x target",
+    "Max price ~£248M, with an earn-out to bridge the gap to £288M"
+  ]
+}

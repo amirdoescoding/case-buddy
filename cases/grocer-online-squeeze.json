@@ -1,0 +1,236 @@
+{
+  "id": "grocer-online-squeeze",
+  "title": "FreshField Markets: growing sales, shrinking profit",
+  "industry": "Retail & Consumer",
+  "type": "Profitability",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 30,
+  "prompt": "Our client is FreshField Markets, a regional grocery chain with 180 stores in the US Midwest. Over the last year revenue grew from $1.20B to $1.30B, an 8% increase. Over the same period operating profit (EBIT) fell from $48.0M to $30.1M. The CEO wants to understand what is driving the profit decline and how FreshField can get back to its previous profit level within 18 months. How would you approach this?",
+  "clarifying": [
+    {"q": "What exactly is the objective?", "a": "Restore EBIT to at least $48M, the prior-year level, within 18 months without shrinking the store footprint.", "onlyIfAsked": false},
+    {"q": "Did the number of stores change?", "a": "No, still 180 stores. Like-for-like foot traffic is roughly flat.", "onlyIfAsked": true},
+    {"q": "What does FreshField sell / which channels?", "a": "Four categories: Fresh (produce, bakery, deli), Center store (packaged goods), Fuel (gas stations attached to stores), and Online (home delivery through an in-house fleet, launched three years ago).", "onlyIfAsked": false},
+    {"q": "Did anything change in the business last year?", "a": "Two big moves: fuel stations were added at 40 more stores, and the online team launched a 'free delivery' campaign together with heavier app promotions.", "onlyIfAsked": true},
+    {"q": "Any changes in competition?", "a": "No major new entrant. A national player offers free delivery above a $75 basket.", "onlyIfAsked": true},
+    {"q": "Did we change shelf prices?", "a": "Shelf prices rose roughly in line with food inflation, about 3%.", "onlyIfAsked": true},
+    {"q": "How is EBIT defined here?", "a": "Gross profit minus operating expenses (store labor, delivery, energy, rent, other). Ignore D&A and tax.", "onlyIfAsked": true},
+    {"q": "Anything we should not change?", "a": "The CEO is attached to the online channel as 'the future of grocery' and will need convincing before cutting it.", "onlyIfAsked": true}
+  ],
+  "structure": {
+    "hypothesis": "Revenue growth came from low-margin or loss-making channels (fuel, online) while operating costs grew faster than gross profit.",
+    "buckets": [
+      "Gross profit: revenue by category (volume × price) and margin rate by category, separating mix from rate",
+      "Operating costs: store labor, delivery/last-mile, energy, rent, other: which lines grew and why",
+      "Channel economics: contribution of each channel after its direct costs (especially online and fuel)",
+      "External/competitive: market price pressure, competitor delivery offers, inflation"
+    ],
+    "firstBranch": "Split the -$17.9M EBIT change into gross profit vs operating cost before going deeper. It tells you immediately whether this is a margin or a cost problem.",
+    "alternatives": [
+      "Revenue − cost tree with revenue split by channel (stores vs online) is fine if channel-level costs are captured.",
+      "Internal vs external split is acceptable only if quickly made quantitative."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "E1",
+      "title": "Revenue and gross margin by category",
+      "trigger": "Candidate asks about revenue mix, gross profit or margins by category.",
+      "chart": "table",
+      "columns": ["Category", "2024 revenue ($M)", "2024 gross margin", "2025 revenue ($M)", "2025 gross margin"],
+      "rows": [
+        ["Fresh", 360, "38%", 372, "38%"],
+        ["Center store", 600, "24%", 580, "24%"],
+        ["Fuel", 120, "8%", 220, "8%"],
+        ["Online", 120, "15%", 128, "10%"],
+        ["Total", 1200, "25.7%", 1300, "23.9%"]
+      ],
+      "units": "$M; gross margin = gross profit / revenue",
+      "footnote": "Fuel stations were added at 40 more stores during 2025.",
+      "insight": "Total gross profit is basically flat ($308.4M → $311.0M, +$2.6M) even though margin % fell ~1.8pts. The % drop is mostly mix (fuel grew from 10% to 17% of sales at an 8% margin), which is not by itself a problem. The only real rate decline is Online (15% → 10%). So the EBIT drop must come mostly from operating costs.",
+      "trap": "Margin-% trap: candidates blame fuel for 'diluting margin'. In absolute dollars fuel adds +$8M gross profit.",
+      "noise": "Center store revenue slipped $20M. It is a minor GP effect (−$4.8M) and partly offset by Fresh growth."
+    },
+    {
+      "id": "E2",
+      "title": "Operating expense bridge, 2024 → 2025",
+      "trigger": "Candidate asks about operating costs / cost lines after seeing gross profit is flat.",
+      "chart": "waterfall",
+      "columns": ["Item", "$M", "kind"],
+      "rows": [
+        ["Opex 2024", 260.4, "total"],
+        ["Store labor", 6.0, "delta"],
+        ["Net last-mile delivery", 10.0, "delta"],
+        ["Energy", 2.0, "delta"],
+        ["Fuel-station opex", 4.0, "delta"],
+        ["Rent", 1.5, "delta"],
+        ["Other", -3.04, "delta"],
+        ["Opex 2025", 280.86, "total"]
+      ],
+      "units": "$M",
+      "footnote": "Net last-mile delivery = cost of picking and delivering online orders minus delivery fees charged to customers.",
+      "insight": "Opex rose by $20.5M. Half of it ($10M) is net last-mile delivery, which belongs to Online. Fuel-station opex (+$4M) is only half of fuel's +$8M gross profit, so fuel is EBIT-positive.",
+      "trap": "Footnote trap: 'net' last-mile means the jump is partly lost delivery-fee income, not just higher delivery cost.",
+      "noise": "Store labor +$6M is wage inflation across the industry. It is real, but not the root cause."
+    },
+    {
+      "id": "E3",
+      "title": "Online channel: per-order economics",
+      "trigger": "Candidate asks to look deeper into the online channel or delivery costs.",
+      "chart": "table",
+      "columns": ["Metric", "2024", "2025"],
+      "rows": [
+        ["Orders (M)", 2.0, 2.0],
+        ["Average basket ($)", 60, 64],
+        ["Gross margin on basket", "15%", "10%"],
+        ["Delivery fee charged ($)", 5.0, 0.0],
+        ["Pick + deliver cost per order ($)", 10.0, 10.0],
+        ["Share of orders using a promo", "30%", "75%"],
+        ["App store rating", 4.1, 4.6]
+      ],
+      "units": "per order unless stated",
+      "footnote": "Free delivery campaign and expanded app promotions launched January 2025.",
+      "insight": "Contribution per order went from +$4.00 to −$3.60. Across 2.0M orders that is a swing from +$8.0M to −$7.2M (−$15.2M), about 85% of the total EBIT decline. Orders did not grow at all, so the free delivery and promotions bought no volume.",
+      "trap": "Candidates may forget the delivery fee is income, or compute per-order margin on the 2024 basket.",
+      "noise": "App rating improved (4.1 → 4.6). It feels like success but has no profit impact."
+    },
+    {
+      "id": "E4",
+      "title": "Pilot test: reinstating the delivery fee",
+      "trigger": "Release when the candidate proposes fixing online pricing / fees / promotions.",
+      "chart": "table",
+      "columns": ["Scenario (annualized)", "Orders (M)", "Gross margin on basket", "Delivery fee ($)"],
+      "rows": [
+        ["Status quo 2025", 2.0, "10%", 0.0],
+        ["$5 fee + normal promo depth", 1.6, "13%", 5.0]
+      ],
+      "units": "Average basket assumed unchanged at $64; pick + deliver cost unchanged at $10.00",
+      "footnote": "Based on a 6-week test in 12 stores' delivery zones.",
+      "insight": "Even with 20% fewer orders, contribution becomes +$5.3M (1.6M × $3.32). That is a +$12.5M improvement vs −$7.2M, lifting EBIT to ~$42.6M and leaving a ~$5.4M gap to close with other levers.",
+      "trap": "Candidates may treat losing 400k orders as bad. Those orders were each losing $3.60.",
+      "noise": ""
+    }
+  ],
+  "math": [
+    {
+      "id": "m1",
+      "q": "What was FreshField's total gross margin in 2025, in %?",
+      "steps": ["GP Fresh = 372 × 38% = 141.36", "GP Center = 580 × 24% = 139.2", "GP Fuel = 220 × 8% = 17.6", "GP Online = 128 × 10% = 12.8", "Total GP = 310.96 → 310.96 / 1300 = 23.9%"],
+      "calc": "(372*0.38+580*0.24+220*0.08+128*0.10)/1300*100",
+      "answer": 23.92,
+      "tolerance": 0.05,
+      "unit": "%",
+      "commonError": "Averaging the four margins (19.75%) instead of weighting by revenue.",
+      "hints": ["Margin is gross profit dollars over revenue dollars.", "Compute GP dollars per category first.", "Total GP is about $311M."]
+    },
+    {
+      "id": "m2",
+      "q": "How did fuel affect EBIT from 2024 to 2025?",
+      "steps": ["Fuel GP change = (220 − 120) × 8% = +8.0", "Fuel-station opex change = +4.0", "Net = +$4.0M"],
+      "calc": "(220-120)*0.08-4.0",
+      "answer": 4.0,
+      "tolerance": 0.01,
+      "unit": "$M",
+      "commonError": "Concluding fuel is negative because it lowered the margin %.",
+      "hints": ["Look at fuel in dollars, not %.", "Combine the GP change with fuel-station opex from Exhibit 2.", "8 minus 4."]
+    },
+    {
+      "id": "m3",
+      "q": "What was online contribution per order in 2024 (after picking and delivery, including the fee)?",
+      "steps": ["GP per order = $60 × 15% = $9.00", "+ delivery fee $5.00", "− pick + deliver $10.00", "= +$4.00"],
+      "calc": "60*0.15+5.0-10.0",
+      "answer": 4.0,
+      "tolerance": 0.01,
+      "unit": "$ per order",
+      "commonError": "Ignoring the delivery fee as income.",
+      "hints": ["Start from gross profit on the basket.", "The delivery fee is extra income.", "9 + 5 − 10."]
+    },
+    {
+      "id": "m4",
+      "q": "And in 2025?",
+      "steps": ["GP per order = $64 × 10% = $6.40", "+ fee $0", "− $10.00", "= −$3.60"],
+      "calc": "64*0.10-10.0",
+      "answer": -3.6,
+      "tolerance": 0.01,
+      "unit": "$ per order",
+      "commonError": "Using the 2024 basket of $60.",
+      "hints": ["Basket and margin both changed.", "No fee in 2025.", "6.40 − 10."]
+    },
+    {
+      "id": "m5",
+      "q": "What is the total swing in online contribution, 2024 → 2025, in $M?",
+      "steps": ["2024: +$4.00 × 2.0M = +$8.0M", "2025: −$3.60 × 2.0M = −$7.2M", "Swing = $15.2M, ~85% of the $17.9M EBIT drop"],
+      "calc": "(m3-m4)*2.0",
+      "answer": 15.2,
+      "tolerance": 0.05,
+      "unit": "$M",
+      "commonError": "Forgetting orders are in millions or only counting the GP change.",
+      "hints": ["Multiply per-order contribution by orders.", "Orders were 2.0M both years.", "8.0 − (−7.2)."]
+    },
+    {
+      "id": "m6",
+      "q": "Using the pilot results, what would online contribution be, in $M?",
+      "steps": ["Per order = $64 × 13% + $5 − $10 = $3.32", "× 1.6M orders = $5.3M"],
+      "calc": "1.6*(64*0.13+5.0-10.0)",
+      "answer": 5.312,
+      "tolerance": 0.05,
+      "unit": "$M",
+      "commonError": "Keeping 2.0M orders or forgetting the margin recovered to 13%.",
+      "hints": ["Recompute per-order contribution first.", "Margin 13%, fee $5.", "$3.32 × 1.6M."]
+    },
+    {
+      "id": "m7",
+      "q": "After the online fix, how big is the remaining gap to the $48.0M EBIT target?",
+      "steps": ["Improvement = 5.3 − (−7.2) = +12.5", "New EBIT = 30.1 + 12.5 = 42.6", "Gap = 48.0 − 42.6 = ~$5.4M"],
+      "calc": "48.0-(30.1+m6-m4*2.0)",
+      "answer": 5.388,
+      "tolerance": 0.05,
+      "unit": "$M",
+      "commonError": "Adding 5.3 to EBIT instead of the full swing from −7.2 to +5.3.",
+      "hints": ["The improvement is new contribution minus old contribution.", "Old online contribution was −$7.2M.", "48.0 − (30.1 + 12.5)."]
+    }
+  ],
+  "brainstorm": {
+    "q": "The online fix gets us to ~$42.6M. What other levers could close the remaining ~$5.4M within 18 months?",
+    "buckets": [
+      {"name": "Online model", "ideas": ["Minimum basket for free delivery (like the competitor's $75)", "Paid delivery subscription pass", "Click-and-collect discount to shift orders away from delivery", "Delivery slot pricing (cheap off-peak slots)", "Outsource last-mile in low-density zones"]},
+      {"name": "Gross margin", "ideas": ["Grow private label in center store", "Reduce fresh shrink/waste", "Supplier rebates and joint promo funding", "Targeted rather than blanket app promos"]},
+      {"name": "Store opex", "ideas": ["Demand-based labor scheduling", "Self-checkout in high-traffic stores", "LED and refrigeration retrofits for energy", "Renegotiate rents at lease renewal"]},
+      {"name": "Fuel", "ideas": ["Fuel loyalty discounts tied to grocery basket", "Convenience store add-ons at fuel sites"]}
+    ],
+    "goodBar": "Covers at least 3 buckets, gives 2+ ideas each, and prioritizes by size and speed (e.g., the subscription pass and labor scheduling are fast; private label is slower)."
+  },
+  "pushback": [
+    {"when": "After Exhibit 1", "line": "Our gross margin fell almost two points. The board thinks fuel is the problem and wants to close the new fuel stations. Do you agree?", "goodResponse": "No. Margin % fell because of mix, but fuel adds +$8M gross profit for +$4M opex, so it is +$4M EBIT. Closing it would make profit worse.", "level": "standard"},
+    {"when": "After Exhibit 3", "line": "Free delivery is a strategic investment. Customers love it and our app rating went up. Why would we touch it?", "goodResponse": "Orders were flat at 2.0M, so it bought no volume. It turned a +$8M channel into −$7.2M. A rating is not cash. Test a fee or subscription instead of removing online.", "level": "standard"},
+    {"when": "Any time cost cutting comes up", "line": "Can't we just cut store labor to find the $18M?", "goodResponse": "Labor +$6M is industry wage inflation, not the root cause. Cutting deep risks service in Fresh, our highest-margin category (38%). Fix online first, then target labor scheduling.", "level": "standard"},
+    {"when": "After Exhibit 4", "line": "The pilot loses 20% of online orders. Losing 400,000 orders is a disaster for our digital strategy.", "goodResponse": "Those orders were each losing about $3.60. Contribution goes from −$7.2M to +$5.3M. Keep loyal high-basket customers with a subscription pass so digital stays strategic but profitable.", "level": "partner"},
+    {"when": "Final recommendation", "line": "I'm the CEO. You have 60 seconds. What do I do on Monday?", "goodResponse": "Answer first: fix online economics (fee + promo depth) for +$12.5M, keep fuel (+$4M), and close the last ~$5M with labor scheduling and private label. Then give the risk and a test plan.", "level": "partner"}
+  ],
+  "recommendation": {
+    "answer": "The profit decline is an online-channel problem, not a fuel or mix problem. Reinstate a ~$5 delivery fee (or a subscription pass) and pull promo depth back to ~13% margin to recover ~$12.5M. Close the remaining ~$5.4M with labor scheduling and private label, and keep the fuel stations.",
+    "reasons": [
+      "Online swung from +$8.0M to −$7.2M contribution (−$15.2M), about 85% of the $17.9M EBIT drop, with zero order growth.",
+      "Fuel diluted gross margin % (25.7% → 23.9%) but added +$4.0M EBIT, so it should stay.",
+      "The pilot shows 1.6M orders × $3.32 = +$5.3M contribution even after losing 20% of orders, lifting EBIT to ~$42.6M."
+    ],
+    "risk": "Order loss could exceed 20% if the national competitor keeps free delivery. Mitigate with a free-delivery threshold for large baskets and a subscription pass.",
+    "nextStep": "Run an 8-week regional A/B test of the fee + subscription pass while launching labor scheduling in the 30 highest-volume stores.",
+    "mustHitNumbers": ["−$15.2M online swing", "+$4.0M fuel", "+$12.5M recovery", "~$5.4M remaining gap"]
+  },
+  "rubricAnchors": {
+    "structure": {"strong": "Splits EBIT into GP vs opex, and GP into mix vs rate. Names the channel hypothesis upfront.", "weak": "Generic revenue/cost framework with no channel or mix lens."},
+    "quant": {"strong": "Weighted margin correct. Per-order economics incl. fee. Swing of $15.2M linked to the $17.9M drop.", "weak": "Averages margins, forgets the fee, or loses the millions."},
+    "judgment": {"strong": "Defends fuel against the % trap. Sees flat orders = promo bought nothing.", "weak": "Recommends closing fuel or cutting labor first."},
+    "exhibits": {"strong": "Reads the 'net' footnote. Ignores the app rating as noise.", "weak": "Describes tables line by line without a so-what."},
+    "synthesis": {"strong": "Answer-first with the 4 must-hit numbers, a risk and a test.", "weak": "Recaps the exhibits in order."},
+    "communication": {"strong": "Signposts and checks in. Calm under the CEO's pushback.", "weak": "Rambles. Gets defensive."},
+    "understanding": {"strong": "Clarifies objective ($48M, 18 months, no store closures) and the two 2025 changes.", "weak": "Jumps in without asking what changed."}
+  },
+  "mustHit": [
+    "Gross profit is flat in $, so the issue is below gross profit or channel-specific",
+    "Fuel is EBIT-positive despite margin-% dilution",
+    "Online swung −$15.2M with no order growth",
+    "Pilot fix recovers ~$12.5M; remaining gap ~$5.4M"
+  ]
+}

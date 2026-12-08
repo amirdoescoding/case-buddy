@@ -1,0 +1,20 @@
+[
+ {
+  "id": "dental-rollup-pe",
+  "title": "Smilecraft Dental: should a PE fund buy the platform?",
+  "industry": "Healthcare / Private Equity",
+  "type": "PE due diligence",
+  "format": "live",
+  "difficulty": 3,
+  "minutes": 35
+ },
+ {
+  "id": "grocer-online-squeeze",
+  "title": "FreshField Markets: growing sales, shrinking profit",
+  "industry": "Retail & Consumer",
+  "type": "Profitability",
+  "format": "live",
+  "difficulty": 2,
+  "minutes": 30
+ }
+]

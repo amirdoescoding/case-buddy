@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Buddy: BCG case practice</title>
+<style>
+:root{--g:#0a7a52;--g2:#e7f4ee;--ink:#14201b;--mute:#5b6b64;--line:#dfe6e2;--bg:#f7f9f8;--red:#c0392b;--amber:#b7791f;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--g)}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px}
+button.primary{background:var(--g);color:#fff;border-color:var(--g)}button:disabled{opacity:.45;cursor:default}
+header{display:flex;gap:16px;align-items:center;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header .logo{font-weight:800;letter-spacing:-.3px;font-size:18px;text-decoration:none;color:var(--ink)}header .logo span{color:var(--g)}
+header nav a{margin-right:14px;text-decoration:none;color:var(--mute);font-weight:600}header nav a.on{color:var(--g)}
+.sync{margin-left:auto;font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:#bbb;display:inline-block}.dot.on{background:#2ecc71}
+main{max-width:1100px;margin:0 auto;padding:20px}
+h1{font-size:24px;margin:.2em 0 .4em}h2{font-size:18px;margin:1.2em 0 .5em}h3{font-size:15px;margin:1em 0 .3em}
+.muted{color:var(--mute)}.small{font-size:13px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:inherit;display:block;transition:transform .1s,box-shadow .1s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:2px 7px;border-radius:99px;background:var(--g2);color:var(--g);margin-right:4px}
+.tag.casey{background:#efe9fb;color:#6b46c1}.tag.done{background:#fff4e0;color:var(--amber)}
+.diff{color:var(--g);letter-spacing:2px}
+select,input,textarea{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{width:100%;min-height:60px}
+.prompt{font-size:17px;background:#fff;border-left:4px solid var(--g);padding:14px 18px;border-radius:8px}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+details>summary{font-weight:700;cursor:pointer}
+.ex-tabs button{margin:0 6px 6px 0}.ex-tabs button.unl{background:var(--g2);border-color:var(--g)}
+.exhibit{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.exhibit h3{margin-top:0}.exhibit .fn{font-size:12px;color:var(--mute);margin-top:8px}
+table.t{border-collapse:collapse;width:100%;font-size:14px}table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right}
+table.t th:first-child,table.t td:first-child{text-align:left}table.t th{background:#f1f5f3;font-size:13px}
+.note{background:#fffaf0;border:1px solid #f3e1b9;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:14px}
+.note b{color:var(--amber)}.ok{background:#eefaf3;border-color:#bfe8cf}.ok b{color:var(--g)}
+.timer{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;position:sticky;top:58px;z-index:4;margin-bottom:14px;flex-wrap:wrap}
+.timer .t{font:700 32px/1 ui-monospace,Menlo,monospace;min-width:110px}.timer .ph{font-size:13px;opacity:.8;text-transform:uppercase;letter-spacing:.5px}
+.timer.over .t{color:#ff7b6b}.timer button{background:#26332d;color:#fff;border-color:#3a4a43;padding:4px 10px}.timer button.on{background:var(--g);border-color:var(--g)}
+.timer .ctl{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.qa{margin:6px 0}.qa .q{font-weight:600}.badge-ask{font-size:11px;color:var(--amber);font-weight:700}
+.push{border-left:3px solid var(--red);padding:6px 10px;margin:8px 0;background:#fff}.push.partner{border-color:#6b46c1}
+dialog{border:none;border-radius:14px;padding:0;max-width:760px;width:95%}dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog .in{padding:20px}table.sc td,table.sc th{padding:4px 6px;text-align:left;font-size:14px}
+.big{font-size:20px;padding:14px 22px;border-radius:12px}
+.stat{font:800 28px/1 -apple-system,sans-serif;color:var(--g)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.opt{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:#fff;cursor:pointer}
+.right{color:var(--g);font-weight:700}.wrong{color:var(--red);font-weight:700}
+svg text{font-family:-apple-system,sans-serif}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#/">Case<span>Buddy</span></a>
+  <nav id="nav"><a href="#/">Cases</a><a href="#/history">History</a><a href="#/fit">Fit</a><a href="#/settings">Settings</a></nav>
+  <div class="sync"><span id="streak"></span><span class="dot" id="dot"></span><span id="syncTxt">local</span></div>
+</header>
+<main id="app">Loading…</main>
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+
+<script type="module">
+import { firebaseConfig } from "./firebase-config.js";
+
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => typeof v === "number" ? v : parseFloat(String(v).replace(/[^0-9.\-]/g, ""));
+const fmt = v => typeof v === "number" ? (Math.abs(v) >= 1000 ? v.toLocaleString("en-US") : String(+v.toFixed(2))) : esc(v);
+const mmss = ms => { const s = Math.round(Math.abs(ms) / 1000); return (ms < 0 ? "−" : "") + String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+const DIMS = [["structure","Structure",25],["quant","Quant",20],["judgment","Business judgment",15],["exhibits","Exhibits",10],["synthesis","Synthesis",10],["communication","Communication",10],["understanding","Problem understanding",10]];
+const PHASES = [["Clarify",2],["Structure",3],["Analysis",18],["Brainstorm",4],["Recommendation",3]];
+const cache = {};
+const getJSON = async p => cache[p] ??= await (await fetch(p, {cache: "no-cache"})).json();
+
+// ---------- room id (in the shared link, never in the repo) ----------
+const qs = new URLSearchParams(location.search);
+let room = qs.get("room") || localStorage.getItem("cb-room");
+if (!room) { room = Array.from(crypto.getRandomValues(new Uint8Array(15)), b => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join(""); }
+localStorage.setItem("cb-room", room);
+if (qs.get("room") !== room) { qs.set("room", room); history.replaceState(null, "", location.pathname + "?" + qs + location.hash); }
+const inviteLink = () => location.origin + location.pathname + "?room=" + room;
+
+// ---------- store: Firebase if configured, else localStorage (syncs across tabs) ----------
+const store = (() => {
+  const subs = {timer: [], scores: [], casey: [], meta: []};
+  const data = {timer: null, scores: {}, casey: {}, meta: {}};
+  let offset = 0, fb = null;
+  const emit = k => subs[k].forEach(f => f(data[k]));
+  const lsKey = k => "cb-" + room + "-" + k;
+  const loadLocal = () => { for (const k in data) { const v = localStorage.getItem(lsKey(k)); if (v) data[k] = JSON.parse(v); } };
+  loadLocal();
+  addEventListener("storage", e => { if (!fb && e.key?.startsWith("cb-" + room)) { loadLocal(); for (const k in data) emit(k); } });
+  const saveLocal = k => localStorage.setItem(lsKey(k), JSON.stringify(data[k]));
+  const api = {
+    now: () => Date.now() + offset,
+    on(k, f) { subs[k].push(f); f(data[k]); return () => subs[k].splice(subs[k].indexOf(f), 1); },
+    get: k => data[k],
+    async set(k, v) { if (fb) return fb.set(fb.ref(fb.db, `rooms/${room}/${k}`), v); data[k] = v; saveLocal(k); emit(k); },
+    async add(k, v) { if (fb) return fb.push(fb.ref(fb.db, `rooms/${room}/${k}`), v); const id = Date.now().toString(36); data[k] = {...data[k], [id]: v}; saveLocal(k); emit(k); },
+    online: false,
+  };
+  if (firebaseConfig) (async () => {
+    try {
+      const V = "https://www.gstatic.com/firebasejs/10.12.2/";
+      const [{initializeApp}, d, {getAuth, signInAnonymously}] = await Promise.all([import(V + "firebase-app.js"), import(V + "firebase-database.js"), import(V + "firebase-auth.js")]);
+      const app = initializeApp(firebaseConfig);
+      await signInAnonymously(getAuth(app));
+      const db = d.getDatabase(app);
+      fb = {db, ...d};
+      d.onValue(d.ref(db, ".info/serverTimeOffset"), s => offset = s.val() || 0);
+      d.onValue(d.ref(db, ".info/connected"), s => { api.online = !!s.val(); setSync(); });
+      for (const k in data) d.onValue(d.ref(db, `rooms/${room}/${k}`), s => { data[k] = s.val() ?? (k === "timer" ? null : {}); emit(k); });
+    } catch (e) { console.error("Firebase unavailable, staying local", e); }
+  })();
+  return api;
+})();
+function setSync() { $("#dot").className = "dot" + (store.online ? " on" : ""); $("#syncTxt").textContent = store.online ? "synced · room " + room.slice(0, 4) : (firebaseConfig ? "connecting…" : "local only (no Firebase config)"); }
+setSync();
+
+const names = () => { const m = store.get("meta") || {}; return [m.a || "Player A", m.b || "Player B"]; };
+const scoresList = () => Object.entries(store.get("scores") || {}).map(([id, s]) => ({id, ...s})).sort((a, b) => b.at - a.at);
+function streak() {
+  const days = new Set(scoresList().map(s => new Date(s.at).toDateString()));
+  let n = 0, d = new Date(); if (!days.has(d.toDateString())) d.setDate(d.getDate() - 1);
+  while (days.has(d.toDateString())) { n++; d.setDate(d.getDate() - 1); }
+  $("#streak").textContent = n ? `🔥 ${n}-day streak` : "";
+}
+
+// ---------- charts ----------
+function chart(ex) {
+  const cols = ex.columns || [], rows = ex.rows || [];
+  if (ex.chart === "table" || !rows.length) return `<table class="t"><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(v => `<td>${fmt(v)}</td>`).join("")}</tr>`).join("")}</table>`;
+  const W = 640, H = 300, P = {l: 50, r: 16, t: 20, b: 60}, iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const COL = ["#0a7a52", "#7fbf9f", "#2c5f8a", "#c9a227", "#9b59b6", "#95a5a6"];
+  let body = "", legend = "";
+  const yAxis = (lo, hi) => { let s = ""; for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4, y = P.t + ih - ih * i / 4; s += `<line x1="${P.l}" x2="${W - P.r}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${P.l - 6}" y="${y + 4}" font-size="11" text-anchor="end" fill="#777">${+v.toFixed(1)}</text>`; } return s; };
+  const xl = (x, y, t) => `<text x="${x}" y="${y}" font-size="11" text-anchor="middle" fill="#333">${esc(t)}</text>`;
+  if (ex.chart === "waterfall") {
+    let run = 0; const bars = rows.map(r => { const v = num(r[1]); if (r[2] === "total") { run = v; return {l: r[0], a: 0, b: v, v, tot: 1}; } const a = run; run += v; return {l: r[0], a, b: run, v}; });
+    const lo = Math.min(0, ...bars.map(b => Math.min(b.a, b.b))), hi = Math.max(...bars.map(b => Math.max(b.a, b.b))) * 1.08;
+    const base = ex.baseline ?? (lo < 0 ? lo : Math.max(0, Math.min(...bars.filter(b => !b.tot).map(b => Math.min(b.a, b.b))) * 0.9));
+    const Y = v => P.t + ih - (v - base) / (hi - base) * ih, bw = iw / bars.length;
+    body = yAxis(base, hi) + bars.map((b, i) => { const x = P.l + i * bw + bw * .15, y1 = Y(Math.max(b.a, b.b)), y2 = Math.min(Y(Math.min(b.a, b.b)), P.t + ih); return `<rect x="${x}" y="${y1}" width="${bw * .7}" height="${Math.max(1, y2 - y1)}" fill="${b.tot ? "#14201b" : b.v >= 0 ? "#c0392b" : "#0a7a52"}"/><text x="${x + bw * .35}" y="${y1 - 4}" font-size="11" text-anchor="middle">${b.tot ? "" : b.v > 0 ? "+" : ""}${+b.v.toFixed(1)}</text>` + xl(x + bw * .35, H - P.b + 16, String(b.l).slice(0, 18)); }).join("");
+    if (base) body += `<text x="${P.l}" y="${H - 6}" font-size="10" fill="#999">Axis starts at ${+base.toFixed(1)}</text>`;
+    legend = `<div class="small muted">Dark = totals · red = increase · green = decrease</div>`;
+  } else if (ex.chart === "costcurve") {
+    const tw = rows.reduce((s, r) => s + num(r[1]), 0), hi = Math.max(...rows.map(r => num(r[2]))) * 1.12;
+    const X = w => P.l + w / tw * iw, Y = v => P.t + ih - v / hi * ih; let acc = 0;
+    body = yAxis(0, hi) + rows.map((r, i) => { const x = X(acc); acc += num(r[1]); const w = X(acc) - x; return `<rect x="${x}" y="${Y(num(r[2]))}" width="${w - 1}" height="${Y(0) - Y(num(r[2]))}" fill="${COL[i % COL.length]}"/><text x="${x + w / 2}" y="${Y(num(r[2])) - 4}" font-size="11" text-anchor="middle">${fmt(r[2])}</text>` + xl(x + w / 2, H - P.b + 16, String(r[0]).slice(0, 14)) + xl(x + w / 2, H - P.b + 30, fmt(r[1])); }).join("");
+    if (ex.demand != null) { const x = X(num(ex.demand)); body += `<line x1="${x}" x2="${x}" y1="${P.t}" y2="${Y(0)}" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="2"/><text x="${x + 4}" y="${P.t + 10}" font-size="11" fill="#c0392b">Demand ${fmt(ex.demand)}</text>`; }
+    legend = `<div class="small muted">Bar width = ${esc(cols[1])} · height = ${esc(cols[2])}</div>`;
+  } else {
+    const series = cols.slice(1), vals = rows.map(r => r.slice(1).map(num)), stacked = ex.chart === "stacked";
+    const hi = Math.max(...vals.map(v => stacked ? v.reduce((a, b) => a + (b || 0), 0) : Math.max(...v))) * 1.12, lo = Math.min(0, ...vals.flat());
+    const Y = v => P.t + ih - (v - lo) / (hi - lo) * ih, gw = iw / rows.length;
+    body = yAxis(lo, hi);
+    if (ex.chart === "line") {
+      series.forEach((s, j) => { const pts = vals.map((v, i) => [P.l + gw * (i + .5), Y(v[j])]); body += `<polyline fill="none" stroke="${COL[j]}" stroke-width="2.5" points="${pts.map(p => p.join(",")).join(" ")}"/>` + pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${COL[j]}"/><text x="${p[0]}" y="${p[1] - 7}" font-size="10" text-anchor="middle">${fmt(rows[i][j + 1])}</text>`).join(""); });
+    } else {
+      vals.forEach((v, i) => { let acc = 0; const bw = stacked ? gw * .6 : gw * .8 / series.length; v.forEach((y, j) => { if (isNaN(y)) return; const x = P.l + gw * i + (stacked ? gw * .2 : gw * .1 + bw * j); const y0 = stacked ? acc : 0, y1 = y0 + y; acc = stacked ? y1 : 0; body += `<rect x="${x}" y="${Y(Math.max(y0, y1))}" width="${bw - 2}" height="${Math.abs(Y(y0) - Y(y1))}" fill="${COL[j % COL.length]}"/><text x="${x + bw / 2 - 1}" y="${stacked ? (Y(y0) + Y(y1)) / 2 + 4 : Y(Math.max(y0, y1)) - 4}" font-size="10" text-anchor="middle" fill="${stacked ? "#fff" : "#222"}">${fmt(rows[i][j + 1])}</text>`; }); });
+    }
+    body += rows.map((r, i) => xl(P.l + gw * (i + .5), H - P.b + 16, String(r[0]).slice(0, 16))).join("");
+    if (series.length > 1) legend = `<div class="row small">${series.map((s, j) => `<span><span class="dot" style="background:${COL[j % COL.length]}"></span> ${esc(s)}</span>`).join("")}</div>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(ex.title)}">${body}<line x1="${P.l}" x2="${W - P.r}" y1="${P.t + ih}" y2="${P.t + ih}" stroke="#999"/></svg>${legend}`;
+}
+const exhibitHTML = (e, n) => `<div class="exhibit"><h3>Exhibit ${n}: ${esc(e.title)}</h3>${e.units ? `<div class="small muted">${esc(e.units)}</div>` : ""}${chart(e)}${e.footnote ? `<div class="fn">Note: ${esc(e.footnote)}</div>` : ""}</div>`;
+
+// ---------- timer (global, interviewer-controlled) ----------
+let tick = null;
+function timerBar(el, isInterviewer, c) {
+  const draw = t => {
+    const rem = !t ? (c.minutes * 60000) : t.running ? t.remainingMs - (store.now() - t.startedAt) : t.remainingMs;
+    el.className = "timer" + (rem < 0 ? " over" : "");
+    el.querySelector(".t").textContent = mmss(rem);
+    el.querySelector(".ph").textContent = (t?.phase || "Full case") + (t?.running ? "" : " · paused") + (t?.caseId && t.caseId !== c.id ? " · (timer set on another case)" : "");
+  };
+  el.innerHTML = `<div><div class="ph"></div><div class="t">--:--</div></div>` + (isInterviewer ? `<div class="ctl">
+    <button data-a="start" class="on">▶ Start</button><button data-a="pause">❚❚ Pause</button><button data-a="plus">+1 min</button>
+    <button data-a="full">Full case ${c.minutes}′</button>${PHASES.map(([p, m]) => `<button data-a="phase" data-p="${p}" data-m="${m}">${p} ${m}′</button>`).join("")}</div>` : `<div class="ctl small" style="opacity:.7">Timer is controlled by the interviewer</div>`);
+  const cur = () => { const t = store.get("timer"); return !t ? c.minutes * 60000 : t.running ? t.remainingMs - (store.now() - t.startedAt) : t.remainingMs; };
+  el.onclick = e => {
+    const a = e.target.dataset.a; if (!a) return; const t = store.get("timer") || {phase: "Full case"};
+    const base = {caseId: c.id, phase: t.phase || "Full case"};
+    if (a === "start") store.set("timer", {...base, running: true, startedAt: store.now(), remainingMs: cur()});
+    if (a === "pause") store.set("timer", {...base, running: false, startedAt: 0, remainingMs: cur()});
+    if (a === "plus") store.set("timer", {...base, running: !!t.running, startedAt: t.running ? t.startedAt : 0, remainingMs: (t.running ? t.remainingMs : cur()) + 60000});
+    if (a === "full") store.set("timer", {caseId: c.id, phase: "Full case", running: false, startedAt: 0, remainingMs: c.minutes * 60000});
+    if (a === "phase") store.set("timer", {caseId: c.id, phase: e.target.dataset.p, running: false, startedAt: 0, remainingMs: e.target.dataset.m * 60000});
+  };
+  const off = store.on("timer", draw);
+  clearInterval(tick); tick = setInterval(() => draw(store.get("timer")), 250);
+  return off;
+}
+
+// ---------- views ----------
+let cleanup = [];
+async function route() {
+  cleanup.forEach(f => f()); cleanup = []; clearInterval(tick);
+  const h = location.hash.slice(2).split("/");
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#/" + (h[0] || "")));
+  const app = $("#app");
+  try {
+    if (!h[0]) return await library(app);
+    if (h[0] === "c" && !h[2]) return await rolePicker(app, h[1]);
+    if (h[0] === "c" && h[2] === "candidate") return await candidate(app, h[1]);
+    if (h[0] === "c" && h[2] === "interviewer") return await interviewer(app, h[1]);
+    if (h[0] === "casey") return await casey(app, h[1]);
+    if (h[0] === "history") return history_(app);
+    if (h[0] === "fit") return await fit(app);
+    if (h[0] === "settings") return settings(app);
+    app.innerHTML = "Not found";
+  } catch (e) { app.innerHTML = `<p>Could not load: ${esc(e.message)}</p>`; console.error(e); }
+}
+addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
+
+async function library(app) {
+  const all = await getJSON("cases/index.json"), sc = scoresList();
+  const best = {}; sc.forEach(s => best[s.caseId] = Math.max(best[s.caseId] || 0, s.total || 0));
+  const f = JSON.parse(sessionStorage.getItem("cb-filter") || '{"format":"","type":""}');
+  const types = [...new Set(all.map(c => c.type))].sort();
+  const list = all.filter(c => (!f.format || c.format === f.format) && (!f.type || c.type === f.type));
+  const [a, b] = names(), focus = [a, b].map(n => sc.find(s => s.candidate === n && s.nextFocus)).filter(Boolean);
+  app.innerHTML = `<div class="row" style="justify-content:space-between"><h1>Case library <span class="muted small">${all.length} cases</span></h1>
+    <button class="primary big" id="surprise">🎲 Surprise me (interleaved)</button></div>
+    ${focus.map(s => `<div class="note"><b>${esc(s.candidate)}'s next focus:</b> ${esc(s.nextFocus)}</div>`).join("")}
+    <div class="row" style="margin:10px 0 16px"><select id="ff"><option value="">All formats</option><option value="live">Live (with interviewer)</option><option value="casey">Casey (solo online)</option></select>
+    <select id="ft"><option value="">All case types</option>${types.map(t => `<option>${esc(t)}</option>`).join("")}</select></div>
+    <div class="grid">${list.map(c => `<a class="card" href="${c.format === "casey" ? "#/casey/" : "#/c/"}${esc(c.id)}">
+      <div><span class="tag ${c.format === "casey" ? "casey" : ""}">${c.format === "casey" ? "Casey" : esc(c.type)}</span>${best[c.id] != null ? `<span class="tag done">✓ ${best[c.id].toFixed(1)}</span>` : ""}</div>
+      <h3>${esc(c.title)}</h3><div class="small muted">${esc(c.industry)} · ${c.minutes} min · <span class="diff">${"●".repeat(c.difficulty)}${"○".repeat(3 - c.difficulty)}</span></div></a>`).join("")}</div>`;
+  $("#ff").value = f.format; $("#ft").value = f.type;
+  $("#ff").onchange = $("#ft").onchange = () => { sessionStorage.setItem("cb-filter", JSON.stringify({format: $("#ff").value, type: $("#ft").value})); route(); };
+  $("#surprise").onclick = () => {
+    const lastType = all.find(c => c.id === sc[0]?.caseId)?.type, played = new Set(sc.map(s => s.caseId));
+    const pool = [all.filter(c => c.format === "live" && !played.has(c.id) && c.type !== lastType), all.filter(c => c.format === "live" && !played.has(c.id)), all.filter(c => c.format === "live")].find(p => p.length);
+    location.hash = "#/c/" + pool[Math.floor(Math.random() * pool.length)].id;
+  };
+}
+
+async function rolePicker(app, id) {
+  const c = await getJSON(`cases/${id}.json`);
+  app.innerHTML = `<p><a href="#/">← Cases</a></p><span class="tag">${esc(c.type)}</span><h1>${esc(c.title)}</h1><p class="muted">${esc(c.industry)} · ${c.minutes} min</p>
+    <p>Who are you in this round?</p><div class="row"><a href="#/c/${esc(id)}/interviewer"><button class="primary big">🎙 I'm the interviewer</button></a>
+    <a href="#/c/${esc(id)}/candidate"><button class="big">🧠 I'm the candidate</button></a></div>
+    <p class="small muted" style="margin-top:20px">Candidate: keep a pen and paper ready. Exhibits unlock when the interviewer tells you to open them.</p>`;
+}
+
+async function candidate(app, id) {
+  const c = await getJSON(`cases/${id}.json`);
+  const key = "cb-unl-" + id, unl = new Set(JSON.parse(sessionStorage.getItem(key) || "[]"));
+  app.innerHTML = `<div id="tm"></div><p><a href="#/c/${esc(id)}">← back</a></p><span class="tag">${esc(c.industry)}</span><h1>${esc(c.title)}</h1>
+    <div class="prompt">${esc(c.prompt)}</div><h2>Exhibits</h2><p class="small muted">Open an exhibit only when your interviewer hands it to you.</p>
+    <div class="ex-tabs" id="tabs"></div><div id="exs"></div>`;
+  cleanup.push(timerBar($("#tm"), false, c));
+  const draw = () => {
+    $("#tabs").innerHTML = c.exhibits.map((e, i) => `<button data-i="${i}" class="${unl.has(i) ? "unl" : ""}">${unl.has(i) ? "📊" : "🔒"} Exhibit ${i + 1}</button>`).join("");
+    $("#exs").innerHTML = [...unl].sort().map(i => exhibitHTML(c.exhibits[i], i + 1)).join("");
+  };
+  $("#tabs").onclick = e => { const i = +e.target.dataset.i; if (isNaN(i)) return; unl.add(i); sessionStorage.setItem(key, JSON.stringify([...unl])); draw(); document.querySelectorAll(".exhibit")[[...unl].sort().indexOf(i)]?.scrollIntoView({behavior: "smooth"}); };
+  draw();
+}
+
+async function interviewer(app, id) {
+  const c = await getJSON(`cases/${id}.json`);
+  const partner = localStorage.getItem("cb-partner") === "1", s = c.structure;
+  app.innerHTML = `<div id="tm"></div><p><a href="#/c/${esc(id)}">← back</a></p>
+  <div class="row" style="justify-content:space-between"><div><span class="tag">${esc(c.type)}</span><span class="tag">${esc(c.industry)}</span><h1>${esc(c.title)}</h1></div>
+  <div class="row"><label class="small"><input type="checkbox" id="pm" ${partner ? "checked" : ""}> Partner mode (harder pushback)</label><button class="primary" id="score">✅ Score this run</button></div></div>
+  <h2>1 · Read aloud</h2><div class="prompt">${esc(c.prompt)}</div>
+  <details open><summary>Clarifying questions (${c.clarifying.length})</summary>${c.clarifying.map(q => `<div class="qa"><div class="q">${esc(q.q)} ${q.onlyIfAsked ? '<span class="badge-ask">ONLY IF ASKED</span>' : ""}</div><div>${esc(q.a)}</div></div>`).join("")}</details>
+  <details open><summary>Ideal structure</summary><p><b>Hypothesis:</b> ${esc(s.hypothesis)}</p><ol>${s.buckets.map(b => `<li>${esc(b)}</li>`).join("")}</ol><p><b>Best first branch:</b> ${esc(s.firstBranch)}</p>${s.alternatives?.length ? `<p class="small muted"><b>Also acceptable:</b> ${s.alternatives.map(esc).join(" · ")}</p>` : ""}</details>
+  ${c.sizing ? `<details><summary>Market sizing: ${esc(c.sizing.q)}</summary>${(c.sizing.approach || []).map(x => `<div>• ${esc(x)}</div>`).join("")}<p><b>Answer:</b> ${esc(c.sizing.answer)} <span class="muted">(${esc(c.sizing.range || "")})</span></p></details>` : ""}
+  <h2>2 · Exhibits <span class="small muted">say "please open Exhibit N"</span></h2>
+  ${c.exhibits.map((e, i) => `<details><summary>Exhibit ${i + 1}: ${esc(e.title)}</summary><div class="note"><b>Release when:</b> ${esc(e.trigger)}</div>${exhibitHTML(e, i + 1)}
+    <div class="note ok"><b>Insight:</b> ${esc(e.insight)}</div>${e.trap ? `<div class="note"><b>Trap:</b> ${esc(e.trap)}</div>` : ""}${e.noise ? `<div class="note"><b>Noise / red herring:</b> ${esc(e.noise)}</div>` : ""}</details>`).join("")}
+  <h2>3 · Math</h2>${c.math.map((m, i) => `<details><summary>Q${i + 1}. ${esc(m.q)}</summary><ol>${m.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+    <div class="note ok"><b>Answer:</b> ${fmt(m.answer)} ${esc(m.unit)}</div><div class="note"><b>Common error:</b> ${esc(m.commonError)}</div>
+    <div class="row small">${m.hints.map((h, j) => `<button data-hint="${esc(h)}">Hint ${j + 1}</button>`).join("")}<span class="hint muted"></span></div></details>`).join("")}
+  <h2>4 · Brainstorm</h2><details><summary>${esc(c.brainstorm.q)}</summary><div class="cols">${c.brainstorm.buckets.map(b => `<div><b>${esc(b.name)}</b><ul>${b.ideas.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div><div class="note ok"><b>Good bar:</b> ${esc(c.brainstorm.goodBar)}</div></details>
+  <h2>5 · Pushback cards</h2>${c.pushback.filter(p => partner || p.level !== "partner").map(p => `<div class="push ${p.level === "partner" ? "partner" : ""}"><div class="small muted">${esc(p.when)}${p.level === "partner" ? " · PARTNER" : ""}</div><b>“${esc(p.line)}”</b><div class="small">Good answer: ${esc(p.goodResponse)}</div></div>`).join("")}
+  <h2>6 · Model recommendation</h2><details open><summary>“What would you tell the CEO?”</summary><p><b>${esc(c.recommendation.answer)}</b></p><ul>${c.recommendation.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+    <p><b>Risk:</b> ${esc(c.recommendation.risk)}</p><p><b>Next step:</b> ${esc(c.recommendation.nextStep)}</p><p class="small"><b>Must-hit numbers:</b> ${c.recommendation.mustHitNumbers.map(esc).join(" · ")}</p></details>`;
+  cleanup.push(timerBar($("#tm"), true, c));
+  $("#pm").onchange = e => { localStorage.setItem("cb-partner", e.target.checked ? "1" : "0"); route(); };
+  app.onclick = e => { if (e.target.dataset.hint) e.target.parentElement.querySelector(".hint").textContent = e.target.dataset.hint; };
+  cleanup.push(() => app.onclick = null);
+  $("#score").onclick = () => scorecard(c);
+}
+
+function scorecard(c) {
+  const [a, b] = names(), sel = `<option value="">–</option>${[4, 3, 2, 1].map(v => `<option>${v}</option>`).join("")}`;
+  $("#dlgIn").innerHTML = `<h2>Scorecard: ${esc(c.title)}</h2>
+    <div class="row">Candidate: <select id="cand"><option>${esc(a)}</option><option>${esc(b)}</option></select> <span class="small muted">Candidate self-scores first, then the interviewer.</span></div>
+    <table class="sc"><tr><th>Dimension</th><th>Self</th><th>Interviewer</th><th class="small">Strong looks like…</th></tr>
+    ${DIMS.map(([k, l, w]) => `<tr><td><b>${l}</b> <span class="muted small">${w}%</span></td><td><select data-self="${k}">${sel}</select></td><td><select data-int="${k}">${sel}</select></td><td class="small muted">${esc(c.rubricAnchors?.[k]?.strong || "")}</td></tr>`).join("")}</table>
+    <h3>Must-hit insights</h3>${c.mustHit.map((m, i) => `<label style="display:block"><input type="checkbox" data-mh="${i}"> ${esc(m)}</label>`).join("")}
+    <h3>One specific strength</h3><textarea id="str"></textarea><h3>One specific fix</h3><textarea id="fix"></textarea>
+    <h3>Next-case focus</h3><input id="nf" style="width:100%" placeholder="e.g. state the so-what after every exhibit">
+    <p class="small muted">Scale: 4 = strong hire, 3 = hire, 2 = borderline, 1 = no hire, – = not tested.</p>
+    <div class="row" style="justify-content:flex-end"><button id="cx">Cancel</button><button class="primary" id="sv">Save</button></div>`;
+  $("#dlg").showModal(); $("#cx").onclick = () => $("#dlg").close();
+  $("#sv").onclick = async () => {
+    const g = sel => Object.fromEntries([...document.querySelectorAll(`[data-${sel}]`)].map(x => [x.dataset[sel], x.value ? +x.value : null]));
+    const intS = g("int"), self = g("self"); let tw = 0, ts = 0;
+    DIMS.forEach(([k, , w]) => { if (intS[k]) { tw += w; ts += w * intS[k]; } });
+    if (!tw) return alert("Score at least one dimension.");
+    const cand = $("#cand").value;
+    await store.add("scores", {caseId: c.id, caseTitle: c.title, type: c.type, candidate: cand, interviewer: cand === a ? b : a, at: Date.now(),
+      scores: intS, self, total: +(ts / tw).toFixed(2), mustHit: [...document.querySelectorAll("[data-mh]")].filter(x => x.checked).length + "/" + c.mustHit.length,
+      strength: $("#str").value, fix: $("#fix").value, nextFocus: $("#nf").value});
+    $("#dlg").close(); location.hash = "#/history";
+  };
+}
+
+function history_(app) {
+  const sc = scoresList(), [a, b] = names(), ca = Object.entries(store.get("casey") || {}).map(([id, x]) => ({id, ...x})).sort((x, y) => y.at - x.at);
+  const person = n => {
+    const mine = sc.filter(s => s.candidate === n);
+    const avg = k => { const v = mine.map(s => s.scores?.[k]).filter(Boolean); return v.length ? v.reduce((x, y) => x + y) / v.length : null; };
+    const recent = mine.slice(0, 3), prior = mine.slice(3, 6), m = l => l.length ? l.reduce((x, s) => x + s.total, 0) / l.length : null;
+    const trend = m(recent) != null && m(prior) != null ? (m(recent) - m(prior)).toFixed(2) : null;
+    return `<div class="card"><h2 style="margin-top:0">${esc(n)}</h2><div class="row"><div><div class="stat">${mine.length}</div><div class="small muted">cases</div></div>
+      <div><div class="stat">${m(mine)?.toFixed(2) ?? "–"}</div><div class="small muted">avg score / 4</div></div>${trend != null ? `<div><div class="stat" style="color:${trend >= 0 ? "var(--g)" : "var(--red)"}">${trend >= 0 ? "+" : ""}${trend}</div><div class="small muted">last 3 vs prior 3</div></div>` : ""}</div>
+      ${DIMS.map(([k, l]) => { const v = avg(k); return `<div class="small" style="margin-top:6px">${l} <span class="muted">${v?.toFixed(1) ?? "–"}</span><div class="bar"><i style="width:${(v || 0) / 4 * 100}%"></i></div></div>`; }).join("")}
+      ${mine[0]?.nextFocus ? `<div class="note" style="margin-top:10px"><b>Next focus:</b> ${esc(mine[0].nextFocus)}</div>` : ""}</div>`;
+  };
+  app.innerHTML = `<h1>History</h1><div class="cols">${person(a)}${person(b)}</div><h2>All runs</h2>
+    <table class="t"><tr><th>Date</th><th>Case</th><th>Candidate</th><th>Score</th><th>Must-hit</th><th style="text-align:left">Strength / Fix</th></tr>
+    ${sc.map(s => `<tr><td>${new Date(s.at).toLocaleDateString()}</td><td style="text-align:left">${esc(s.caseTitle)}</td><td>${esc(s.candidate)}</td><td><b>${s.total}</b></td><td>${esc(s.mustHit)}</td><td style="text-align:left" class="small">👍 ${esc(s.strength)}<br>🔧 ${esc(s.fix)}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">No runs yet. Do a case, then hit "Score this run".</td></tr>`}</table>
+    <h2>Casey runs</h2>${ca.map(x => `<details><summary>${esc(x.candidate)} · ${esc(x.caseTitle)} · ${x.auto} auto-scored · ${new Date(x.at).toLocaleDateString()}</summary>${(x.answers || []).map(r => `<div class="qa"><div class="q">${esc(r.q)}</div><div>${r.correct == null ? "📝" : r.correct ? "✅" : "❌"} ${esc(r.given)}</div></div>`).join("")}</details>`).join("") || `<p class="muted">No Casey runs yet.</p>`}`;
+}
+
+async function casey(app, id) {
+  const c = await getJSON(`cases/${id}.json`), [a, b] = names();
+  app.innerHTML = `<p><a href="#/">← Cases</a></p><span class="tag casey">Casey simulation</span><h1>${esc(c.title)}</h1>
+    <div class="note"><b>Rules:</b> ${c.minutes} minutes, ${c.questions.length} questions, one at a time, <b>no going back</b>, no clarifying questions. A calculator and scratch paper are allowed. Write down key numbers, because exhibits may not come back. At the end you get a 60-second video-style pitch.</div>
+    <div class="row">I am: <select id="who"><option>${esc(a)}</option><option>${esc(b)}</option></select><button class="primary big" id="go">Start the clock</button></div>`;
+  $("#go").onclick = () => {
+    const who = $("#who").value, end = Date.now() + c.minutes * 60000, answers = []; let i = 0;
+    const tm = setInterval(() => { const r = end - Date.now(); const el = $("#ct"); if (el) el.textContent = mmss(r); if (r <= 0) { clearInterval(tm); pitch(); } }, 250);
+    cleanup.push(() => clearInterval(tm));
+    const show = () => {
+      if (i >= c.questions.length) { clearInterval(tm); return pitch(); }
+      const q = c.questions[i], refs = [].concat(q.exhibitRef || []).map(r => c.exhibits.findIndex(e => e.id === r)).filter(n => n >= 0);
+      app.innerHTML = `<div class="timer"><div><div class="ph">Casey · question ${i + 1}/${c.questions.length}</div><div class="t" id="ct"></div></div></div>
+        ${i === 0 ? `<div class="prompt">${esc(c.prompt)}</div>` : `<details><summary>Case prompt</summary>${esc(c.prompt)}</details>`}
+        ${refs.map(n => exhibitHTML(c.exhibits[n], n + 1)).join("")}<h2>${esc(q.q)}</h2>
+        ${q.type === "mcq" ? q.options.map((o, j) => `<label class="opt"><input type="radio" name="a" value="${j}"> ${esc(o)}</label>`).join("")
+        : q.type === "multi" ? `<p class="small muted">Select all that apply.</p>` + q.options.map((o, j) => `<label class="opt"><input type="checkbox" name="a" value="${j}"> ${esc(o)}</label>`).join("")
+        : q.type === "numeric" ? `<input id="na" type="number" step="any" style="font-size:20px;width:220px"> <span class="muted">${esc(q.unit || "")}</span>`
+        : `<textarea id="ta" style="min-height:120px" placeholder="4–6 lines"></textarea>`}
+        <p><button class="primary big" id="nx">Submit → (final)</button></p>`;
+      $("#nx").onclick = () => {
+        let given, correct = null;
+        if (q.type === "mcq") { const v = document.querySelector("[name=a]:checked"); given = v ? q.options[+v.value] : "(blank)"; correct = v ? +v.value === q.answer : false; }
+        else if (q.type === "multi") { const v = [...document.querySelectorAll("[name=a]:checked")].map(x => +x.value); given = v.map(j => q.options[j]).join("; ") || "(blank)"; correct = JSON.stringify(v.sort()) === JSON.stringify([...q.answer].sort()); }
+        else if (q.type === "numeric") { const v = parseFloat($("#na").value); given = isNaN(v) ? "(blank)" : v + " " + (q.unit || ""); correct = !isNaN(v) && Math.abs(v - q.answer) <= (q.tolerance ?? Math.abs(q.answer) * 0.01); }
+        else given = $("#ta").value || "(blank)";
+        answers.push({q: q.q, given, correct, expected: q.type === "mcq" ? q.options[q.answer] : q.type === "multi" ? q.answer.map(j => q.options[j]).join("; ") : q.answer, explanation: q.explanation || "", model: q.model || ""});
+        i++; show();
+      };
+    };
+    const pitch = () => {
+      app.innerHTML = `<div class="timer"><div><div class="ph">Video pitch</div><div class="t" id="pt">01:00</div></div></div>
+        <h2>${esc(c.pitchPrompt)}</h2><div class="note"><b>Structure:</b> recommendation in sentence 1 → 2–3 reasons with numbers → main risk and next step. Aim for under 55 s, in one take.</div>
+        <p class="small muted">Pitch out loud to your partner on the call, or record yourself on your webcam.</p><button class="primary big" id="ps">Start 60 s</button> <button id="pd">Done → results</button>`;
+      $("#ps").onclick = () => { const e2 = Date.now() + 60000; const t2 = setInterval(() => { const r = e2 - Date.now(); if ($("#pt")) $("#pt").textContent = mmss(Math.max(0, r)); if (r <= 0) clearInterval(t2); }, 200); cleanup.push(() => clearInterval(t2)); };
+      $("#pd").onclick = results;
+    };
+    const results = async () => {
+      const auto = answers.filter(x => x.correct != null), ok = auto.filter(x => x.correct).length;
+      await store.add("casey", {caseId: c.id, caseTitle: c.title, candidate: who, at: Date.now(), auto: `${ok}/${auto.length}`, answers});
+      app.innerHTML = `<h1>Casey results: ${ok}/${auto.length} auto-scored correct</h1><p class="muted">Free-text answers and the pitch are graded by your partner on synthesis: answer first, numbers, risk.</p>
+        ${answers.map((x, j) => `<div class="exhibit"><b>Q${j + 1}. ${esc(x.q)}</b><div>${x.correct == null ? "📝" : x.correct ? '<span class="right">✓</span>' : '<span class="wrong">✗</span>'} You: ${esc(x.given)}</div>
+        ${x.correct === false || x.correct == null ? `<div class="small">Expected: <b>${esc(x.expected ?? "")}</b></div>` : ""}${x.explanation ? `<div class="note ok small">${esc(x.explanation)}</div>` : ""}${x.model ? `<div class="note small"><b>Model answer:</b> ${esc(x.model)}</div>` : ""}</div>`).join("")}
+        ${c.pitchModel ? `<div class="note ok"><b>Model pitch:</b> ${esc(c.pitchModel)}</div>` : ""}<p><a href="#/history">See history →</a></p>`;
+    };
+    show();
+  };
+}
+
+async function fit(app) {
+  const f = await getJSON("fit.json").catch(() => ({questions: []}));
+  if (!f.questions.length) { app.innerHTML = "<h1>Fit</h1><p class='muted'>fit.json not added yet.</p>"; return; }
+  let i = Math.floor(Math.random() * f.questions.length), end = 0;
+  const draw = () => { const q = f.questions[i];
+    app.innerHTML = `<h1>Fit &amp; behavioral</h1><div class="timer"><div><div class="ph">STAR answer · 2:00 target</div><div class="t" id="ft">02:00</div></div><div class="ctl"><button id="fs" class="on">▶ Start</button><button id="fn">Next question →</button></div></div>
+    <div class="prompt">${esc(q.q)}</div><p class="small"><b>BCG listens for:</b> ${(q.probes || []).map(esc).join(" · ")}</p>
+    <details><summary>Tips &amp; follow-ups</summary><p>${esc(q.tips || "")}</p><ul>${(q.followUps || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>
+    ${f.star ? `<details><summary>STAR reminder</summary>${Object.entries(f.star).map(([k, v]) => `<div><b>${esc(k)}</b>: ${esc(v)}</div>`).join("")}</details>` : ""}
+    ${f.values ? `<details><summary>BCG values &amp; traits</summary><ul>${f.values.map(v => `<li>${esc(v)}</li>`).join("")}</ul></details>` : ""}`;
+    $("#fs").onclick = () => { end = Date.now() + 120000; };
+    $("#fn").onclick = () => { i = (i + 1 + Math.floor(Math.random() * (f.questions.length - 1))) % f.questions.length; end = 0; draw(); };
+  };
+  draw();
+  tick = setInterval(() => { const el = $("#ft"); if (el && end) { const r = end - Date.now(); el.textContent = mmss(r); el.parentElement.parentElement.className = "timer" + (r < 0 ? " over" : ""); } }, 250);
+}
+
+function settings(app) {
+  const [a, b] = names();
+  app.innerHTML = `<h1>Settings</h1><div class="card"><h3>Your names</h3><div class="row"><input id="na" value="${esc(a)}"><input id="nb" value="${esc(b)}"><button class="primary" id="sn">Save</button></div>
+    <h3>Invite your case buddy</h3><p class="small">Send this link. Everyone who opens it shares the same timer and history. Keep it private.</p>
+    <div class="row"><input id="lnk" style="flex:1" readonly value="${esc(inviteLink())}"><button id="cp">Copy</button></div>
+    <p class="small muted">Sync: ${firebaseConfig ? "Firebase configured" : "Firebase not configured. Timer and scores stay in this browser only (see README)."}</p></div>`;
+  $("#sn").onclick = () => store.set("meta", {...(store.get("meta") || {}), a: $("#na").value.trim() || "Player A", b: $("#nb").value.trim() || "Player B"}).then(() => $("#sn").textContent = "Saved ✓");
+  $("#cp").onclick = () => navigator.clipboard.writeText(inviteLink()).then(() => $("#cp").textContent = "Copied ✓");
+}
+
+route();
+store.on("scores", () => { streak(); if (location.hash === "#/history" || location.hash === "#/" || location.hash === "") route(); });
+store.on("casey", () => { if (location.hash === "#/history") route(); });
+store.on("meta", () => { if (["#/history", "#/", ""].includes(location.hash)) route(); });
+</script>
+</body>
+</html>
