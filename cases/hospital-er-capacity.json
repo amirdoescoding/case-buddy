@@ -1,12 +1,12 @@
 {
   "id": "hospital-er-capacity",
-  "title": "Kestrel Valley Hospital: the four-hour wait",
+  "title": "Ashby Valley Hospital: the four-hour wait",
   "industry": "Public sector & Health",
   "type": "Operations",
   "format": "live",
   "difficulty": 2,
   "minutes": 30,
-  "prompt": "Our client is the health authority that runs Kestrel Valley Hospital, a 600-bed public hospital serving a city of 450,000 people. Its emergency department (ED) sees about 200 patients a day, but only 76% leave the ED within 4 hours, against a national target of 95%. ED management wants to hire more emergency doctors, while ward managers say the hospital simply needs more beds. The health authority wants to know what is really causing the delays and what mix of clinicians and beds will meet the target. How would you approach this?",
+  "prompt": "Our client is the health authority that runs Ashby Valley Hospital, a 600-bed public hospital serving a city of 450,000 people. Its emergency department (ED) sees about 200 patients a day, but only 76% leave the ED within 4 hours, against a national target of 95%. ED management wants to hire more emergency doctors, while ward managers say the hospital simply needs more beds. The health authority wants to know what is really causing the delays and what mix of clinicians and beds will meet the target. How would you approach this?",
   "clarifying": [
     {"q": "How exactly is the target measured?", "a": "95% of ED patients must leave the ED, either home, to a ward or to another hospital, within 4 hours of arrival.", "onlyIfAsked": false},
     {"q": "Is there a budget?", "a": "Up to £4M a year of extra running costs. No new buildings are possible in the next two years.", "onlyIfAsked": false},
@@ -102,7 +102,7 @@
   "math": [
     {
       "id": "m1",
-      "q": "How many fewer breaches per day does Kestrel Valley need to hit the target?",
+      "q": "How many fewer breaches per day does Ashby Valley need to hit the target?",
       "steps": ["Today: 200 × (100% − 76%) = 48 breaches", "Allowed: 200 × 5% = 10", "Need to remove 38 a day"],
       "calc": "200*(0.95-0.76)",
       "answer": 38,
